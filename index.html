@@ -327,6 +327,15 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
+
+
+
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -567,6 +576,44 @@ body.touch .tpress kbd{display:none}
 #start.m-set .startbox{width:min(620px,100%)}
 #start.m-set .opts{display:grid;gap:12px}#start.m-set .opt{font-size:16px}
 @media (orientation:landscape) and (max-height:520px){.tlogo h1{font-size:clamp(44px,9vw,92px)}#bPlay{padding:10px 32px}.mbtn{min-height:42px;padding:7px 14px}.mbtn small{font-size:12px}.mlogo{margin-bottom:6px}}
+/* ====== armes ====== */
+#wep{position:absolute;left:calc(50% + min(180px,30vw));bottom:calc(14px + var(--sb));width:200px;padding:6px 12px 4px;border-left-color:#ff7a1a;font-size:12.5px}
+#wep .wrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}#wep .wrow span{color:var(--mute)}#wep b{font:700 13px 'Chakra Petch',Barlow}
+#wep .bar.heat{flex:1;height:5px;background:rgba(255,255,255,.08)}#wep .bar.heat i{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#ff7a1a 70%,#ff2b4a);transition:width .1s}
+#wep .bar.heat.ovh i{background:#ff2b4a;animation:ovh .3s steps(2) infinite}@keyframes ovh{50%{opacity:.35}}
+#wep .hint{font-size:10.5px;color:var(--mute)}
+body.touch #wep{left:calc(14px + var(--sl));bottom:auto;top:calc(50% - 30px);width:150px}
+@media (orientation:landscape) and (max-height:520px){#wep{zoom:.66}body.touch #wep{top:auto;bottom:calc(134px + var(--sb));left:calc(14px + var(--sl))}}
+.tb.alt{border-color:#ff7a1a;color:#ffb36b}.tb.cyc{font-size:18px}
+/* ====== scènes ====== */
+#scn{position:fixed;inset:0;z-index:40;pointer-events:none}#scn.hidden{display:none}
+#scn .bar{position:absolute;left:0;right:0;height:12vh;background:#000;transition:transform .45s cubic-bezier(.2,.8,.2,1)}#scn .bar.t{top:0;transform:translateY(-100%)}#scn .bar.b{bottom:0;transform:translateY(100%)}
+#scn.on .bar{transform:none}
+#scn .sub{position:absolute;left:50%;bottom:calc(12vh + 14px);transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:min(720px,90vw);background:rgba(6,8,12,.78);border-left:3px solid var(--acc2,#00f0ff);padding:10px 16px;opacity:0}
+#scn .sub.in{animation:subin .35s ease-out forwards}@keyframes subin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+#scn .sub .pt{width:56px;height:56px;flex:none}#scn .sub b{font:700 14px 'Chakra Petch',Barlow;color:var(--acc2,#00f0ff)}#scn .sub p{margin:3px 0 0;font-size:16px;line-height:1.35}
+#scnSkip{position:absolute;right:18px;bottom:calc(12vh - 46px);pointer-events:auto;z-index:2}
+#scn .cap{position:absolute;left:clamp(16px,4vw,48px);top:calc(12vh + 14px);font:700 clamp(18px,3vw,30px) 'Chakra Petch',Barlow;letter-spacing:.3em;color:#fff;opacity:0;text-shadow:0 0 18px rgba(0,0,0,.8)}
+#scn.on .cap{animation:capin 4s ease-out .4s forwards}@keyframes capin{0%{opacity:0;letter-spacing:.6em}20%{opacity:1;letter-spacing:.3em}80%{opacity:1}100%{opacity:0}}
+@media (orientation:landscape) and (max-height:520px){#scn .sub{zoom:.75}#scn .cap{zoom:.7}}
+/* ====== clients ====== */
+.clcard{flex-wrap:wrap}.clstrip{display:flex;align-items:center;gap:8px;width:100%;flex-basis:100%;padding-bottom:6px;margin-bottom:4px;border-bottom:1px dashed #262c37}
+.clstrip .pt{width:34px;height:34px;flex:none}.clstrip span{display:grid;font-size:13px}.clstrip small{color:var(--mute);font-size:11.5px}.clstrip em{color:var(--yel);font-style:normal;font-weight:600}
+.cst{font-style:normal;color:#ffd36b;letter-spacing:1px}
+.clcard.chain{border-color:var(--yel)!important;box-shadow:inset 3px 0 0 var(--yel)}
+.clsheet{display:flex;gap:12px;align-items:flex-start;background:#12151c;border-left:3px solid var(--yel);padding:10px 12px;margin:6px 0}.clsheet .pt{width:58px;height:58px;flex:none}.clsheet small{color:var(--mute)}.clsheet p{margin:4px 0 0;font-style:italic}
+.clbook{display:grid;gap:6px}.clrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;background:#12151c;padding:6px 10px}.clrow .pt{width:34px;height:34px}.clrow span{display:grid}.clrow small{color:var(--mute)}
+/* ====== radio ====== */
+.radiot{display:flex;gap:10px;align-items:center;background:#0f1218;border:1px solid #20252e;padding:5px 10px;font-size:13px;overflow:hidden}
+.radiot span{flex:none;font:700 11px 'Chakra Petch',Barlow;letter-spacing:.12em;text-transform:uppercase;color:#06121a;background:var(--acc2,#00f0ff);padding:2px 7px}
+.radiot p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c3c9d1}.radiot p.in{animation:subin2 .5s ease-out}@keyframes subin2{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+
+body.scnon .mk,body.scnon #toasts,body.scnon #radio,body.scnon #bAuto,body.scnon #ctx{display:none!important}
+/* ====== économie ====== */
+.demand{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#14120a;border:1px solid #3a3210;border-left:3px solid var(--yel);padding:6px 10px;font-size:13px}
+.demand b{font:700 11px 'Chakra Petch',Barlow;letter-spacing:.1em;text-transform:uppercase;color:var(--yel)}.demand span{background:#1f1b0d;padding:2px 8px;color:#e9dcb0}.demand span.dh{background:var(--yel);color:#000;font-weight:600}
+.demand small{flex-basis:100%;color:var(--mute);font-size:11.5px}
+.debtpay{display:grid;gap:8px;background:#12151c;padding:10px 12px}.debtpay label{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;font-size:14px}.debtpay input[type=range]{flex-basis:100%}.debtpay label b{color:var(--yel)}.debtpay input[type=range]{width:100%;accent-color:var(--yel)}
 /* RPG-CSS-END */
 </style>
 </head>
@@ -1579,7 +1626,7 @@ function shoot(pos,quat,v,owner,dmg){
   let b=bullets.find(x=>!x.alive);
   if(!b){if(bullets.length>=90)return;b={mesh:new THREE.Mesh(bGeo,bMatP),vel:new V3(),alive:false};scene.add(b.mesh);bullets.push(b);}
   b.alive=true;b.mesh.visible=true;b.mesh.material=owner==='p'?bMatP:bMatE;b.mesh.position.copy(pos);b.mesh.quaternion.copy(quat);
-  b.vel.set(0,0,-1).applyQuaternion(quat).multiplyScalar(owner==='p'?240:150).add(v);b.life=owner==='p'?1.3:2.2;b.owner=owner;b.dmg=dmg;
+  b.vel.set(0,0,-1).applyQuaternion(quat).multiplyScalar(owner==='p'?240:150).add(v);b.life=owner==='p'?1.3:2.2;b.owner=owner;b.dmg=dmg;b.sab=false;return b;
 }
 function clearBullets(){bullets.forEach(b=>{b.alive=false;b.mesh.visible=false;});}
 
@@ -2042,7 +2089,7 @@ function updPlayer(dt){
   vel.lerp(_v.copy(_f).multiplyScalar(P.speed),1-Math.exp(-dt*SH().grip));
   ship.position.addScaledVector(vel,dt);
   fireCd-=dt;
-  if((keys.Space||tb.fire||(GP.on&&GP.fire))&&fireCd<=0){fireCd=0.16/(window.fireK?fireK():1);for(const x of[-PS.body.userData.half*0.4,PS.body.userData.half*0.4]){_v.set(x,0,PS.body.userData.front*0.35).applyQuaternion(ship.quaternion).add(ship.position);shoot(_v,ship.quaternion,vel,'p',(1+MS('laser'))*(SH().laser||1)*(window.laserK?laserK():1));}sfx.laser();}
+  if((keys.Space||tb.fire||(GP.on&&GP.fire))&&fireCd<=0&&!(window.heatBlock&&heatBlock())){if(window.heatAdd)heatAdd();fireCd=0.16/(window.fireK?fireK():1);for(const x of[-PS.body.userData.half*0.4,PS.body.userData.half*0.4]){_v.set(x,0,PS.body.userData.front*0.35).applyQuaternion(ship.quaternion).add(ship.position);shoot(_v,ship.quaternion,vel,'p',(1+MS('laser'))*(SH().laser||1)*(window.laserK?laserK():1));}sfx.laser();}
 }
 /* ---------- TRAÎNÉES CONTINUES DES RÉACTEURS ---------- */
 const TRAILS=[];const TR_MAX=64;
@@ -2106,19 +2153,19 @@ function updBullets(dt){
     const p=b.mesh.position;p.addScaledVector(b.vel,dt);
     if(b.owner==='p'){
       let hit=false;
-      for(const e of enemies){if(p.distanceTo(e.root.position)<4.5){hit=true;e.hp-=b.dmg;burst(p,0xff3355,6,14,0.8);if(e.marker)e.marker.el.style.setProperty('--hp',Math.max(0,e.hp/(e.hpMax||e.hp||1))*100+'%');
+      for(const e of enemies){if(p.distanceTo(e.root.position)<4.5*(e.baseS||1)){hit=true;e.hp-=b.dmg;burst(p,0xff3355,6,14,0.8);if(e.marker)e.marker.el.style.setProperty('--hp',Math.max(0,e.hp/(e.hpMax||e.hp||1))*100+'%');
         if(e.kind==='racket'&&e.state!=='leave'){e.kind='fight';e.state='chase';if(comms===e)hideComms();toast('Le racketteur riposte !','bad');}
         if(window.fxHit)fxHit(p,e,b.dmg);if(e.hp<=0)killEnemy(e);break;}}
       if(!hit)for(const a of asts){if(!a.alive)continue;const rr=a.r;if(Math.abs(p.x-a.p.x)>rr||Math.abs(p.y-a.p.y)>rr||Math.abs(p.z-a.p.z)>rr)continue;if(p.distanceTo(a.p)<rr){hit=true;burst(p,0xffe600,4,10,0.7);a.hp-=b.dmg;
         if(a.hp<=0){a.alive=false;burst(a.p,S[P.sys].astCol,22,22,1.8);sfx.boom();const n=Math.min(ri(1,3),freeCargo());if(n>0){P.cargo.ore=(P.cargo.ore||0)+n;toast(`+${n} Minerai extrait`,'good');}}break;}}
       if(hit){b.alive=false;b.mesh.visible=false;}
-    }else if(p.distanceTo(ship.position)<3.4){b.alive=false;b.mesh.visible=false;burst(p,0xff3355,8,14,1);hurt(b.dmg||7,'laser');}
+    }else if(p.distanceTo(ship.position)<3.4){b.alive=false;b.mesh.visible=false;burst(p,0xff3355,8,14,1);hurt(b.dmg||7,b.sab?'sab':'laser');}
   }
 }
 function updMissions(dt){
   if(P.boosting)for(const m of P.missions)if(m.req==='noboost')m.sat=Math.max(0,m.sat-dt*8*(SH().pax||1)*(window.paxK?paxK():1));
   for(const m of[...P.missions]){if(m.notimer)continue;m.left-=dt;if(m.left<0&&m.type==='pax')m.sat=Math.max(0,m.sat-dt*1.5*(SH().pax||1)*(window.paxK?paxK():1));
-    if(m.left<-m.time*0.5){P.missions=P.missions.filter(x=>x!==m);addRep(stSys(m.to),-4);toast(`Mission échouée (délai dépassé) : ${mTitle(m)} → ${S[stSys(m.to)].name}`,'bad');sfx.alert();}}
+    if(m.left<-m.time*0.5){P.missions=P.missions.filter(x=>x!==m);if(window.onMissionFail)onMissionFail(m,'late');addRep(stSys(m.to),-4);toast(`Mission échouée (délai dépassé) : ${mTitle(m)} → ${S[stSys(m.to)].name}`,'bad');sfx.alert();}}
 }
 
 /* ---------- PIRATES ---------- */
@@ -2132,7 +2179,7 @@ function spawnPirate(kind){
   toast(isF?'Contact hostile : chasseur pirate !':'Un racketteur pirate approche…','bad');sfx.alert();
 }
 function removeEnemy(e){scene.remove(e.root);removeMarker(e.marker);const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);if(comms===e)hideComms();}
-function killEnemy(e){burst(e.root.position,0xff7a1a,40,30,3);burst(e.root.position,0xffd08a,20,18,2);sfx.boom();const bounty=e.kind==='fight'?320:240;P.credits+=bounty;toast(`Pirate abattu : prime de ${bounty} cr`,'good');if(window.onKill)onKill(e);removeEnemy(e);}
+function killEnemy(e){burst(e.root.position,0xff7a1a,40,30,3);burst(e.root.position,0xffd08a,20,18,2);sfx.boom();const bounty=e.kind==='fight'?450:350;P.credits+=bounty;toast(`Pirate abattu : prime de ${bounty} cr`,'good');if(window.onKill)onKill(e);removeEnemy(e);}
 function showComms(e){comms=e;$('#commsT').innerHTML=e.recov?`<b>Recouvreurs de Marrow :</b> « L'échéance, coursier. <b>${fmt(e.demand)} cr</b>, tout de suite. »`:`<b>Racketteur :</b> « Lâche <b>${fmt(e.demand)} cr</b> ou on se sert dans ta soute. » Paie (<kbd>P</kbd> ou bouton) ou sème-le au boost.`;$('#comms').classList.remove('hidden');}
 function hideComms(){comms=null;$('#comms').classList.add('hidden');}
 function payPirate(){const e=comms;if(!e||e.state!=='demand')return;if(P.credits<e.demand){toast('Pas assez de crédits pour payer','bad');return;}P.credits-=e.demand;sfx.cash();toast(`Tu as payé ${fmt(e.demand)} cr. Le racketteur s'éloigne.`);if(window.onPay)onPay(e);e.state='leave';hideComms();}
@@ -2142,8 +2189,11 @@ function updEnemies(dt){
   for(let i=enemies.length-1;i>=0;i--){const e=enemies[i],p=e.root.position;_v.copy(ship.position).sub(p);const d=_v.length();
     let aim=ship.position,spd=60,turn=1.3;
     if(e.state==='leave'){aim=_v2.copy(p).multiplyScalar(2).sub(ship.position);spd=95;e.leave+=dt;if(e.leave>7||d>900){removeEnemy(e);continue;}}
-    else if(e.kind==='fight'){aim=_v2.copy(ship.position).addScaledVector(vel,d/170);if(d<110){_e.set(0,1,0).cross(_v).normalize();_v2.addScaledVector(_e,Math.sin(T*1.7+(e.ph||0))*22).y+=Math.cos(T*1.3+(e.ph||0))*9;}spd=(d>70?82:40)*(e.spdK||1);turn=1.5*(e.spdK||1);e.cd-=dt;
-      if(d<170){_f.set(0,0,-1).applyQuaternion(e.root.quaternion);if(_f.angleTo(_v)<0.22&&e.cd<=0){_e.set(0,0,-3.5).applyQuaternion(e.root.quaternion).add(p);_v2.set(0,0,-1).applyQuaternion(e.root.quaternion).multiplyScalar(e.speed);shoot(_e,e.root.quaternion,_v2,'e',e.dmg||7);e.cd=rnd(0.55,1.05)/(e.rof||1);sfx.elaser();}}}
+    else if(e.kind==='fight'){aim=(window.DECOY&&DECOY.t>0&&DECOY.p.distanceTo(p)<420)?_v2.copy(DECOY.p):_v2.copy(ship.position).addScaledVector(vel,d/170);if(d<110){_e.set(0,1,0).cross(_v).normalize();_v2.addScaledVector(_e,Math.sin(T*1.7+(e.ph||0))*22).y+=Math.cos(T*1.3+(e.ph||0))*9;}spd=(d>70?82:40)*(e.spdK||1);turn=1.5*(e.spdK||1);e.cd-=dt;let rng=170,tol=0.22,cdK=1,dK=1;
+      if(e.arch==='tireur'){rng=280;tol=0.12;cdK=1.7;dK=1.45;if(d<170){_e.set(0,1,0).cross(_v).normalize();aim=_v2.copy(p).addScaledVector(_v,-0.6).addScaledVector(_e,70);spd=78*(e.spdK||1);}else if(d<260)spd=26;}
+      else if(e.arch==='chargeur'){rng=120;cdK=0.75;dK=0.85;spd*=d>35?1.4:0.9;turn*=1.35;}
+      else if(e.arch==='saboteur'){if(!(window.DECOY&&DECOY.t>0)){_e.set(0,0,1).applyQuaternion(ship.quaternion);aim=_v2.copy(ship.position).addScaledVector(_e,22);}rng=150;}
+      if(d<rng){_f.set(0,0,-1).applyQuaternion(e.root.quaternion);if(_f.angleTo(_v)<tol&&e.cd<=0){_e.set(0,0,-3.5).applyQuaternion(e.root.quaternion).add(p);_v2.set(0,0,-1).applyQuaternion(e.root.quaternion).multiplyScalar(e.speed);const bb=shoot(_e,e.root.quaternion,_v2,'e',(e.dmg||7)*dK);if(bb)bb.sab=e.arch==='saboteur';e.cd=rnd(0.55,1.05)*cdK/(e.rof||1);sfx.elaser();}}}
     else{
       spd=74;
       if(e.state==='chase'&&d<50){e.state='demand';e.timer=10;e.demand=e.recov&&P.debt?Math.min(P.debt.inst,Math.max(50,P.credits)):r10(150+P.credits*0.12);showComms(e);sfx.alert();if(window.racketDialog)racketDialog(e);}
@@ -2229,7 +2279,7 @@ function undock(){setTimeout(save,0);
   else if(tracked())toast('Suis le marqueur « Objectif » : '+steps(tracked())[0].label);
 }
 function tow(){
-  const fee=Math.round(P.credits*0.3),lost=P.missions.filter(m=>m.type!=='order'&&!m.notimer).length;
+  const fee=Math.min(6000,Math.round(P.credits*0.2)),lost=P.missions.filter(m=>m.type!=='order'&&!m.notimer).length;
   P.credits-=fee;P.cargo={};P.missions=P.missions.filter(m=>m.type==='order'||m.notimer);P.tracked=P.missions[0]?P.missions[0].id:null;P.hull=Math.round(maxHull()*0.4);P.fuel=Math.max(P.fuel,30);
   enemies.slice().forEach(removeEnemy);burst(ship.position,0xff7a1a,50,30,3);sfx.boom();
   const t={bad:true,text:`Coque détruite ! Remorquage jusqu'à ${stName(P.lastStation)} : ${fmt(fee)} cr. Soute perdue${lost?', '+lost+' mission'+(lost>1?'s':'')+' échouée'+(lost>1?'s':''):''}.`};
@@ -2525,7 +2575,7 @@ function frame(now){
   if(state==='docked')renderPreview(dt);
   if(AC){eng.update();stAmb.update(dt);}
   {const L=PS.body&&PS.body.userData.lights;if(L)L.forEach((l,k)=>{l.visible=Math.sin(T*4+k*1.7)>-0.3;});}
-  const run=!(mapOpen||helpOpen||(sheetOpen&&state!=='docked'));
+  const run=!(mapOpen||helpOpen||(sheetOpen&&state!=='docked')||window.SCN_ON);
   if(run&&state==='fly'){flightClock+=dt;updPlayer(dt);collide(dt);if(state==='fly'){updPheno(dt);updLife(dt);updDistress(dt);updEnemies(dt);updBullets(dt);updMissions(dt);regen(dt);spawnLogic(dt);updEvents(dt);}}
   else if(run&&state==='jump'){updJump(dt);updMissions(dt);}
   else if(run&&state==='dockanim'){updDockAnim(dt);}
@@ -3407,7 +3457,7 @@ function condOK(c){if(!c)return true;const any=Object.keys(FACT).some(f=>frepLvl
   return c==='free'?frepLvl('free')>=3:c==='mine'?frepLvl('mine')>=3:c==='quest'?!!(P.q&&P.q.done):c==='anyfac'?any:c==='nova'?pilotLvl()>=18&&!!(P.q&&P.q.done)&&any:true;}
 const CONDT={free:'Fraternité du Vide : Honoré',mine:'Compagnie Orion : Honoré',quest:'Terminer « Le Dernier Colis »',anyfac:'Être Honoré par une faction',nova:'Niveau 18, « Le Dernier Colis » terminé et une faction Honoré'};
 function shipLockWhy(d){if(pilotLvl()<RLVL[d.r])return `Niveau de pilote ${RLVL[d.r]} requis`;if(d.cond&&!condOK(d.cond))return CONDT[d.cond];return '';}
-const shipValue=()=>Math.round((P.shipPaid||SH().price*0.35)*(0.75-0.3*(P.wear||0)/100));
+const shipValue=()=>Math.round((P.shipPaid||SH().price*0.35)*(0.8-0.3*(P.wear||0)/100));
 const modsValue=()=>P.mods.reduce((a,x)=>a+Math.round(itemVal(x)*0.6),0);
 const tradeValue=()=>shipValue()+modsValue();
 const shipPriceR=d=>Math.round(d.price*disc());
@@ -3894,7 +3944,7 @@ function fxTick(dt,run){fpsWatch(dt);updDustFx();updDnums(dt);
   for(const b of balls){if(b.wait>0){b.wait-=dt;if(b.wait<=0){b.wait=0;b.m.visible=true;}continue;}if(b.l<=0)continue;b.l-=dt;const k=1-Math.max(0,b.l/b.mx);b.m.scale.setScalar(b.z*(0.3+0.7*(1-Math.pow(1-k,2.5))));b.m.material.opacity=k<0.55?1:1-(k-0.55)/0.45;b.m.rotation.y+=dt;if(b.l<=0)b.m.visible=false;}
   for(const d of debris)if(d.l>0){d.l-=dt;d.m.position.addScaledVector(d.v,dt);d.m.rotation.x+=d.s.x*dt;d.m.rotation.y+=d.s.y*dt;const k=Math.max(0,d.l/d.mx);d.m.scale.setScalar(d.z*Math.min(1,k*2.5));if(Math.random()<0.25)puff(d.m.position,new V3(),0.9,0.6,0.25);if(d.l<=0)d.m.visible=false;}
   // ennemis touchés : sursaut + rougeoiement
-  for(const e of enemies){if(e.fxHitT>0){e.fxHitT-=dt;const k=Math.max(0,e.fxHitT/0.14);e.root.scale.setScalar(1+0.12*k);}else if(e.root.scale.x!==1)e.root.scale.setScalar(1);
+  for(const e of enemies){const bs=e.baseS||1;if(e.fxHitT>0){e.fxHitT-=dt;const k=Math.max(0,e.fxHitT/0.14);e.root.scale.setScalar(bs*(1+0.12*k));}else if(e.root.scale.x!==bs)e.root.scale.setScalar(bs);
     if(e.hpMax&&e.hp/e.hpMax<0.45&&Math.random()<0.3){const p=e.root.position;puff(p,new V3(rnd(-2,2),rnd(1,3),rnd(-2,2)),1.4,1,0.2);if(Math.random()<0.2)emit(p.x,p.y,p.z,rnd(-6,6),rnd(-6,6),rnd(-6,6),0xffa64d,0.5,0.3);}}
   // bouclier
   if(shieldT>0){shieldT-=dt;shieldS.visible=true;shieldS.position.copy(ship.position);shieldS.quaternion.copy(ship.quaternion);shieldM.opacity=Math.max(0,shieldT/0.5)*0.85;shieldM.map.offset.y+=dt*0.6;}else shieldS.visible=false;
@@ -3957,6 +4007,361 @@ addEventListener('keydown',e=>{if(started)return;
 setInterval(()=>{if(started||TI.classList.contains('hidden'))return;const gp=navigator.getGamepads?[...navigator.getGamepads()].find(g=>g&&g.connected):null;if(gp&&(gp.buttons[0]&&gp.buttons[0].pressed||gp.buttons[9]&&gp.buttons[9].pressed))play();},120);
 // en vol, l'aide garde son mode complet
 const _oh=openHelp;openHelp=function(){SB.classList.remove('m-ctrl','m-set');SB.querySelector('.mtitle').textContent='Pause';_oh();};
+const _sgM=startGame;startGame=function(c){TI.classList.add('hidden');MN.classList.add('hidden');SB.classList.remove('m-ctrl','m-set');_sgM(c);};
+/* ================= COMBAT : surchauffe, armes secondaires, archétypes pirates ================= */
+const WEP={missile:{n:'Missiles',max:8,price:90,col:0xff7a1a},mine:{n:'Mines',max:6,price:60,col:0xffd36b},leurre:{n:'Leurres',max:4,price:50,col:0x9ff3ff}};
+const WEPK=Object.keys(WEP);
+function ensureCombat(){if(!P.ammo)P.ammo={missile:4,mine:3,leurre:2};if(!P.wep)P.wep='missile';if(P.heat==null)P.heat=0;}
+ensureCombat();
+// ---- surchauffe du laser
+let heatHold=0;
+function heatBlock(){return !!P.ovh;}
+function heatAdd(){ensureCombat();P.heat=Math.min(100,P.heat+5.5/(1+MS('laser')*0.15));heatHold=0.35;if(P.heat>=100&&!P.ovh){P.ovh=true;toast('Laser en surchauffe : attends qu\'il refroidisse','bad');beep(300,120,0.35,'sawtooth',0.05);}}
+window.heatBlock=heatBlock;window.heatAdd=heatAdd;
+// ---- HUD armes
+{const w=document.createElement('div');w.id='wep';w.className='panel';w.innerHTML='<div class="wrow"><span>Laser</span><div class="bar heat"><i id="wHeat"></i></div></div><div class="wrow"><b id="wName"></b><span id="wAmmo"></span></div><div class="hint" id="wHint">X tirer · C changer d\'arme</div>';$('#hud').appendChild(w);
+ const tb2=$('#tbtns');if(tb2){for(const [t,l] of[['alt','Arme'],['cyc','⇄']]){const b=document.createElement('button');b.className='tb '+(t==='alt'?'alt':'cyc');b.dataset.t=t;b.textContent=l;tb2.appendChild(b);
+   const on=e=>{e.preventDefault();ac();tb[t]=true;b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}},off=()=>{tb[t]=false;b.classList.remove('on');};
+   b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);}}}
+function updWepHud(){ensureCombat();const h=$('#wHeat');if(!h)return;h.style.width=P.heat+'%';h.parentNode.classList.toggle('ovh',!!P.ovh);const W=WEP[P.wep];$('#wName').textContent=W.n;$('#wAmmo').textContent=P.ammo[P.wep]+' / '+W.max;$('#wName').style.color='#'+W.col.toString(16).padStart(6,'0');
+  $('#wHint').textContent=TOUCH?'Arme · ⇄ changer':(GP.on?'L3 tirer · croix ◄ ► changer':'X tirer · C changer d\'arme');}
+// ---- projectiles secondaires
+const SEC=[];const _sq=new THREE.Quaternion(),_sv=new V3(),_sw=new V3();
+const missileGeo=new THREE.ConeGeometry(0.35,1.8,8);missileGeo.rotateX(-Math.PI/2);
+function nearestEnemyAhead(){let best=null,bs=1e9;_sv.set(0,0,-1).applyQuaternion(ship.quaternion);for(const e of enemies){if(e.state==='leave')continue;_sw.copy(e.root.position).sub(ship.position);const d=_sw.length();if(d>650)continue;const a=_sv.angleTo(_sw);const sc=d*(1+a*3);if(a<1.1&&sc<bs){bs=sc;best=e;}}return best;}
+function fireSecondary(){ensureCombat();const k=P.wep;if(P.ammo[k]<=0){toast(`Plus de ${WEP[k].n.toLowerCase()} : recharge en station (Atelier)`,'bad');beep(200,180,0.12,'square',0.03);return;}
+  P.ammo[k]--;const len=PS.body.userData.len||7;
+  if(k==='missile'){const m=new THREE.Mesh(missileGeo,new THREE.MeshBasicMaterial({color:0xffe0b0}));m.position.copy(ship.position).add(_sv.set(0,-0.6,-len*0.4).applyQuaternion(ship.quaternion));m.quaternion.copy(ship.quaternion);scene.add(m);
+    const tg=nearestEnemyAhead();SEC.push({k,m,v:new V3(0,0,-1).applyQuaternion(ship.quaternion).multiplyScalar(P.speed+60),tg,life:6,arm:0.15});beep(260,900,0.35,'sawtooth',0.05);if(!tg)toast('Missile tiré sans cible verrouillée');}
+  else if(k==='mine'){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,0),toon(0x3a3f48));g.add(b);for(let i=0;i<6;i++){const s=new THREE.Mesh(new THREE.ConeGeometry(0.25,0.9,5),toon(0x8a909a));const d=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]][i];s.position.set(d[0]*1.1,d[1]*1.1,d[2]*1.1);s.lookAt(d[0]*5,d[1]*5,d[2]*5);s.rotateX(Math.PI/2);g.add(s);}
+    const l=new THREE.Mesh(new THREE.SphereGeometry(0.4,8,6),new THREE.MeshBasicMaterial({color:0xff3b4a}));g.add(l);g.position.copy(ship.position).add(_sv.set(0,0,len*0.7).applyQuaternion(ship.quaternion));scene.add(g);
+    SEC.push({k,m:g,light:l,v:vel.clone().multiplyScalar(0.15),life:60,arm:1.2});beep(140,90,0.2,'square',0.05);}
+  else{const p=ship.position.clone().add(_sv.set(0,0,len*0.6).applyQuaternion(ship.quaternion));window.DECOY={p,t:4.5,v:vel.clone().multiplyScalar(0.3).add(_sw.set(rnd(-6,6),rnd(-3,6),rnd(-6,6)))};
+    flashAt(p,0x9ff3ff,14,0.4);beep(1600,400,0.4,'triangle',0.04);toast('Leurre largué : les pirates le prennent pour cible');}
+  updWepHud();}
+function boomAt(p,dmg,R,col){flashAt(p,0xffffff,10,0.12);flashAt(p,col||0xff9a3a,16,0.35);fireball(p,0xffe066,3.5,0.45);fireball(p,0xff6a1a,5,0.6,0.05);ringAt(p,0xffd08a,10,0.45);sfx.boom();
+  for(const e of enemies.slice()){const d=e.root.position.distanceTo(p);if(d<R){const k=dmg*(1-0.5*d/R);e.hp-=k;fxHit(e.root.position.clone(),e,Math.round(k*10)/10);if(e.marker)e.marker.el.style.setProperty('--hp',Math.max(0,e.hp/(e.hpMax||1))*100+'%');
+      if(e.kind==='racket'&&e.state!=='leave'){e.kind='fight';e.state='chase';if(comms===e)hideComms();}if(e.hp<=0)killEnemy(e);}}
+  const dp=ship.position.distanceTo(p);if(dp<R*0.6)hurt(dmg*0.4,'mine');else if(dp<120)shake=Math.min(1.2,shake+0.3);}
+function updSecondary(dt){
+  for(let i=SEC.length-1;i>=0;i--){const s=SEC[i];s.life-=dt;s.arm-=dt;let dead=s.life<=0;
+    if(s.k==='missile'){if(s.tg&&!enemies.includes(s.tg))s.tg=null;if(s.tg){_sv.copy(s.tg.root.position).sub(s.m.position).normalize();_sw.copy(s.v).normalize().lerp(_sv,Math.min(1,dt*3.2)).normalize();s.v.copy(_sw).multiplyScalar(Math.min(210,s.v.length()+dt*120));}
+      s.m.position.addScaledVector(s.v,dt);s.m.quaternion.setFromUnitVectors(new V3(0,0,-1),_sw.copy(s.v).normalize());
+      puff(s.m.position,_sv.copy(s.v).multiplyScalar(-0.05),0.7,0.8,0.55);emit(s.m.position.x,s.m.position.y,s.m.position.z,-s.v.x*0.1,-s.v.y*0.1,-s.v.z*0.1,0xffb347,0.5,0.18);
+      if(s.arm<=0)for(const e of enemies){if(e.root.position.distanceTo(s.m.position)<5.5){boomAt(s.m.position.clone(),9,14,0xff7a1a);dead=true;break;}}
+      if(!dead)for(const a of asts){if(a.alive&&a.p.distanceTo(s.m.position)<a.r){boomAt(s.m.position.clone(),9,14);dead=true;break;}}}
+    else if(s.k==='mine'){s.m.position.addScaledVector(s.v,dt);s.m.rotation.y+=dt*0.8;s.m.rotation.x+=dt*0.4;s.light.visible=s.arm>0?Math.sin(T*20)>0:Math.sin(T*6)>-0.2;
+      if(s.arm<=0)for(const e of enemies){if(e.root.position.distanceTo(s.m.position)<11){boomAt(s.m.position.clone(),12,20,0xffd36b);dead=true;break;}}}
+    if(dead){scene.remove(s.m);SEC.splice(i,1);}}
+  const D=window.DECOY;if(D&&D.t>0){D.t-=dt;D.p.addScaledVector(D.v,dt);if(Math.random()<0.8)emit(D.p.x,D.p.y,D.p.z,rnd(-5,5),rnd(-5,5),rnd(-5,5),pick([0x9ff3ff,0xffffff]),rnd(0.4,0.8),0.4);if(Math.random()<0.25)flashAt(D.p,0x9ff3ff,rnd(5,9),0.15);}}
+// ---- archétypes de pirates
+const ARCH={chargeur:{n:'Chargeur',hp:0.9,spd:1.15,col:'#ff7a1a'},tireur:{n:'Tireur',hp:0.85,spd:1,col:'#c66bff'},saboteur:{n:'Saboteur',hp:1,spd:1.05,col:'#6bffd8'}};
+const _spawnP=spawnPirate;spawnPirate=function(kind){_spawnP(kind);const e=enemies[enemies.length-1];if(!e||kind!=='fight')return;const a=pick(['chargeur','chargeur','tireur','saboteur']);e.arch=a;const A=ARCH[a];
+  e.hp=e.hpMax=Math.round(e.hpMax*A.hp);e.spdK=(e.spdK||1)*A.spd;try{const lab=e.marker.el.querySelector('.lab');lab.childNodes[0].textContent=`Pirate · ${A.n} `;e.marker.el.style.setProperty('--mc',A.col);}catch(_){}};
+// moteurs touchés par un saboteur
+const _hurt2=hurt;hurt=function(n,src){_hurt2(n,src);if(src==='sab'&&P.hull>0){if(!(P.engHit>0))toast('Moteurs touchés : vitesse réduite quelques secondes','bad');P.engHit=6;}};
+// ---- boucle
+let altWas=false,cycWas=false,padAltWas=false,padCycWas=0;
+function cycleWep(d){const i=WEPK.indexOf(P.wep);P.wep=WEPK[(i+d+WEPK.length)%WEPK.length];sfx.click();updWepHud();}
+addEventListener('keydown',e=>{if(state!=='fly'||e.repeat||mapOpen||helpOpen)return;if(e.code==='KeyX')fireSecondary();else if(e.code==='KeyC')cycleWep(1);});
+function combatTick(dt){ensureCombat();
+  if(heatHold>0)heatHold-=dt;else P.heat=Math.max(0,P.heat-dt*(P.ovh?34:46));if(P.ovh&&P.heat<30){P.ovh=false;beep(600,900,0.12,'triangle',0.04);}
+  if(state==='fly'){if(tb.alt&&!altWas)fireSecondary();if(tb.cyc&&!cycWas)cycleWep(1);
+    const gp=navigator.getGamepads?[...navigator.getGamepads()].find(g=>g&&g.connected):null;if(gp){const a=!!(gp.buttons[10]&&gp.buttons[10].pressed||gp.buttons[12]&&gp.buttons[12].pressed);if(a&&!padAltWas)fireSecondary();padAltWas=a;
+      const c=gp.buttons[15]&&gp.buttons[15].pressed?1:gp.buttons[14]&&gp.buttons[14].pressed?-1:0;if(c&&c!==padCycWas)cycleWep(c);padCycWas=c;}}
+  altWas=!!tb.alt;cycWas=!!tb.cyc;
+  if(P.engHit>0){P.engHit-=dt;if(state==='fly'){P.speed=Math.min(P.speed,maxSpd()*0.62);P.boosting=false;if(Math.random()<0.5){_sv.set(rnd(-0.5,0.5),0,(PS.body.userData.len||7)*0.5).applyQuaternion(ship.quaternion).add(ship.position);emit(_sv.x,_sv.y,_sv.z,rnd(-4,4),rnd(-4,4),rnd(-4,4),pick([0x6bffd8,0xffffff]),0.35,0.25);}}}
+  updSecondary(dt);}
+let wepHudT=0;
+const _fxTick1=fxTick;window.fxTick=fxTick=function(dt,run){_fxTick1(dt,run);if(run&&(state==='fly'||state==='jump'))combatTick(dt);wepHudT-=dt;if(wepHudT<=0){wepHudT=0.15;updWepHud();}};
+// nettoyage au saut / à l'accostage
+const _ldS=loadSystem;loadSystem=function(sid){for(const s of SEC)scene.remove(s.m);SEC.length=0;window.DECOY=null;_ldS(sid);};
+// ---- recharge en station (Atelier · Services)
+function ammoCost(){ensureCombat();return WEPK.reduce((a,k)=>a+(WEP[k].max-P.ammo[k])*WEP[k].price,0);}
+function ammoHTML(){const c=ammoCost();return `<article class="card"><div><b>Munitions</b><p class="sub">${WEPK.map(k=>`${WEP[k].n} ${P.ammo[k]}/${WEP[k].max}`).join(' · ')} · X pour tirer, C pour changer</p></div><div class="right"><button class="btn sm" data-act="ammo" ${c?'':'disabled'}>${c?`Recharger · ${fmt(c)} cr`:'Plein fait'}</button></div></article>`;}
+const _shopTabC=shopTab;shopTab=function(){let h=_shopTabC();const i=h.indexOf('<h3>Services</h3>');return i>=0?h.slice(0,i+17)+ammoHTML()+h.slice(i+17):h+'<h3>Services</h3>'+ammoHTML();};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="ammo"]');if(!b)return;e.stopPropagation();ensureCombat();let c=ammoCost();
+  if(P.credits<c){for(const k of WEPK)while(P.ammo[k]<WEP[k].max&&P.credits>=WEP[k].price){P.credits-=WEP[k].price;P.ammo[k]++;}toast('Recharge partielle : crédits insuffisants','bad');}else{P.credits-=c;for(const k of WEPK)P.ammo[k]=WEP[k].max;toast('Munitions rechargées','good');}sfx.cash();renderDock();},true);
+/* ================= CLIENTS RÉCURRENTS ================= */
+const CLI={
+ odile:{name:'Odile Varga',role:'Épicière fine',st:'kest',types:['deliv','express'],pal:{bg:'#14303a',skin:'#f0c9a8',hair:'#c9ced6',acc:'#9ff3ff',style:1,extra:'ear'},
+  hi:'Mes conserves de baies de givre voyagent mal. Si tu les traites bien, je te confierai les belles commandes.',ok:'Pas un bocal fêlé. Tu reviens quand tu veux.',ko:'Tout est arrivé tiède. Mes clients m\'ont ri au nez.',
+  ch:[{t:1,txt:'Une caisse de baies de givre millésimées pour un grand restaurant. Fragile et pressé.',end:'Le chef m\'a appelée en larmes. De joie.'},{t:3,txt:'Mon fournisseur de sel de comète me lâche. Va le voir pour moi et rapporte la commande.',end:'Tu me sauves la saison.'},{t:5,txt:'J\'ouvre une deuxième boutique. Je veux que ce soit toi qui livres l\'inauguration.',end:'Tiens, une part des bénéfices. Et va voir Hugo au Dock Vega de ma part.',gift:1500,intro:'hugo'}]},
+ bastien:{name:'Bastien Klee',role:'Horloger',st:'prime',types:['deliv'],pal:{bg:'#2a2412',skin:'#c99a74',hair:'#3a2a1a',acc:'#ffd36b',style:0,extra:'visor'},
+  hi:'Mes pièces sont plus fines qu\'un cheveu. Évite les secousses, c\'est tout ce que je demande.',ok:'Mouvement intact. Précis comme une horloge, toi aussi.',ko:'Le balancier est tordu. Je vais devoir tout refaire.',
+  ch:[{t:1,txt:'Une montre de capitaine à réparer chez un collègue. Elle a cent ans, pas un choc.',end:'Le capitaine pleurait presque.'},{t:3,txt:'J\'ai besoin de rubis synthétiques. Personne ne livre à l\'heure, sauf toi j\'espère.',end:'Exactement à l\'heure. Ironique, non ?'},{t:5,txt:'Ma plus belle pièce part pour un musée. Je ne la confie qu\'à toi.',end:'Elle est exposée. Ton nom est sur le cartel. Inès, à Corvus, cherche quelqu\'un de fiable.',gift:1800,intro:'ines'}]},
+ mira:{name:'Mira Sol',role:'Guide touristique',st:'vesper',types:['pax'],pal:{bg:'#14321e',skin:'#8a5a3c',hair:'#1a1414',acc:'#b6ff1a',style:2,extra:'ear'},
+  hi:'Mes groupes veulent voir les étoiles, pas vomir dans tes cabines. Pilote en douceur.',ok:'Ils ont adoré. Un client a même pris une photo de toi.',ko:'Trois plaintes et un remboursement. Merci bien.',
+  ch:[{t:1,txt:'Un couple en voyage de noces. Ils veulent passer près d\'une nébuleuse.',end:'Ils m\'ont envoyé une carte. Avec ton vaisseau dessus.'},{t:3,txt:'Un groupe de retraités très bavards. Patience, et pas de pirates.',end:'Ils veulent repartir avec toi l\'an prochain.'},{t:5,txt:'Une croisière privée pour une star. Discrétion absolue.',end:'Tu as fait ma réputation. Zoé, à l\'Écume, a besoin d\'un pilote pour sa tournée.',gift:1600,intro:'zoe'}]},
+ gus:{name:'Gus Ferrand',role:'Chef de chantier',st:'ombra',types:['order','deliv'],pal:{bg:'#3a1a0e',skin:'#a86b47',hair:'#5a4636',acc:'#ff7a1a',style:0,extra:'scar'},
+  hi:'Sur mon chantier, une caisse en retard, c\'est vingt gars qui attendent. Compris ?',ok:'Livré, posé, signé. J\'aime ça.',ko:'Mes gars ont attendu toute la journée. Ça m\'a coûté cher.',
+  ch:[{t:1,txt:'J\'ai besoin de poutres pour un pont orbital. Lourd, mais pas compliqué.',end:'Le pont tient. Grâce à toi aussi.'},{t:3,txt:'Mes foreuses sont à court de pièces. C\'est urgent.',end:'On a repris le forage dans l\'heure.'},{t:5,txt:'Le gros contrat : une station complète à équiper. Je te prends comme fournisseur principal.',end:'Tu es dans l\'équipe maintenant. Pavel, au Relais Marée, et Ferro au Puits Cendre voudront te connaître.',gift:2000,intro:'pavel'}]},
+ yuna:{name:'Dr Yuna Tesh',role:'Médecin',st:'vesper_1',types:['deliv','express'],req:{by:'mira',t:2},pal:{bg:'#0e2a2e',skin:'#e2b28e',hair:'#2a1240',acc:'#6bffd8',style:1},
+  hi:'Mira dit que tu es fiable. Mes vaccins ne supportent ni la chaleur ni le retard.',ok:'Lot intact. Des gens iront mieux grâce à toi.',ko:'Lot perdu. Je dois tout recommander.',
+  ch:[{t:1,txt:'Une épidémie de toux grise dans un avant-poste. Les doses partent maintenant.',end:'La fièvre baisse déjà.'},{t:3,txt:'Un organe artificiel pour une greffe. Huit heures de vie hors cuve.',end:'Le patient s\'est réveillé.'},{t:5,txt:'J\'ouvre un dispensaire volant. Il me faut le matériel, vite.',end:'Le dispensaire porte ton nom. Ne rougis pas.',gift:1800}]},
+ pavel:{name:'Pavel Orlov',role:'Négociant',st:'thal_1',types:['order'],req:{by:'gus',t:2},pal:{bg:'#0b2a40',skin:'#f3d6c2',hair:'#9a948c',acc:'#00e5ff',style:0},
+  hi:'Gus m\'a parlé de toi. Moi, je paie bien ceux qui achètent bien.',ok:'Bon prix, bonne marge. On s\'entend.',ko:'Tu m\'as fait rater une vente. Ça ne se reproduira pas, hein ?',
+  ch:[{t:1,txt:'Achète-moi un lot de puces avant que les prix montent.',end:'Les prix ont doublé le lendemain. Joli.'},{t:3,txt:'Un client exigeant veut du vin de Vesper. Le meilleur.',end:'Il a commandé une deuxième caisse.'},{t:5,txt:'Je monte un comptoir. Approvisionne-le pour l\'ouverture.',end:'Associé, à partir d\'aujourd\'hui. Tu touches ta part.',gift:2200}]},
+ zoe:{name:'Zoé Lantern',role:'Chanteuse en tournée',st:'thal_2',types:['pax'],req:{by:'mira',t:3},pal:{bg:'#2a0b2e',skin:'#e9c8a0',hair:'#ff2b6a',acc:'#ff2bd6',style:2,extra:'ear'},
+  hi:'Mes musiciens jouent ce soir. Si on arrive en retard, le public me le fera payer.',ok:'Pile pour la balance son. Tu veux des places ?',ko:'On a joué devant une salle à moitié vide.',
+  ch:[{t:1,txt:'Mon groupe et le matériel pour un concert à guichets fermés.',end:'Rappel, triple rappel !'},{t:3,txt:'Un festival dans une station minière. Ils n\'ont jamais vu de concert.',end:'Les mineurs chantaient avec nous.'},{t:5,txt:'La dernière date de la tournée. Je veux que tu sois là.',end:'J\'ai écrit une chanson sur toi. Elle s\'appelle « Coursier de nuit ».',gift:1700}]},
+ ferro:{name:'Ferro',role:'Receleur',st:'ombra_1',types:['deliv','smug'],req:{by:'gus',t:3},pal:{bg:'#1a1c22',skin:'#7a5338',hair:'#141418',acc:'#9aa3ae',style:0,extra:'scar'},
+  hi:'Gus dit que tu ne poses pas de questions. Garde cette bonne habitude.',ok:'Rien vu, rien entendu. Parfait.',ko:'La douane a ouvert la caisse. Tu me dois une faveur.',
+  ch:[{t:1,txt:'Un paquet. Ne l\'ouvre pas, ne le perds pas.',end:'Tu as fait ça proprement.'},{t:3,txt:'Des pièces d\'un vaisseau qui n\'existe plus officiellement.',end:'Elles ont déjà changé de nom.'},{t:5,txt:'Le gros coup. Personne ne doit savoir d\'où ça vient.',end:'Avec ça, tu peux disparaître si un jour il le faut.',gift:2500}]},
+ ines:{name:'Inès Corre',role:'Archiviste',st:'corvus',types:['deliv'],req:{by:'bastien',t:2},pal:{bg:'#2a1a0e',skin:'#d9a988',hair:'#6a35a0',acc:'#d08cff',style:1,extra:'mark'},
+  hi:'Bastien jure que tes mains sont sûres. Mes archives ont mille ans.',ok:'Pas une page froissée. Merci.',ko:'L\'humidité a abîmé deux rouleaux. Irremplaçables.',
+  ch:[{t:1,txt:'Des cartes stellaires d\'avant le réseau des portails.',end:'On y voit Lumen. Intéressant…'},{t:3,txt:'Un journal de bord retrouvé dans une épave. Il faut le faire analyser.',end:'Il parle d\'Ada Solenn. Tu la connaissais ?'},{t:5,txt:'Ma collection part pour une grande bibliothèque. Je t\'en confie la garde.',end:'L\'histoire te remerciera. Moi aussi.',gift:1800}]},
+ hugo:{name:'Hugo Brisk',role:'Collectionneur',st:'prime_2',types:['order','deliv'],req:{by:'odile',t:2},pal:{bg:'#3a2808',skin:'#e7b98f',hair:'#c0673f',acc:'#f2b632',style:2},
+  hi:'Odile ne recommande personne. Alors je t\'écoute.',ok:'Une pièce de plus dans la collection. Magnifique.',ko:'Rayée. Une pièce unique, rayée.',
+  ch:[{t:1,txt:'Une figurine de l\'Exode, en parfait état. Elle doit le rester.',end:'Elle trône sur ma cheminée.'},{t:3,txt:'Un moteur de vaisseau de course légendaire. Pour décorer, évidemment.',end:'Il ronronne encore. Fabuleux.'},{t:5,txt:'Ma collection part en exposition. Je n\'ai confiance qu\'en toi.',end:'Le public adore. Tiens, une pièce pour ta propre collection.',gift:2000}]},
+};
+for(const [k,c] of Object.entries(CLI)){CHARS[k]={name:c.name,role:c.role,st:c.st,pal:c.pal,client:true};}
+function ensureCl(){if(!P.cl)P.cl={};}
+const clOf=k=>{ensureCl();return P.cl[k]||(P.cl[k]={trust:0,met:false,done:0,ko:0,ch:0});};
+function clAvail(k){const c=CLI[k];if(!c.req)return true;const r=P.cl&&P.cl[c.req.by];return !!(r&&(r.trust>=c.req.t||(P.cl[k]&&P.cl[k].met)))||!!(P.cl[k]&&P.cl[k].intro);}
+const stars=n=>'★'.repeat(Math.max(0,n))+'☆'.repeat(5-Math.max(0,n));
+// ---- génération : un client par station où il réside
+const _genCl=genMissions;genMissions=function(stId){const out=_genCl(stId);ensureCl();
+  for(const [k,c] of Object.entries(CLI)){if(c.st!==stId||!clAvail(k))continue;const r=clOf(k);if(r.trust<0&&Math.random()<0.7)continue;
+    const cand=out.filter(m=>c.types.includes(m.type)&&!m.client&&!m.qs&&!m.tut);if(!cand.length)continue;const m=pick(cand);m.client=k;m.reward=Math.round(m.reward*(1+0.08*Math.max(0,r.trust))/10)*10;
+    const step=c.ch[r.ch];if(step&&r.trust>=step.t){m.chain=r.ch;m.reward=Math.round(m.reward*1.8/10)*10;m.time=Math.round(m.time*1.15);}
+    if(out.indexOf(m)>0){out.splice(out.indexOf(m),1);out.unshift(m);}}
+  return out;};
+// ---- carte de mission
+const _boardCl=boardCard;boardCard=function(m){let h=_boardCl(m);if(!m.client)return h;const c=CLI[m.client],r=clOf(m.client);
+  const strip=`<div class="clstrip">${portrait(m.client,'s')}<span><b>${esc(c.name)}</b> · ${esc(c.role)}<small>${r.met?`<i class="cst">${stars(r.trust)}</i>`:'Nouveau client'}${m.chain!=null?` · <em>Contrat personnel ${m.chain+1}/3</em>`:''}</small></span></div>`;
+  return h.replace('<article class="card"><div>',`<article class="card clcard${m.chain!=null?' chain':''}"><div>${strip}`);};
+const _actCl=activeCard;activeCard=function(m){let h=_actCl(m);if(!m.client)return h;return h.replace(/<article class="card([^"]*)"><div>/,`<article class="card$1 clcard"><div>${'<div class="clstrip">'+portrait(m.client,'s')+'<span><b>'+esc(CLI[m.client].name)+'</b><small>'+(m.chain!=null?'Contrat personnel':'Client')+'</small></span></div>'}`);};
+// ---- fiche : présentation du client
+const _openSheetCl=openSheet;openSheet=function(id){_openSheetCl(id);const m=(boards[P.at]?boards[P.at].list:[]).find(x=>x.id===id)||P.missions.find(x=>x.id===id);if(!m||!m.client)return;const c=CLI[m.client],r=clOf(m.client),box=$('#sheetbox');if(!box)return;
+  const txt=m.chain!=null?c.ch[m.chain].txt:(r.met?pick([c.hi,'Content de te revoir. Même exigence que d\'habitude.']):c.hi);
+  const d=document.createElement('div');d.className='clsheet';d.innerHTML=`${portrait(m.client,'m')}<div><b>${esc(c.name)}</b> <small>${esc(c.role)} · ${r.met?stars(r.trust):'premier contrat'}</small><p>« ${esc(txt)} »</p></div>`;const hd=box.querySelector('header');hd?hd.after(d):box.prepend(d);};
+// ---- résultat
+function clResult(m,good){const k=m.client,c=CLI[k],r=clOf(k);r.met=true;
+  if(good){r.trust=Math.min(5,r.trust+1);r.done++;let msg=c.ok,gift=0,intro=null;
+    if(m.chain!=null&&m.chain===r.ch){const st=c.ch[m.chain];msg=st.end;r.ch++;gift=st.gift||0;intro=st.intro||null;if(gift)P.credits+=gift;if(window.gainXp)gainXp(30);
+      if(intro){clOf(intro).intro=true;}if(k==='gus'&&r.ch>=3)clOf('ferro').intro=true;if(window.logE)logE(`${c.name} : contrat personnel ${m.chain+1}/3 terminé`);}
+    queueSheet(()=>talk(k,msg+(gift?` (+${fmt(gift)} cr)`:''),[{label:intro?`Aller voir ${CLI[intro].name.split(' ')[0]}`:'Avec plaisir'}],'Client'));
+    if(r.trust===3&&!r.t3){r.t3=true;toast(`${c.name} te fait confiance : ses contrats paient mieux`,'good');}}
+  else{r.trust=Math.max(-2,r.trust-1);r.ko++;queueSheet(()=>talk(k,c.ko,[{label:'Désolé'}],'Client déçu'));addRep(stSys(c.st),-2);}
+}
+const _afterCl=window.afterDeliver;window.afterDeliver=afterDeliver=function(m,bd){_afterCl(m,bd);if(!m.client)return;const late=m.left!=null&&m.left<0,cond=m.cond==null||m.cond>=60;clResult(m,!late&&cond);};
+window.onMissionFail=function(m,why){if(m.client){const r=clOf(m.client);r.met=true;r.trust=Math.max(-2,r.trust-1);r.ko++;toast(`${CLI[m.client].name} est furieuse de ce retard`.replace('furieuse',/^(Bastien|Gus|Pavel|Ferro|Hugo)/.test(CLI[m.client].name)?'furieux':'furieuse'),'bad');addRep(stSys(CLI[m.client].st),-2);}};
+const _abCl=abandon;abandon=function(id){const m=P.missions.find(x=>x.id===id);_abCl(id);if(m&&m.client&&!P.missions.includes(m))window.onMissionFail(m,'abandon');};
+// ---- contacts : seulement les clients rencontrés
+const _chCl=contactsHere;contactsHere=function(){return _chCl().filter(([k])=>!CLI[k]||(P.cl&&P.cl[k]&&P.cl[k].met));};
+const _ttCl=talkTo;talkTo=function(k){if(!CLI[k])return _ttCl(k);const c=CLI[k],r=clOf(k),st=c.ch[r.ch];
+  talk(k,r.trust<0?'Je ne suis pas sûre de vouloir retravailler avec toi.':st?(r.trust>=st.t?'J\'ai un contrat personnel pour toi. Regarde le tableau des missions.':`Continue comme ça. Encore ${st.t-r.trust} livraison${st.t-r.trust>1?'s':''} réussie${st.t-r.trust>1?'s':''} et je te confie quelque chose de spécial.`):'Tu as tout fait pour moi. Merci, vraiment.',[{label:'Au revoir'}],`${c.role} · ${stars(r.trust)}`);};
+// ---- onglet Pilote : carnet des clients
+window.clientsHTML=function(){ensureCl();const ks=Object.keys(CLI).filter(k=>P.cl[k]&&(P.cl[k].met||P.cl[k].intro));if(!ks.length)return '<p class="muted">Aucun client régulier pour l\'instant. Les missions avec un portrait viennent de clients qui te rappelleront si tu les satisfais.</p>';
+  return `<div class="clbook">${ks.map(k=>{const c=CLI[k],r=P.cl[k];return `<div class="clrow">${portrait(k,'s')}<span><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(stName(c.st))}</small></span><i class="cst">${r.met?stars(r.trust):'Recommandé'}</i><small>${r.ch}/3</small></div>`;}).join('')}</div>`;};
+const _pilCl=pilotTab;pilotTab=function(){let h=_pilCl();h=h.replace('<div class="subtabs">',`<div class="subtabs"><button class="${pilTab==='clients'?'on':''}" data-act="x-pil" data-k="clients">Clients</button>`);if(pilTab==='clients')h+=clientsHTML();return h;};
+/* ================= SCÈNES CINÉMATIQUES ================= */
+{const d=document.createElement('div');d.id='scn';d.className='hidden';d.innerHTML='<div class="bar t"></div><div class="bar b"></div><div class="sub" id="scnSub"></div><button class="btn ghost sm" id="scnSkip">Passer ›</button><div class="cap" id="scnCap"></div>';document.body.appendChild(d);}
+let SCN=null,scnPending=null;
+const spk=w=>typeof w==='string'?{name:CHARS[w]?CHARS[w].name:w,p:w}:{name:w.name,p:w.pal};
+function playScene(def){if(SCN)return;SCN=Object.assign({t:0,li:-1},def);SCAM.init=false;window.SCN_ON=true;SCN.hud=!$('#hud').classList.contains('hidden');SCN.dock=!$('#dock').classList.contains('hidden');
+  $('#hud').classList.add('hidden');$('#touch').classList.add('hidden');$('#dock').classList.add('hidden');$('#scnSub').innerHTML='';$('#scnCap').textContent=def.cap||'';document.body.classList.add('scnon');$('#scn').classList.remove('hidden');void $('#scn').offsetWidth;$('#scn').classList.add('on');
+  if(def.start)def.start(SCN);try{music.combat=def.tense?1:0;}catch(_){} }
+function endScene(){if(!SCN)return;const s=SCN;SCN=null;window.SCN_ON=false;document.body.classList.remove('scnon');$('#scn').classList.remove('on');setTimeout(()=>{if(!SCN)$('#scn').classList.add('hidden');},400);
+  if(s.hud&&state==='fly'){$('#hud').classList.remove('hidden');if(TOUCH)$('#touch').classList.remove('hidden');}if(s.dock&&state==='docked')$('#dock').classList.remove('hidden');
+  P.q=P.q||{};P.q.flags=P.q.flags||{};P.q.flags['scn_'+s.id]=1;if(s.end)s.end(s);if(state==='fly')camQ.copy(ship.quaternion);}
+$('#scnSkip').addEventListener('click',e=>{e.stopPropagation();endScene();});
+addEventListener('keydown',e=>{if(!SCN)return;if(e.key==='Escape'||e.key==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();endScene();}},true);
+setInterval(()=>{if(!SCN)return;const gp=navigator.getGamepads?[...navigator.getGamepads()].find(g=>g&&g.connected):null;if(gp&&gp.buttons[9]&&gp.buttons[9].pressed)endScene();},150);
+function scnLines(s){let li=-1;for(let i=0;i<s.lines.length;i++)if(s.t>=s.lines[i][0])li=i;if(li!==s.li){s.li=li;const L=s.lines[li];if(!L){$('#scnSub').innerHTML='';return;}const S2=spk(L[1]);
+  $('#scnSub').innerHTML=`${portrait(S2.p,'m')}<div><b>${esc(S2.name)}</b><p>${esc(L[2])}</p></div>`;$('#scnSub').classList.remove('in');void $('#scnSub').offsetWidth;$('#scnSub').classList.add('in');sfx.click();}}
+const _sc1=new V3(),_sc2=new V3(),_sc3=new V3(),_scM=new THREE.Matrix4(),_scQ=new THREE.Quaternion();
+const SCAM={p:new V3(),q:new THREE.Quaternion(),f:60,init:false};
+function camAt(pos,look,fov,k){if(!SCAM.init){SCAM.p.copy(camera.position);SCAM.q.copy(camera.quaternion);SCAM.f=camera.fov;SCAM.init=true;}
+  SCAM.p.lerp(pos,k);_scM.lookAt(SCAM.p,look,UP);_scQ.setFromRotationMatrix(_scM);SCAM.q.slerp(_scQ,k);SCAM.f+=((fov||60)-SCAM.f)*k;
+  camera.position.copy(SCAM.p);camera.quaternion.copy(SCAM.q);camera.fov=SCAM.f;camera.updateProjectionMatrix();}
+const ease=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+// ---- scène : apparition d'une cible de quête
+const TGT_LINES={
+  3:[[0.3,'brann','Le voilà. L\'intercepteur qui a fait sauter le cargo d\'Ada.'],[3.9,{name:'Rhys Holt',pal:{bg:'#0b1c2e',skin:'#d9a988',hair:'#2a2d33',acc:'#00f0ff',style:0,extra:'visor'}},'Un coursier ? Le Consortium m\'envoie chasser des livreurs, maintenant ?']],
+  10:[[0.3,'nima','Il me garde dans sa cale. S\'il te plaît, fais vite…'],[3.9,{name:'Capitaine Sorel',pal:{bg:'#2a0b0b',skin:'#a86b47',hair:'#141418',acc:'#ff4d5e',style:0,extra:'scar'}},'Tu veux la fille ? Viens la chercher sous mes canons.']],
+  16:[[0.3,'teo','Le Vigilance. Trois cents mètres d\'acier et de mauvaises intentions.'],[3.9,'kael','Coursier. Tu n\'iras pas plus loin. Vigilance, verrouillez-le.']],
+  18:[[0.3,'sera','Ils sont là. Kael est venu en personne.'],[3.9,'kael','Lumen tombera ce soir. Rien de personnel, coursier.']]};
+function targetScene(m,e){const lines=TGT_LINES[m.qs];if(!lines)return;const big=m.qs===16||m.qs===18;if(big){e.baseS=2.4;e.root.scale.setScalar(2.4);}
+  const fw=new V3(0,0,-1).applyQuaternion(ship.quaternion).applyAxisAngle(UP,0.35).normalize(),from=ship.position.clone().addScaledVector(fw,big?700:560).add(new V3(0,big?60:30,0)),to=ship.position.clone().addScaledVector(fw,big?300:240).add(new V3(0,big?25:12,0));
+  const esc=enemies.filter(x=>x!==e&&x.escort===m.id).map((x,i)=>({x,o:new V3((i%2?1:-1)*(18+i*6),-6-i*3,14+i*8)}));
+  playScene({id:'tgt'+m.qs,dur:7.6,lines,tense:true,cap:big?m.target.toUpperCase():'',
+    tick(s){const k=Math.min(1,s.t/7.2);e.root.position.lerpVectors(from,to,ease(k));const p=e.root.position;lookFrom(e.root,p,ship.position);for(const q of esc){q.x.root.position.copy(p).add(_sc2.copy(q.o).applyQuaternion(e.root.quaternion));q.x.root.quaternion.copy(e.root.quaternion);}
+      _sc3.set(0,0,-3).applyQuaternion(e.root.quaternion);if(Math.random()<0.7)emit(p.x-_sc3.x*(big?4:1.5),p.y-_sc3.y,p.z-_sc3.z*(big?4:1.5),0,0,0,0xff4d4d,big?1.2:0.6,0.25);
+      if(s.t<3.8){const side=_sc2.set(1,0,0).applyQuaternion(e.root.quaternion);camAt(_sc3.copy(p).addScaledVector(side,big?34:14).add(new V3(0,big?9:4,0)).addScaledVector(new V3(0,0,-1).applyQuaternion(e.root.quaternion),big?30:12),p,big?52:48,s.shot!==1?1:0.08);s.shot=1;}
+      else{const len=PS.body.userData.len||7;camAt(_sc3.set(len*0.9,len*0.45,len*1.7).applyQuaternion(ship.quaternion).add(ship.position),p,big?30:38,s.shot!==2?1:0.06);s.shot=2;}},
+    end(){e.root.position.copy(to);lookFrom(e.root,to,ship.position);for(const q of esc)q.x.root.position.copy(to).add(_sc2.copy(q.o).applyQuaternion(e.root.quaternion));}});}
+const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+// ---- scène : première arrivée au Voile
+function veilScene(){const x=stations.find(s=>s.st.main)||stations[0];if(!x)return;const c=x.st.pos;
+  playScene({id:'veil',dur:9,lines:[[0.4,'lys','Bienvenue au Voile. Ici, personne ne t\'a vu entrer.'],[4.4,'lys','Coupe ton transpondeur et suis les balises. Les curieux ne ressortent pas.']],cap:'LE VOILE',
+    tick(s){const a=0.6+s.t*0.09,R=150-s.t*8;camAt(_sc1.set(c.x+Math.cos(a)*R,c.y+22-s.t*1.5,c.z+Math.sin(a)*R),_sc2.copy(c).add(_sc3.set(0,4,0)),50,s.shot?0.06:1);s.shot=1;}});}
+// ---- scène : épilogue
+const END_LINES={livrer:[[0.4,'sera','Le portail s\'ouvre. Après trois siècles, Lumen rejoint le réseau.'],[4.6,'ada','Tu as livré le dernier colis, petit. Je n\'aurais pas fait mieux.']],
+  garder:[[0.4,'sera','Personne ne saura. Lumen restera un refuge.'],[4.6,'ada','Certains colis ne doivent jamais arriver. Tu as bien choisi.']],
+  vendre:[[0.4,'kael','Une transaction exemplaire. Le Consortium vous remercie, coursier.'],[4.6,'sera','Ils arrivent avec leurs foreuses. Tu as vendu notre ciel.']],
+  frat:[[0.4,'lys','La Fraternité veillera sur Lumen. Personne n\'y entrera sans notre accord.'],[4.6,'sera','Ce n\'est pas la liberté. Mais ce n\'est pas l\'oubli non plus.']]};
+function endScene2(end){const x=stations.find(s=>s.st.main)||stations[0];const c=x?x.st.pos:new V3();const L=END_LINES[end]||END_LINES.livrer;
+  playScene({id:'end',dur:10,lines:L.concat([[8.6,'ada','Fin de la quête. La partie continue.']]),cap:'ÉPILOGUE',
+    tick(s){const a=s.t*0.12+2,R=95+s.t*4;camAt(_sc1.set(c.x+Math.cos(a)*R,c.y+14+s.t*2,c.z+Math.sin(a)*R),_sc2.copy(c),48,s.shot?0.05:1);s.shot=1;}});}
+const _qEnd=questEnd;questEnd=function(end,buyer){_qEnd(end,buyer);scnPending={fn:()=>endScene2(end),when:()=>!sheetOpen&&(state==='docked'||state==='fly')};};
+const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+// ---- boucle
+const _fxCamS=fxCam;window.fxCam=fxCam=function(dt){_fxCamS(dt);if(SCN){SCN.t+=dt;if(SCN.tick)SCN.tick(SCN,dt);scnLines(SCN);if(SCN&&SCN.t>=SCN.dur)endScene();}
+  else if(scnPending&&scnPending.when()){const f=scnPending.fn;scnPending=null;f();}};
+/* ================= AMBIANCES SONORES, MUSIQUE DYNAMIQUE, RADIO ================= */
+// ---- ambiance propre à chaque système (synthèse)
+const AMB={prime:{drone:[55,82.5],ncut:380,nlvl:0.35,ev:'beeps',every:[3,7]},kest:{drone:[98,147],ncut:900,nlvl:0.12,ev:'chimes',every:[1.5,4]},
+  ombra:{drone:[41,61.5],ncut:220,nlvl:0.6,ev:'clank',every:[2,5]},vesper:{drone:[65.4,98],ncut:600,nlvl:0.18,ev:'chirps',every:[2,6]},
+  thal:{drone:[49,73.5],ncut:500,nlvl:0.5,ev:'waves',every:[6,9]},corvus:{drone:[36.7,55],ncut:260,nlvl:0.55,ev:'creak',every:[3,7]},
+  veil:{drone:[46.2,48.9],ncut:700,nlvl:0.25,ev:'whisper',every:[3,6]},lumen:{drone:[130.8,196],ncut:1200,nlvl:0.1,ev:'shimmer',every:[1.2,3]}};
+const sysAmb={on:false,start(){if(!AC||!BUS)return;const a=AC;this.g=a.createGain();this.g.gain.value=0;this.g.connect(BUS.amb);
+    this.lp=a.createBiquadFilter();this.lp.type='lowpass';this.lp.frequency.value=400;this.lp.Q.value=1.5;this.lp.connect(this.g);
+    this.o1=a.createOscillator();this.o2=a.createOscillator();this.o1.type='sine';this.o2.type='triangle';this.og=a.createGain();this.og.gain.value=0.45;this.o1.connect(this.og);this.o2.connect(this.og);this.og.connect(this.lp);
+    this.lfo=a.createOscillator();this.lfo.frequency.value=0.07;this.lfg=a.createGain();this.lfg.gain.value=0.25;this.lfo.connect(this.lfg);this.lfg.connect(this.og.gain);
+    this.n=a.createBufferSource();this.n.buffer=noiseBuf();this.n.loop=true;this.nf=a.createBiquadFilter();this.nf.type='lowpass';this.nf.frequency.value=400;this.ng=a.createGain();this.ng.gain.value=0.3;this.n.connect(this.nf);this.nf.connect(this.ng);this.ng.connect(this.lp);
+    this.wl=a.createOscillator();this.wl.frequency.value=0.1;this.wlg=a.createGain();this.wlg.gain.value=0;this.wl.connect(this.wlg);this.wlg.connect(this.ng.gain);
+    for(const o of[this.o1,this.o2,this.lfo,this.n,this.wl])o.start();this.on=true;this.t=2;this.set(P.sys);},
+  set(sid){if(!this.on)return;const A=AMB[sid]||AMB.prime,t=AC.currentTime;this.A=A;this.o1.frequency.setTargetAtTime(A.drone[0],t,1.5);this.o2.frequency.setTargetAtTime(A.drone[1],t,1.5);
+    this.nf.frequency.setTargetAtTime(A.ncut,t,1);this.ng.gain.setTargetAtTime(A.nlvl,t,1);this.lp.frequency.setTargetAtTime(A.ncut*1.6+200,t,1);this.wlg.gain.setTargetAtTime(A.ev==='waves'?0.35:0,t,1);},
+  ping(f1,f2,d,type,v,dest){const a=AC,o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(0.04,d*0.2));g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(dest||this.g);o.start(t);o.stop(t+d+0.05);},
+  hiss(cut,q,d,v){const a=AC,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=noiseBuf();f.type='bandpass';f.frequency.setValueAtTime(cut,t);f.frequency.exponentialRampToValueAtTime(cut*0.5,t+d);f.Q.value=q;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*0.3);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f);f.connect(g);g.connect(this.g);s.start(t,Math.random()*0.5,d+0.1);},
+  event(){const e=this.A.ev,R=Math.random;
+    if(e==='beeps'){const f=pick([880,1320,990,1760]);this.ping(f,f,0.09,'square',0.12);if(R()<0.5)setTimeout(()=>this.ping(f*1.25,f*1.25,0.09,'square',0.1),120);}
+    else if(e==='chimes'){for(let i=0;i<(R()<0.4?3:1);i++)setTimeout(()=>{const f=pick([1568,1760,2093,2349,2637]);this.ping(f,f*0.998,2.4,'sine',0.18);this.ping(f*2.76,f*2.75,1.2,'sine',0.05);},i*170);}
+    else if(e==='clank'){this.hiss(rnd(1800,3200),9,0.35,0.5);this.ping(rnd(120,220),rnd(60,90),0.4,'square',0.12);if(R()<0.4)setTimeout(()=>this.hiss(2400,12,0.25,0.35),260);}
+    else if(e==='chirps'){const f=rnd(2200,3400);this.ping(f,f*1.4,0.08,'sine',0.12);setTimeout(()=>this.ping(f*1.1,f*1.6,0.07,'sine',0.1),110);if(R()<0.5)setTimeout(()=>this.ping(f,f*1.3,0.09,'sine',0.08),260);}
+    else if(e==='waves'){this.hiss(600,0.7,4.5,0.5);}
+    else if(e==='creak'){const f=rnd(90,160);this.ping(f,f*0.7,1.2,'sawtooth',0.05);this.hiss(400,4,1.6,0.25);}
+    else if(e==='whisper'){this.hiss(rnd(1200,2600),6,2.2,0.4);const f=rnd(300,420);this.ping(f,f*1.06,3,'sine',0.06);this.ping(f*1.5,f*1.45,3,'sine',0.04);}
+    else if(e==='shimmer'){const f=pick([1046,1318,1568,2093]);this.ping(f,f,1.6,'triangle',0.08);this.ping(f*1.5,f*1.5,1.2,'sine',0.05);}},
+  update(dt){if(!this.on)return;const fly=state==='fly'||state==='jump'||state==='dockanim'||state==='start',dock=state==='docked';
+    this.g.gain.setTargetAtTime(fly?0.11:dock?0.04:0.03,AC.currentTime,0.8);this.t-=dt;if(this.t<=0){this.t=rnd(...this.A.every);if(fly||dock)this.event();}}};
+// ---- couche percussions de combat (s'ajoute à la musique)
+music.combat=0;let combatT=0;
+const _mplay=music.play.bind(music);music.play=function(step,t,p){_mplay(step,t,p);const c=this.combat;if(c<0.05)return;const s16=step%16,spb=60/p.bpm;
+  if(s16%4===0){const g=this.env(t,0.003,0.2,0.35*c,this.out);const o=AC.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+0.16);o.connect(g);o.start(t);o.stop(t+0.25);}
+  if(s16===4||s16===12){const src=AC.createBufferSource();src.buffer=noiseBuf();const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=0.8;src.connect(bp);bp.connect(this.env(t,0.002,0.16,0.16*c,this.out));src.start(t,Math.random()*0.5,0.2);
+    const g=this.env(t,0.002,0.08,0.08*c,this.out);this.osc('triangle',190,t,0.1,g);}
+  {const src=AC.createBufferSource();src.buffer=noiseBuf();const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=8000;src.connect(hp);hp.connect(this.env(t,0.001,s16%2?0.03:0.05,(s16%2?0.025:0.045)*c,this.out));src.start(t,Math.random()*0.5,0.06);}
+  if(s16%2===0){const r=p.root+p.prog[Math.floor(step/16)%4];const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700+600*c;lp.Q.value=6;lp.connect(this.out);const g=this.env(t,0.004,spb*0.22,0.07*c,lp);this.osc('sawtooth',mtof(r-12+(s16%8===4?7:0)),t,spb*0.25,g);}
+  if(s16===14&&Math.floor(step/16)%4===3){for(let i=0;i<3;i++){const tt=t+i*spb/8;const g=this.env(tt,0.002,0.12,0.18*c,this.out);const o=AC.createOscillator();o.frequency.setValueAtTime(240-i*50,tt);o.frequency.exponentialRampToValueAtTime(80,tt+0.12);o.connect(g);o.start(tt);o.stop(tt+0.15);}}};
+function musicTick(dt){let tgt=0;if(state==='fly')for(const e of enemies){if(e.state==='leave')continue;const d=e.root.position.distanceTo(ship.position);if(e.kind==='fight'&&d<500)tgt=Math.max(tgt,d<250?1:0.6);else if(e.kind==='racket'&&d<300)tgt=Math.max(tgt,0.35);}
+  if(window.SCN_ON&&SCN&&SCN.tense)tgt=1;music.combat+=(tgt-music.combat)*Math.min(1,dt*(tgt>music.combat?1.2:0.35));
+  if(tgt>0.5&&combatT<=0){combatT=1;}else if(tgt===0)combatT=0;}
+// ---- radio des stations
+const RADIO={prime:['Trafic dense au portail de Kestrel, prévoir deux minutes d\'attente.','Le Consortium recrute des pilotes. Bonne paie, pas de questions sur ton passé.','Soirée néon ce soir au Dock Vega, entrée gratuite pour les coursiers.','Rappel : les tirs sont interdits à moins de deux kilomètres de la station.'],
+  kest:['Grand froid sur les serres de Port Givre. Le prix des vivres pourrait grimper.','Concours de sculpture sur glace demain. Venez nombreux.','Un iceberg dérive vers le Relais. Pilotes, gardez vos distances.','Les baies de givre sont arrivées. Odile Varga a déjà tout réservé.'],
+  ombra:['Sirène de fin de poste dans dix minutes. Libérez les quais.','Une foreuse a encore percé un conduit. Ça sent le soufre au secteur 4.','Gus Ferrand cherche des bras. Payé à la tonne.','Rappel : la Forge Rouille ne fait pas crédit.'],
+  vesper:['Floraison des orchidées lunaires cette semaine. Les serres sont ouvertes au public.','Le vin de cette année sera exceptionnel, disent les vignerons.','Les guides de Mira Sol proposent des balades en nébuleuse.','Pollen en suspension : nettoyez vos filtres.'],
+  thal:['Houle gravitationnelle prévue au large. Arrimez vos cargaisons.','Le concert de Zoé Lantern affiche complet.','La pêche aux méduses d\'orbite reprend demain.','Marée basse sur le Relais : les quais sud sont fermés.'],
+  corvus:['Les fouilles ont mis au jour un nouveau sas. Accès réservé aux archivistes.','Vent de poussière sur les excavations. Visibilité réduite.','Les archives d\'Inès Corre ouvrent leurs portes jeudi.','Patrouilles renforcées autour du camp. Restez sur les couloirs balisés.'],
+  veil:['… on ne dit rien, on ne voit rien …','Un ami a perdu son transpondeur. Si tu le trouves, garde-le.','Les prix du jour sont ceux qu\'on t\'annonce. Discute pas.','La Fraternité veille. Elle veille toujours.'],
+  lumen:['Le vent chante dans les tours ce soir. Écoutez.','Bienvenue aux voyageurs. Lumen n\'oublie pas ceux qui l\'ont trouvée.','Les jardins suspendus sont ouverts jusqu\'à l\'aube.','Rappel : on se déchausse au temple.']};
+let radioIdx=0,radioFlyT=rnd(70,110);
+function radioLine(){const L=RADIO[P.sys]||RADIO.prime;return L[radioIdx%L.length];}
+const _mtR=missionsTab;missionsTab=function(){return `<div class="radiot"><span>Radio ${esc(S[P.sys].name)}</span><p id="radioP">${esc(radioLine())}</p></div>`+_mtR();};
+setInterval(()=>{if(state!=='docked')return;radioIdx++;const el=$('#radioP');if(el){el.classList.remove('in');void el.offsetWidth;el.textContent=radioLine();el.classList.add('in');}},7000);
+function radioFly(dt){if(state!=='fly'||window.SCN_ON)return;radioFlyT-=dt;if(radioFlyT>0)return;radioFlyT=rnd(90,150);if(enemies.length)return;radioIdx++;
+  radio({name:'Radio '+S[P.sys].name,pal:{bg:'#14151b',skin:'#2a2d33',hair:'#1a1c22',acc:hex(S[P.sys].col3),style:0,extra:'visor'}},radioLine(),'Fréquence publique');}
+// ---- branchements
+const _fxTickA=fxTick;window.fxTick=fxTick=function(dt,run){_fxTickA(dt,run);if(AC&&BUS){if(!sysAmb.on)sysAmb.start();sysAmb.update(dt);}musicTick(dt);if(run)radioFly(dt);};
+const _ldA=loadSystem;loadSystem=function(sid){_ldA(sid);sysAmb.set(sid);};
+/* ================= ÉQUILIBRAGE ÉCONOMIQUE ================= */
+// ---- primes des missions
+const MUL={deliv:1.6,pax:1.6,express:1.4,multi:1.6,smug:0.72};
+const _genBal=genMissions;genMissions=function(stId){const out=_genBal(stId);
+  for(const m of out){if(m.qs||m.type==='bounty'||m.type==='recup'||m.type==='quest'||m.marrow||m.balanced)continue;m.balanced=true;let r=m.reward;
+    if(m.contract)r*=m.contract==='Zone rouge'?1.75:1.5;
+    else if(m.secret==='captive'){}
+    else if(m.sealed)r*=1.4;
+    else if(m.type==='order')r=r*1.14+90;
+    else r*=MUL[m.type]||1;
+    const d=m.to&&m.from?dist(stSys(m.from),stSys(m.to)):0;if(d>1)r*=Math.pow(1.15,d-1);
+    m.reward=r10(r);}
+  return out;};
+// ---- primes de chasse
+[null,900,2200,4800,9000,16000].forEach((v,i)=>{if(v&&DIFF[i])DIFF[i].rew=v;});
+// ---- vaisseaux : escalier lissé
+if(!window._shipBal){window._shipBal=1;for(const d of SHIPCAT){if(d.r===1)d.price=Math.round(d.price*0.85/500)*500;else if(d.r===2)d.price=Math.round(d.price*0.92/500)*500;}}
+// ---- commerce : écart achat/revente, stock moins extrême, saturation, routes de forte demande
+const _tkB=tradeK;window.tradeK=tradeK=function(dir,sid){return _tkB(dir,sid)*(dir>0?1.08/1.06:0.90/0.92);};
+function ensureEco(){if(!P.satur)P.satur={};if(!P.demand)P.demand={list:[],until:0};}
+function rollDemand(){ensureEco();const L=[];const sys=SYS.filter(s=>known(s.id));let guard=0;
+  while(L.length<3&&guard++<60){const s=pick(sys),g=pick(GOODS.filter(x=>!x.illegal&&!s.produces.includes(x.id)&&market[s.id][x.id]));if(!g||L.some(x=>x.sid===s.id||x.gid===g.id))continue;L.push({sid:s.id,gid:g.id});}
+  P.demand={list:L,until:flightClock+1200};}
+const demandOf=(sid,gid)=>{ensureEco();return P.demand.list.find(x=>x.sid===sid&&x.gid===gid);};
+priceOf=function(sid,gid){const s=S[sid],g=G[gid],m=market[sid][gid];if(!m)return null;
+  const prod=s.produces.includes(gid);let d=9;for(const o of SYS)if(o.produces.includes(gid))d=Math.min(d,dist(sid,o.id));
+  const f=prod?0.65:(1+0.3*d),r=s.rare[gid]||1,sd=clamp(Math.pow(m.target/Math.max(m.stock,1),0.5),0.7,1.8);
+  ensureEco();const dm=demandOf(sid,gid),n=P.satur[sid+'|'+gid]||0,sat=Math.max(0.65,1-n*(dm?0.003:0.008));
+  return g.base*f*r*sd*evMul(sid,gid)*(dm?1.35:1)*sat;};
+const _tradeB=trade;trade=function(g,n){const before=(P.cargo&&P.cargo[g])||0;_tradeB(g,n);const after=(P.cargo&&P.cargo[g])||0;if(after<before){ensureEco();const k=P.sys+'|'+g;P.satur[k]=(P.satur[k]||0)+(before-after);}};
+setInterval(()=>{if(!P.satur)return;for(const k in P.satur){P.satur[k]*=0.93;if(P.satur[k]<0.5)delete P.satur[k];}},10000);
+function demandHTML(){ensureEco();if(!P.demand.list.length)return '';const here=P.demand.list.filter(x=>x.sid===P.sys),far=P.demand.list.filter(x=>x.sid!==P.sys);
+  return `<div class="demand"><b>Forte demande</b>${here.map(x=>`<span class="dh">${esc(G[x.gid].name)} ici · +35 %</span>`).join('')}${far.map(x=>`<span>${esc(G[x.gid].name)} → ${esc(S[x.sid].name)}</span>`).join('')}<small>Prix majorés et marché qui sature deux fois moins vite. Se renouvelle toutes les 20 min de vol.</small></div>`;}
+const _mktB=marketTab;marketTab=function(){return demandHTML()+_mktB();};
+// ---- contrebande : amende de douane, pirates attirés
+const _ccB=customsCheck;customsCheck=function(){const sm=P.missions.filter(m=>m.type==='smug');_ccB();const caught=sm.filter(m=>!P.missions.includes(m));
+  if(caught.length){const f=caught.reduce((a,m)=>a+m.reward*2,0),paid=Math.min(P.credits,f);P.credits-=paid;addRep(P.sys,-3);dockMsgs.push({bad:true,text:`Amende pour contrebande : ${fmt(paid)} cr (le double de la prime promise).`});}};
+const hotCargo=()=>illegalUnits()>0||P.missions.some(m=>m.type==='smug'||m.type==='arr'||m.secret==='captive'||m.hot);
+const _amB=ambushMul;window.ambushMul=ambushMul=function(){return _amB()*(hotCargo()?1.5:1);};
+// ---- combat : butin de munitions
+const _keB=killEnemy;killEnemy=function(e){const loot=Math.random()<0.3;_keB(e);if(loot&&P.ammo){const k=Math.random()<0.6?'missile':'mine';if(P.ammo[k]<WEP[k].max){P.ammo[k]++;toast(`Butin : 1 ${k==='missile'?'missile':'mine'} récupéré`,'good');}}};
+
+/* ================= DETTE : remboursement libre + missions spéciales de Marrow ================= */
+function ensureMs(){if(!P.mspec)P.mspec={next:flightClock+420,done:0,offer:null};}
+function debtTick(){if(!P.debt)return;ensureMs();if(debtActive())P.debt.inst=flightClock<3600?400:700;}
+setInterval(debtTick,2000);
+function payDebtAll(){const d=P.debt,c=Math.round(d.amt*0.85);if(P.credits<c)return;P.credits-=c;logE(`Dette soldée d'un coup avec remise : ${fmt(c)} cr au lieu de ${fmt(d.amt)}`);d.amt=0;sfx.cash();queueSheet(debtFreed);checkAch();renderDock();}
+function debtTabHTML(){const d=P.debt;if(!d)return '<p class="muted">Aucune dette.</p>';ensureMs();
+  const spec=`<h3>Missions spéciales de Marrow</h3><p class="muted">${P.mspec.done?`${P.mspec.done} mission${P.mspec.done>1?'s':''} accomplie${P.mspec.done>1?'s':''} pour elle.`:'Elle te contactera quand elle aura un travail.'} ${P.mspec.done>=3?'Elle te fait confiance : la prochaine échéance manquée ne coûtera pas d\'intérêts.':'Au bout de trois, elle te fera une fleur sur les intérêts.'}</p>`;
+  if(d.amt<=0)return `<p>Dette remboursée.${d.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes, et ses missions spéciales te paient en crédits.':''}</p>`+(d.partner?spec:'');
+  const n=Math.min(d.inst,d.amt),mx=Math.max(100,Math.min(P.credits,d.amt)),v=Math.min(mx,Math.max(100,Math.round(mx/2/100)*100)),all=Math.round(d.amt*0.85);
+  return `<article class="card"><div class="dlg">${portrait('marrow')}<div class="who"><b>Ilse Marrow</b><small>Armatrice · ta créancière</small><p class="sub" style="margin:6px 0">Reste dû : <b style="color:var(--yel)">${fmt(d.amt)} cr</b> · échéance de ${fmt(n)} cr ${debtDue()?'<span class="warn">due maintenant</span>':'dans '+ftime(d.next-flightClock)+' de vol'} · échéances manquées : ${d.missed}</p>
+    <p class="sub" style="margin:0">Échéances de 400 cr pendant la première heure de vol, puis 700 cr. Une échéance manquée ajoute 8 % d'intérêts${d.grace?' (la prochaine est pardonnée)':''}. Deux, et ses recouvreurs t'attendent en vol.</p></div></div></article>
+    <div class="debtpay"><label>Rembourser <b id="dpV">${fmt(v)}</b> cr<input type="range" id="dpR" min="100" max="${mx}" step="100" value="${v}" ${P.credits<100?'disabled':''}></label>
+    <div class="bb" style="justify-content:flex-start">${debtDue()?`<button class="btn" data-act="x-debt">Régler l'échéance · ${fmt(n)} cr</button>`:''}<button class="btn alt" data-act="x-payv" ${P.credits<100?'disabled':''}>Rembourser ce montant</button><button class="btn alt" data-act="x-payall" ${P.credits<all?'disabled':''}>Tout solder · ${fmt(all)} cr <small>(−15 %)</small></button></div></div>`+spec;}
+const _pilB=pilotTab;pilotTab=function(){if(pilTab!=='debt')return _pilB();const t=pilTab;pilTab='__';let h=_pilB();pilTab=t;h=h.replace('<button class="" data-act="x-pil" data-k="debt"','<button class="on" data-act="x-pil" data-k="debt"');return h+debtTabHTML();};
+document.addEventListener('input',e=>{if(e.target.id==='dpR'){$('#dpV').textContent=fmt(+e.target.value);}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="x-payv"],[data-act="x-payall"]');if(!b)return;e.stopPropagation();
+  if(b.dataset.act==='x-payall')payDebtAll();else{const r=$('#dpR');if(r){payDebt(+r.value);renderDock();}}},true);
+const _dmB=debtMiss;debtMiss=function(){const d=P.debt;if(d&&d.grace){d.grace=0;d.missed++;d.next=flightClock+DEBT_PERIOD*0.6;logE('Échéance manquée, Marrow ferme les yeux cette fois');toast('Marrow te fait une fleur : pas d\'intérêts cette fois','good');if(state==='docked')renderDock();return;}_dmB();};
+// ---- missions spéciales
+const MS_NAMES=['Orso le Tricheur','Dame Vexa','les frères Pell','Kiro Malin','le comptable Ferrand','Nadja Sept-Doigts'];
+function marrowOffer(){ensureMs();const L=pilotLvl(),from=P.at,sid=P.sys,partner=!debtActive();const known2=Object.values(ST).filter(o=>known(o.sys)&&o.id!==from);
+  const types=['recouv','discret','vip','saisie'].filter(t=>t!=='vip'||freeCab()>=1).filter(t=>t!=='discret'||freeCargo()>=2);const t=pick(types);let m=null,txt='';const debtCut=[2500,1500,2000,1800],K=partner?1.4:1;
+  if(t==='recouv'){const zs=SYS.filter(s=>known(s.id)&&s.danger>=0.3);const z=pick(zs.length?zs:SYS.filter(s=>known(s.id)));const who=pick(MS_NAMES),diff=L>=6?3:2;
+    m={type:'bounty',zsys:z.id,diff,target:who,units:0,to:'prime',reward:r10(600*K),time:1500,killed:false,fac:'guild'};m.marrow={debt:2500,t};
+    txt=`${who} me doit beaucoup plus que toi, et ne compte pas payer. Il se cache à ${S[z.id].name}. Abats-le, reviens à Station Halo, et j'efface ${partner?'… disons que je te paie':'2 500 cr de ta dette'}.`;}
+  else if(t==='discret'){const d=pick(known2.filter(o=>dist(sid,o.sys)>=1&&dist(sid,o.sys)<=2))||pick(known2),h=dist(sid,d.sys);
+    m={type:'deliv',sealed:true,hot:true,to:d.id,units:2,fragile:false,cond:100,reward:r10(400*K),time:Math.round(100+h*80)};m.marrow={debt:1500,t};
+    txt=`Deux caisses pour ${stName(d.id)}. Elles n'existent pas, tu ne les as jamais vues, et la douane non plus. Délai serré. ${partner?'Bien payé.':'1 500 cr de moins sur ta dette, et 400 pour tes frais.'}`;}
+  else if(t==='vip'){const d=pick(known2.filter(o=>dist(sid,o.sys)===2))||pick(known2),h=dist(sid,d.sys);
+    m={type:'pax',to:d.id,pax:1,vip:true,sat:100,req:'noboost',reward:r10(300*K),time:Math.round(120+h*95)};m.marrow={debt:2000,t};
+    txt=`Un de mes associés doit rejoindre ${stName(d.id)}. Il déteste les secousses : pas de boost. Il me racontera le voyage. ${partner?'Prime habituelle.':'2 000 cr effacés si tout se passe bien.'}`;}
+  else{const g=pick(['relic','wine','data','lux']),q=4;m={type:'order',to:'prime',good:g,qty:q,reward:r10(priceOf('prime',g)*q*1.2*K),time:900};m.marrow={debt:1800,t};
+    txt=`J'ai promis ${q} ${G[g].name} à un client qui ne connaît pas la patience. Trouve-les et rapporte-les à Station Halo. ${partner?'Remboursé, avec une marge.':'Je te les rembourse, et j\'efface 1 800 cr.'}`;}
+  if(partner)m.marrow.debt=0,m.reward=r10(m.reward+m.marrow.debt+(debtCut[['recouv','discret','vip','saisie'].indexOf(t)]*1.2));
+  m.id=MID++;m.from=from;m.left=m.time;return {m,txt};}
+function marrowCall(){ensureMs();const o=marrowOffer();P.mspec.offer=null;
+  talk('marrow',o.txt,[{label:'Accepter',sub:o.m.marrow.debt?`Dette −${fmt(o.m.marrow.debt)} cr${o.m.reward?` · +${fmt(o.m.reward)} cr`:''}`:`+${fmt(o.m.reward)} cr`,fn:()=>{if(P.missions.filter(x=>!x.notimer).length>=5){toast('Tu as déjà 5 missions en cours','bad');return;}P.missions.push(o.m);P.tracked=o.m.id;logE('Mission spéciale de Marrow acceptée');renderDock();}},
+    {label:'Pas cette fois',ghost:true,sub:'Elle rappellera plus tard',fn:()=>{P.mspec.next=flightClock+300;}}],'Appel holo · mission spéciale');}
+function marrowTick(){if(!P.debt||(!debtActive()&&!P.debt.partner))return;ensureMs();if(P.missions.some(m=>m.marrow))return;if(flightClock<P.mspec.next)return;
+  if(state==='fly'&&!P.mspec.offer){P.mspec.offer=1;radio('marrow','J\'ai un travail pour toi, coursier. Accoste quelque part, on en parle.','Ilse Marrow');}
+  if(state==='docked'&&!sheetOpen&&P.mspec.offer!==2){P.mspec.offer=2;P.mspec.next=flightClock+rnd(540,780);queueSheet(marrowCall);}}
+setInterval(marrowTick,1500);
+const _afB=window.afterDeliver;window.afterDeliver=afterDeliver=function(m,bd){_afB(m,bd);
+  if(m.secret==='captive'&&!m.freed){addFrep('guild',-5);toast('La Guilde apprend ce que tu as livré : réputation en baisse','bad');}
+  if(m.marrow){ensureMs();P.mspec.done++;const d=P.debt;let msg='';if(d&&debtActive()&&m.marrow.debt){const c=Math.min(d.amt,m.marrow.debt);d.amt-=c;logE(`Mission spéciale : dette réduite de ${fmt(c)} cr`);msg=`Travail propre. J'efface ${fmt(c)} cr. Il te reste ${fmt(d.amt)} cr.`;if(d.amt<=0)queueSheet(debtFreed);}
+    else msg='Travail propre, associé. Comme d\'habitude.';if(P.mspec.done===3&&d){d.grace=1;msg+=' Et puisque tu es fiable : ta prochaine échéance manquée, je ne compterai pas d\'intérêts.';}
+    queueSheet(()=>talk('marrow',msg,[{label:'À la prochaine'}],'Mission spéciale'));}};
+const _mfB=window.onMissionFail;window.onMissionFail=function(m,why){if(_mfB)_mfB(m,why);if(m.marrow&&P.debt){if(debtActive())P.debt.amt+=600;toast(debtActive()?'Marrow n\'aime pas les échecs : +600 cr sur ta dette':'Marrow est déçue','bad');}};
+const _abB=abandon;abandon=function(id){const m=P.missions.find(x=>x.id===id);_abB(id);if(m&&m.marrow&&!P.missions.includes(m)&&!m.client)window.onMissionFail(m,'abandon');};
+const _acB=activeCard;activeCard=function(m){let h=_acB(m);if(!m.marrow)return h;return h.replace(/<article class="card([^"]*)"><div>/,`<article class="card$1 clcard chain"><div><div class="clstrip">${portrait('marrow','s')}<span><b>Ilse Marrow</b><small><em>Mission spéciale</em>${m.marrow.debt?` · dette −${fmt(m.marrow.debt)} cr`:''}</small></span></div>`);};
+// ---- branchements
+const _fxTickB=fxTick;window.fxTick=fxTick=function(dt,run){_fxTickB(dt,run);ensureEco();if(state!=='start'&&flightClock>=P.demand.until)rollDemand();};
 /* RPG-JS-END */
 }
 </script>
