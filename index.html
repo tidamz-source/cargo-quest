@@ -317,6 +317,8 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -466,6 +468,40 @@ body.touch #radio{left:50%;transform:translateX(-50%);bottom:calc(150px + var(--
 body.touch #bAuto{bottom:calc(178px + var(--sb));right:auto;left:50%;transform:translateX(130px)}
 body.touch #bAuto kbd,body.pad #bAuto kbd{display:none}
 @media (max-height:500px){#bAuto{zoom:.75}body.touch #bAuto{bottom:calc(86px + var(--sb))}}
+
+/* ====== densité : onglets + boutons sur une ligne, listes et aperçus défilent séparément ====== */
+.tabrow{display:flex;align-items:flex-end;border-bottom:1px solid var(--line);flex:none;min-width:0}
+.tabrow .tabs{flex:1;min-width:0;border-bottom:0}
+.tabrow .df{flex:none;border:0;background:none;padding:6px 18px 6px 8px;gap:8px;align-items:center}
+.tabrow .df .btn{min-height:38px;padding:6px 16px}
+.tabrow .df .btn.big{font-size:17px;padding:6px 22px}
+@media (min-width:701px){
+  .dbody:has(>.split){display:flex;flex-direction:column;overflow:auto}
+  .dbody>.split{flex:0 0 auto;height:calc(100% - 44px);min-height:220px}
+  .dbody>.split:first-child{height:100%}
+  .dbody>.split>.lst{max-height:none;overflow:auto;min-height:0}
+  .dbody>.split>.pvbox{overflow:auto;min-height:0;align-content:start}
+  .dockbox:has(.dbody>.split){height:100%}
+}
+@media (orientation:landscape) and (max-height:520px){
+
+  .dh{padding:5px 14px;gap:4px 14px;flex-wrap:nowrap}
+  .dh>div:first-child{display:flex;align-items:center;gap:14px;min-width:0}
+  .dh h2{font-size:19px;white-space:nowrap}
+  .dh .rep{margin:0;min-width:120px;font-size:11.5px;gap:2px}
+  .dstat{font-size:11.5px;gap:1px 12px;grid-auto-flow:row;grid-template-columns:auto auto;justify-items:end}
+  .dstat .cr{font-size:17px;grid-row:span 2}
+  .msgs{padding:3px 14px;max-height:none}.msgs p{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msgs p:not(:last-child){display:none}
+  .tabs{padding:2px 10px 0;gap:0}.tab{min-height:34px;padding:4px 10px;font-size:14px}
+  .tabrow .df{padding:3px 12px 3px 6px}.tabrow .df .btn{min-height:32px;padding:4px 12px;font-size:13px}.tabrow .df .btn.big{font-size:15px;padding:4px 18px}
+  .dbody{padding:8px 12px;gap:6px}
+  .subtabs{gap:4px;flex-wrap:nowrap;overflow-x:auto;flex:none}.subtabs button{min-height:30px;padding:3px 9px;font-size:12px;white-space:nowrap}
+  .pvslot.big{height:38vh}.pvslot,.pvslot.sm{height:30vh}
+  .pvbox{gap:6px;padding:0 0 6px}.pvinfo{font-size:12.5px;gap:4px}
+  .card{padding:6px 10px}
+  .lst{gap:3px}
+  .contact{padding:4px 8px}
+}
 /* RPG-CSS-END */
 </style>
 </head>
@@ -1789,9 +1825,12 @@ canvas.addEventListener('pointerdown',()=>{ac();});
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse')mouse.fire=false;});
 addEventListener('pointerdown',()=>{if(AC&&AC.state==='suspended')AC.resume();});
 // joystick tactile
-const stick={id:null,x:0,y:0,cx:0,cy:0},stEl=$('#stick'),kn=$('#knob');
-function moveStick(e){const R=52;let dx=e.clientX-stick.cx,dy=e.clientY-stick.cy;const l=Math.hypot(dx,dy);if(l>R){dx*=R/l;dy*=R/l;}stick.x=dx/R;stick.y=dy/R;kn.style.transform=`translate(${dx}px,${dy}px)`;}
-stEl.addEventListener('pointerdown',e=>{e.preventDefault();ac();stick.id=e.pointerId;const r=stEl.getBoundingClientRect();stick.cx=r.left+r.width/2;stick.cy=r.top+r.height/2;try{stEl.setPointerCapture(e.pointerId);}catch(_){}moveStick(e);});
+// joystick « flottant » : le centre se place là où le pouce se pose, donc aucun à-coup au premier contact
+const stick={id:null,x:0,y:0,cx:0,cy:0,ox:0,oy:0},stEl=$('#stick'),kn=$('#knob');
+function moveStick(e){const R=46,DZ=0.1;let dx=e.clientX-stick.cx,dy=e.clientY-stick.cy;const l=Math.hypot(dx,dy);if(l>R){dx*=R/l;dy*=R/l;}
+  let x=dx/R,y=dy/R;const m=Math.hypot(x,y);if(m<DZ){x=y=0;}else{const k=(m-DZ)/(1-DZ)/m;x*=k;y*=k;}stick.x=x;stick.y=y;kn.style.transform=`translate(${stick.ox+dx/stick.z}px,${stick.oy+dy/stick.z}px)`;}
+stEl.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(stick.id!==null)return;stick.id=e.pointerId;const r=stEl.getBoundingClientRect(),z=stEl.offsetWidth?r.width/stEl.offsetWidth:1;
+  stick.z=z||1;stick.cx=e.clientX;stick.cy=e.clientY;stick.ox=(e.clientX-(r.left+r.width/2))/z;stick.oy=(e.clientY-(r.top+r.height/2))/z;stick.x=stick.y=0;kn.style.transform=`translate(${stick.ox}px,${stick.oy}px)`;try{stEl.setPointerCapture(e.pointerId);}catch(_){}});
 stEl.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)moveStick(e);});
 const endStick=e=>{if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;kn.style.transform='';}};
 stEl.addEventListener('pointerup',endStick);stEl.addEventListener('pointercancel',endStick);
@@ -3015,9 +3054,9 @@ renderDock=function(reset){
   <header class="dh"><div><h2>${esc(stName(P.at))}</h2><p>${esc(s.name)}${ST[P.at].main?'':' · avant-poste'}${f?` · ${esc(FACT[f].name)}`:''} · ${esc(s.desc)}</p>${repBadge(P.sys)}${lvlBadge()}</div>
    <div class="dstat"><span class="cr">${fmt(P.credits)} <small>cr</small></span>${P.garage?'<span>Pas encore de vaisseau</span>':`<span>${esc(SH().name)} · ${RAR[SH().r]}</span><span>Soute ${cap()-freeCargo()}/${cap()} · Cabines ${paxUsed()}/${cabins()}</span><span>Coque ${Math.round(P.hull)}/${maxHull()} · Carburant ${Math.round(P.fuel)}/${maxFuel()}</span>`}${debtActive()?`<span style="color:#ffb0b8">Dette ${fmt(P.debt.amt)} cr · échéance ${debtDue()?'<b>due</b>':'dans '+ftime(P.debt.next-flightClock)}</span>`:''}</div></header>
   ${dockMsgs.length?`<div class="msgs">${dockMsgs.map(m=>`<p class="${m.bad?'bad':m.good?'good':''}">${esc(m.text)}</p>`).join('')}</div>`:''}
-  <nav class="tabs">${tabs.map(([k,l])=>`<button class="tab ${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</nav>
-  <div class="dbody">${content}</div>
-  <footer class="df"><button class="btn ghost" data-act="map">Carte</button><button class="btn big" data-act="undock" ${P.garage?'disabled':''}>Décoller</button></footer>`;
+  <div class="tabrow"><nav class="tabs">${tabs.map(([k,l])=>`<button class="tab ${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</nav>
+  <footer class="df"><button class="btn ghost" data-act="map">Carte</button><button class="btn big" data-act="undock" ${P.garage?'disabled':''}>Décoller</button></footer></div>
+  <div class="dbody">${content}</div>`;
   if(sc)$('#dockbox .dbody').scrollTop=sc;
   save();afterDockRender();tutCheck();};
 const _afterDockRender=afterDockRender;
