@@ -326,6 +326,7 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -1739,7 +1740,7 @@ function stTex(kind){if(stTexC[kind])return stTexC[kind];const R=mulberry(kind.l
 function SM(col,kind,rx,ry){const t=stTex(kind),m=t.map.clone(),e=t.em.clone();for(const q of[m,e]){q.needsUpdate=true;q.repeat.set(rx||1,ry||1);}
   return new THREE.MeshToonMaterial({color:col,map:m,emissive:0xffffff,emissiveMap:e,gradientMap:grad});}
 function stKit(col){const hull=0xc3c8d0,c=new THREE.Color(col);
-  const M={g:toon(0x3a3f48),d:toon(0x23272e),l:toon(0x8a909a),a:toon(col,c.clone().multiplyScalar(0.22)),w:new THREE.MeshBasicMaterial({color:col}),y:new THREE.MeshBasicMaterial({color:0xffd08a}),
+  const M={g:toon(0x3a3f48),d:toon(0x23272e),l:toon(0x8a909a),a:SM(new THREE.Color(hull).lerp(c,0.3),'ind',1,1),acc:toon(col,c.clone().multiplyScalar(0.3)),w:new THREE.MeshBasicMaterial({color:col}),y:new THREE.MeshBasicMaterial({color:0xffd08a}),
     r:new THREE.MeshBasicMaterial({color:0xff3b4a}),v:new THREE.MeshBasicMaterial({color:0x4dff9a}),hab:SM(hull,'hab',4,1),band:SM(hull,'band',3,1),baie:SM(hull,'baie',2,1),ind:SM(0xb7bcc4,'ind',2,1),pan:SM(0xffffff,'solaire',2,1),
     glass:new THREE.MeshToonMaterial({color:new THREE.Color(col).lerp(new THREE.Color(0x9ff3ff),0.6),gradientMap:grad,transparent:true,opacity:0.42,depthWrite:false,emissive:0x0a2030})};
   const add=(par,geo,m,p,r,s)=>{const o=new THREE.Mesh(geo,typeof m==='string'?M[m]:m);if(p)o.position.set(p[0],p[1],p[2]);if(r)o.rotation.set(r[0],r[1],r[2]);if(s)o.scale.set(s[0],s[1],s[2]);par.add(o);return o;};
@@ -1751,8 +1752,16 @@ function stKit(col){const hull=0xc3c8d0,c=new THREE.Color(col);
     add(h,new THREE.CylinderGeometry(1.6,1.9,1.4,16),'g',[R+len+0.6,0,0],[0,0,Math.PI/2]);add(h,new THREE.TorusGeometry(1.5,0.16,6,24),'y',[R+len+1.35,0,0],[0,Math.PI/2,0]);
     add(h,new THREE.SphereGeometry(0.28,6,4),'r',[R+len+0.6,1.9,0]);add(h,new THREE.SphereGeometry(0.28,6,4),'v',[R+len+0.6,-1.9,0]);return h;};
   const lathe=(par,pts,m,seg,p)=>add(par,new THREE.LatheGeometry(pts.map(([r,y])=>new V2(r,y)),seg||32),m,p);
+  // module habitable : cylindre à hublots, rainures, capots, liseré d'accent, support
+  const pod=(par,p,ry,len,r)=>{const h=new THREE.Group();h.position.set(p[0],p[1],p[2]);h.rotation.y=ry;par.add(h);
+    add(h,new THREE.CylinderGeometry(r,r,len,14),SM(hull,'band',2,0.5),null,[Math.PI/2,0,0]);
+    for(const z of[-len/2,len/2])add(h,new THREE.SphereGeometry(r,14,8,0,Math.PI*2,0,Math.PI/2),'l',[0,0,z],[z>0?Math.PI/2:-Math.PI/2,0,0],[1,0.45,1]);
+    for(const z of[-len*0.3,len*0.3])add(h,new THREE.TorusGeometry(r*1.01,0.08,4,20),'d',[0,0,z]);
+    add(h,new THREE.TorusGeometry(r*1.02,0.14,4,20),'acc',[0,0,0]);
+    add(h,new THREE.BoxGeometry(r*0.5,r*0.9,len*0.4),'g',[0,-r*1.1,0]);
+    add(h,new THREE.BoxGeometry(0.08,r*1.4,len*0.5),'l',[r*1.05,r*0.2,0]);return h;};
   const ant=(par,y,h)=>{add(par,new THREE.CylinderGeometry(0.22,0.22,h,6),'l',[0,y+h/2,0]);add(par,new THREE.SphereGeometry(0.5,8,6),'y',[0,y+h,0]);add(par,new THREE.BoxGeometry(3,0.12,0.12),'l',[0,y+h*0.7,0]);};
-  return {M,add,groove,dock,lathe,ant};}
+  return {M,add,groove,dock,lathe,ant,pod};}
 
 const STD={
   roue(K,s){const{add,groove,dock,lathe,ant}=K;
@@ -1760,12 +1769,12 @@ const STD={
     const ring=add(s,new THREE.TorusGeometry(16,2.3,12,64),'hab',null,[Math.PI/2,0,0]);ring.material=SM(0xc3c8d0,'hab',8,1);
     for(let i=0;i<16;i++){const a=i/16*Math.PI*2;add(s,new THREE.TorusGeometry(2.38,0.14,6,16),'d',[Math.cos(a)*16,0,Math.sin(a)*16],[0,-a,0]);}
     for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;const sp=add(s,new THREE.CylinderGeometry(0.7,0.7,12,8),'l',[Math.cos(a)*10,0,Math.sin(a)*10],[0,0,Math.PI/2]);sp.rotation.y=-a;sp.rotation.order='YXZ';sp.rotation.set(0,-a,Math.PI/2);}
-    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;add(s,new THREE.BoxGeometry(2.6,2.6,4.4),'a',[Math.cos(a)*16,3.2,Math.sin(a)*16],[0,-a,0]);}
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;K.pod(s,[Math.cos(a)*16,3.6,Math.sin(a)*16],-a,4.6,1.25);}
     dock(s,0,4.2,-8,5);dock(s,Math.PI,4.2,-8,5);ant(s,11,9);return 19;},
   gyro(K,s){const{add,groove,dock,ant}=K;
     add(s,new THREE.SphereGeometry(6.5,32,20),'hab').material=SM(0xc3c8d0,'hab',3,1.5);groove(s,6.55,0,0.18);
     for(const t of[0.6,-0.6]){const g=new THREE.Group();g.rotation.x=t;s.add(g);add(g,new THREE.TorusGeometry(14,1.3,10,64),'band',null,[Math.PI/2,0,0]).material=SM(0xc3c8d0,'band',10,1);
-      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;add(g,new THREE.BoxGeometry(1.8,1.8,3),i%2?'a':'l',[Math.cos(a)*14,0,Math.sin(a)*14],[0,-a,0]);}
+      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;if(i%2)K.pod(g,[Math.cos(a)*14,1.6,Math.sin(a)*14],-a,3.2,0.9);else add(g,new THREE.BoxGeometry(1.8,1.8,3),'l',[Math.cos(a)*14,0,Math.sin(a)*14],[0,-a,0]);}
       for(const a of[0,Math.PI])add(g,new THREE.CylinderGeometry(0.45,0.45,7.5,6),'l',[Math.cos(a)*10,0,Math.sin(a)*10],[0,0,Math.PI/2]);}
     dock(s,Math.PI/2,6,0,6);dock(s,-Math.PI/2,6,0,6);ant(s,6,7);return 16;},
   aiguille(K,s){const{add,groove,dock,lathe,ant}=K;
