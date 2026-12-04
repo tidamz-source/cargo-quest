@@ -356,6 +356,13 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
+
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -723,8 +730,8 @@ body.touch #tbtns{grid-template-columns:repeat(3,72px)}body.touch #radar{bottom:
 .enav .emap{display:inline-flex;align-items:center;gap:7px;min-height:48px;font:600 16px 'Chakra Petch',Barlow}
 .enav .btn.big{min-height:54px;padding:0 38px;font:700 19px 'Chakra Petch',Barlow;letter-spacing:.06em}
 /* code couleur : jaune = argent + action principale ; cyan = navigation et actions secondaires */
-#dock .dbody .btn:not(.big):not(.ghost):not(.alt):not([data-act=deliver]):not(:disabled),#dock .todo .btn:not([data-act=deliver]):not(.ghost){background:rgba(0,240,255,.08);color:#bff9ff;box-shadow:inset 0 0 0 1px rgba(0,240,255,.55)}
-#dock .dbody .btn:not(.big):not(.ghost):not(.alt):not([data-act=deliver]):not(:disabled):hover,#dock .todo .btn:not([data-act=deliver]):not(.ghost):hover{background:rgba(0,240,255,.2);color:#fff}
+#dock .dbody .btn:not(.big):not(.ghost):not(.alt):not([data-act=deliver]):not([data-act=x-mbuy]):not([data-act=x-minst]):not([data-act=x-buyship]):not([data-act=x-gbuy]):not([data-act=x-dbuy]):not(:disabled),#dock .todo .btn:not([data-act=deliver]):not(.ghost){background:rgba(0,240,255,.08);color:#bff9ff;box-shadow:inset 0 0 0 1px rgba(0,240,255,.55)}
+#dock .dbody .btn:not(.big):not(.ghost):not(.alt):not([data-act=deliver]):not([data-act=x-mbuy]):not([data-act=x-minst]):not([data-act=x-buyship]):not([data-act=x-gbuy]):not([data-act=x-dbuy]):not(:disabled):hover,#dock .todo .btn:not([data-act=deliver]):not(.ghost):hover{background:rgba(0,240,255,.2);color:#fff}
 /* téléphone en paysage */
 @media (orientation:landscape) and (max-height:520px){
   .eh{top:calc(6px + var(--st));left:calc(14px + var(--sl));right:calc(14px + var(--sr))}
@@ -757,6 +764,34 @@ body.vet #speed .hint{display:none}
   .hubL{bottom:calc(66px + var(--sb));max-height:none;align-self:stretch;padding:8px 10px;gap:5px}
   .hs-b{flex-direction:column;gap:4px}.hubL .gau{gap:2px}.hubR{padding:6px 8px}
 }
+/* bandeau soute / cabines */
+.ept{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px 0;flex-wrap:wrap}
+.capst{display:flex;gap:16px;align-items:center}
+.capi{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#c9ced6}
+.capi i{display:block;width:90px;height:6px;background:#1d222b}.capi i b{display:block;height:100%;background:var(--acc2)}
+.capi>b{color:#fff;font-weight:600}.capi em{font-style:normal;color:#7dffb0;font-size:12.5px}
+.capi.full i b{background:#ff4d5e}.capi.full em{color:#ff8a96}
+/* atelier : colonne droite ajustée à la hauteur disponible */
+.epan .dbody>.split.fit{flex:none;min-height:0;align-items:stretch}
+.split.fit>.lst{max-height:none;height:100%;overflow:auto;min-height:0}
+.split.fit>.pvbox{height:100%;min-height:0;overflow:hidden;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;align-content:stretch;padding:0;gap:6px;column-gap:0}
+.split.fit>.pvbox>.pvslot{grid-column:1;grid-row:1;height:auto!important;min-height:0}
+.split.fit>.pvbox>.slots{grid-column:1;grid-row:2;padding:0 8px 8px}
+.split.fit>.pvbox>.pvside,.split.fit>.pvbox>.pvinfo{grid-column:2;grid-row:1/span 2;overflow:auto;min-height:0;padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-content:start}
+.split.fit .pvside>.pvinfo{display:flex;flex-direction:column;gap:5px;padding:0}
+.split.fit .pvinfo>b:first-child{order:-2}.split.fit .pvinfo>.bb{order:-1;flex-wrap:wrap}
+.split.fit .pvinfo .bb .btn{min-height:44px}
+@media (max-height:520px){
+  .ept{padding:5px 12px 0}.ept h3{font-size:11px}.capi{font-size:12px;gap:5px}.capi i{width:56px}.capi em{display:none}.capst{gap:10px}
+  .split.fit{grid-template-columns:minmax(170px,30%) minmax(0,1fr);gap:6px}
+  .split.fit .slot{width:38px;height:38px}.split.fit .slot.w2{width:80px}.split.fit .slot.w3{width:122px}
+  .split.fit .pvinfo{font-size:12px}.split.fit .pvinfo .muted{display:none}
+  .split.fit .pvinfo svg{max-width:110px;height:auto}
+  .split.fit .pvinfo .bb .btn{padding:6px 12px;font-size:13px}
+}
+.epan .dbody{min-height:0}
+.ept .hsub{margin:0}
+.split.fit>.pvbox>.pvslot{align-self:stretch}
 /* RPG-CSS-END */
 </style>
 </head>
@@ -4936,6 +4971,10 @@ const _pilE=pilotTab;pilotTab=function(){let h=_pilE();const m=h.match(/<div cla
   const chips=btns.filter(b=>cur[2].includes(b.k)).sort((a,b)=>cur[2].indexOf(a.k)-cur[2].indexOf(b.k));
   return h.replace(m[0],top+(chips.length>1?`<div class="subtabs">${chips.map(b=>`<button class="${pilTab===b.k?'on':''}" data-act="x-pil" data-k="${b.k}">${b.l}</button>`).join('')}</div>`:''));};
 
+/* ---------- remplissage soute / cabines, visible dans chaque onglet ---------- */
+function capStrip(){const u=cap()-freeCargo(),c=cabins(),pu=c?paxUsed():0;
+  const one=(lab,v,mx)=>{const f=mx-v;return `<span class="capi ${f<=0?'full':''}"><span>${lab}</span><i><b style="width:${mx?clamp(v/mx,0,1)*100:0}%"></b></i><b>${v}/${mx}</b><em>${f>0?`${f} libre${f>1?'s':''}`:'plein'}</em></span>`;};
+  return `<div class="capst">${one('Soute',u,cap())}${c?one('Cabines',pu,c):''}</div>`;}
 /* ---------- rendu de l'écran de station ---------- */
 renderDock=function(reset){uxInit();
   const s=S[P.sys],body=$('#dockbox .dbody'),sc=body&&!reset?body.scrollTop:0;
@@ -4955,7 +4994,8 @@ renderDock=function(reset){uxInit();
   const f=sysF(P.sys),due=debtActive()&&debtDue();
   let content='';
   if(!hub){content=dockTab==='garage'?garageTab():dockTab==='missions'?missionsTab():dockTab==='market'?marketTab():dockTab==='yard'?yardTab():dockTab==='pilot'?pilotTab():dockTab==='custom'?customTab():shopTab();
-    if(hangarOn)content=`<div class="subtabs hsub">${HANGAR_SUB().map(([k,l])=>`<button class="${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>`+content;}
+}
+  const hsub=hangarOn?`<div class="subtabs hsub">${HANGAR_SUB().map(([k,l])=>`<button class="${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>`:'';
   const title=dockTab==='pilot'?'Pilote':hangarOn?'Hangar':dockTab==='missions'?'Missions':dockTab==='market'?'Marché':dockTab==='garage'?'Garage':'';
   $('#dock').classList.add('esc');$('#dock').classList.toggle('hub',hub);
   const box=$('#dockbox');box.className='escbox';
@@ -4965,10 +5005,16 @@ renderDock=function(reset){uxInit();
     <button class="tab pilb ${dockTab==='pilot'?'on':''}" data-act="tab" data-k="pilot">${ic('user')}<span>Pilote</span>${due?'<i class="dot"></i>':''}</button>
     <span class="ecr">${fmt(P.credits)} <small>cr</small></span></div></header>
   ${hub?`<section class="hubL">${P.garage?'':hubShip()}</section><section class="hubR">${hubRight()}</section>`
-   :`<section class="epan"><div class="ept"><h3>${title}</h3></div>${dockMsgs.length&&dockTab==='missions'?`<div class="msgs">${dockMsgs.map(m=>`<p class="${m.bad?'bad':m.good?'good':''}">${esc(m.text)}</p>`).join('')}</div>`:''}<div class="dbody">${content}</div></section>`}
+   :`<section class="epan"><div class="ept">${hsub||`<h3>${title}</h3>`}${P.garage?'':capStrip()}</div>${dockMsgs.length&&dockTab==='missions'?`<div class="msgs">${dockMsgs.map(m=>`<p class="${m.bad?'bad':m.good?'good':''}">${esc(m.text)}</p>`).join('')}</div>`:''}<div class="dbody">${content}</div></section>`}
   <nav class="enav">${main.map(navBtn).join('')}<span class="sp"></span><button class="btn ghost emap" data-act="map">${ic('map')}<span>Carte</span></button><button class="btn big" data-act="undock" ${P.garage?'disabled':''}>Décoller</button></nav>`;
   if(sc&&$('#dockbox .dbody'))$('#dockbox .dbody').scrollTop=sc;
   save();afterDockRender();tutCheck();};
+// atelier / chantier / garage : la colonne de droite tient dans l'écran, sans défilement
+const _adrE=afterDockRender;afterDockRender=function(){const sp=$('.epan .dbody>.split');
+  if(sp){const db=sp.parentElement,cs=getComputedStyle(db),pb=parseFloat(cs.paddingBottom)||0;const top=sp.offsetTop-db.offsetTop;
+    const z=parseFloat(getComputedStyle($('.epan')).zoom)||1;const h=Math.max(120,db.clientHeight-top-pb-10);sp.style.height=h+'px';sp.classList.add('fit');}
+  _adrE();};
+addEventListener('resize',()=>{if(state==='docked'&&$('.epan .split'))setTimeout(()=>renderDock(),120);});
 // textes agrandis : appliquer le zoom aux blocs du nouvel écran plutôt qu'au plein écran
 if(typeof TZ_RULES!=='undefined'){TZ_RULES.push(['.eh,.enav,.hubL,.hubR,.epan',.8]);applyTz();}
 
@@ -4983,6 +5029,8 @@ setInterval(()=>{if(state!=='fly'){document.body.classList.remove('hcalm');retur
   const mh=$('#mhud');if(mh)mh.classList.toggle('hidden',!P.missions.length);
   const cb=$('#hCab');if(cb&&cb.parentElement)cb.parentElement.style.display=cabins()?'':'none';
   document.body.classList.toggle('vet',uxS().flights>=3);},250);
+// aperçu 3D : recule la caméra quand le cadre est étroit, pour que le vaisseau entier tienne
+const _rpE=renderPreview;renderPreview=function(dt){if(!PVW.R)return _rpE(dt);const a=pvCam.aspect||1.6,k=Math.max(1,1.55/a),R=PVW.R;PVW.R=R*k;_rpE(dt);PVW.R=R;};
 /* RPG-JS-END */
 }
 </script>
