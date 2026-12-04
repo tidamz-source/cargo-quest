@@ -345,6 +345,17 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -644,6 +655,108 @@ body.real #styleSel button.on{background:var(--acc2)}#styleSel{display:flex;gap:
 body.touch #wep{position:static;width:auto;zoom:1!important;border:0;padding:5px 0 0;margin-top:4px;border-top:1px solid #262c37;background:none;box-shadow:none}
 body.touch #tbtns{grid-template-columns:repeat(3,72px)}body.touch #radar{bottom:calc(178px + var(--sb))}
 @media (orientation:landscape) and (max-height:520px){body.touch #tbtns{grid-template-columns:repeat(3,56px)}body.touch #radar{bottom:calc(140px + var(--sb))}}
+/* ===== ÉCRAN D'ESCALE ===== */
+#dock.esc{display:block;padding:0;background:linear-gradient(0deg,rgba(4,5,9,.9) 0,rgba(4,5,9,0) 22%),linear-gradient(180deg,rgba(4,5,9,.75) 0,rgba(4,5,9,0) 20%)}
+#dock.esc:not(.hub){background:rgba(4,5,9,.55)}
+.escbox{position:absolute;inset:0;font-family:Barlow,sans-serif;color:var(--paper)}
+.ico{width:18px;height:18px;flex:none}
+.eh{position:absolute;left:calc(24px + var(--sl));right:calc(24px + var(--sr));top:calc(14px + var(--st));display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.eh>*{pointer-events:auto}
+.ek{font:600 12px 'Chakra Petch',Barlow;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.eh h2{font:700 clamp(26px,3.6vw,42px)/1 'Chakra Petch',Barlow;margin-top:3px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.ehr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.ehr .elvl{font-size:14px;color:#c9ced6}
+.edebt{font-size:14px;color:#ffb3ef}.edebt.due{color:#fff;background:rgba(255,43,214,.22);padding:4px 9px}
+.ecr{font:700 30px 'Chakra Petch',Barlow;color:var(--yel);text-shadow:0 2px 10px rgba(0,0,0,.6)}.ecr small{font-size:15px;color:#c9ced6}
+.pilb{display:flex;align-items:center;gap:7px;border:1px solid rgba(0,240,255,.45)!important;background:rgba(6,8,12,.6)!important;padding:6px 14px!important;color:#cdeff3!important;position:relative}
+.pilb.on{background:rgba(0,240,255,.18)!important;color:#fff!important}
+.dot{position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.pgrp .dot{position:static;display:inline-block;margin-left:6px;vertical-align:middle}
+/* colonnes du hub */
+.hubL,.hubR{position:absolute;top:calc(96px + var(--st));bottom:calc(92px + var(--sb));display:flex;flex-direction:column;gap:10px;overflow:auto;scrollbar-width:thin;padding:2px 4px 6px}
+.hubL{left:calc(24px + var(--sl));width:262px}
+.hubR{right:calc(24px + var(--sr));width:350px}
+.hubL>*,.hubR>*{flex:none}
+.hs-n b{font:700 22px 'Chakra Petch',Barlow;display:block}.hs-n small{font-size:14px;color:#b3bac4}
+.gau{display:grid;gap:4px}.gl{display:flex;justify-content:space-between;font-size:14px;text-shadow:0 1px 4px #000}.gl b{font-weight:600}
+.gau i{display:block;height:6px;background:rgba(29,34,43,.9)}.gau i b{display:block;height:100%}
+.hs-b{display:flex;gap:8px}.hs-b .btn{flex:1}
+.btn.svc{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font:600 14px 'Chakra Petch',Barlow}
+#dock .btn.svc.mid{background:rgba(255,179,107,.12)!important;color:#ffd3a6!important;box-shadow:inset 0 0 0 1px #ffb36b!important}
+#dock .btn.svc.bad{background:rgba(255,77,94,.14)!important;color:#ffd0d5!important;box-shadow:inset 0 0 0 1px #ff4d5e!important}
+.bill{background:rgba(12,14,20,.86);padding:10px 12px;display:grid;gap:4px;border-left:2px solid #7dffb0}
+.bill h4,.hubR h4{font:600 12px 'Chakra Petch',Barlow;letter-spacing:.16em;text-transform:uppercase;color:#a9b1bc;margin:0}
+.hubR h4{margin-top:6px;text-shadow:0 1px 4px #000}
+.bill p{margin:0;display:flex;justify-content:space-between;gap:10px;font-size:14px}.bill p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bill .tot{border-top:1px solid #262c37;padding-top:5px;font-weight:600}.bill .tot b{color:var(--yel)}
+.hs-r .rep{background:rgba(12,14,20,.8);padding:8px 10px;font-size:13px}
+.todo{display:flex;align-items:center;gap:10px;padding:9px 10px;background:rgba(12,14,20,.86);border-left:2px solid #59616d;font-size:14px}
+.todo>span{flex:1;display:grid;gap:1px;color:#b3bac4}.todo>span b{color:var(--paper);font-weight:600}
+.todo.ok{border-left-color:#7dffb0}.todo.bad{border-left-color:#ff4d5e}.todo.debt,.todo.q{border-left-color:var(--acc)}.todo.tut{border-left-color:var(--yel);background:rgba(40,30,8,.85)}
+.todo.msg>span{color:#d2d7de}
+.todo .pxp,.todo img{width:34px;height:34px}
+.ctr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:3px;padding:10px 12px;background:rgba(12,14,20,.88);border:1px solid transparent;font-size:14px;color:#b3bac4}
+.ctr:hover,.ctr:focus-visible{border-color:rgba(0,240,255,.6)}
+.ctr.hot{border-color:rgba(242,182,50,.55);background:rgba(40,30,8,.85)}.ctr.no{opacity:.62}
+.ct{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ct b{font:600 15px 'Chakra Petch',Barlow;color:var(--paper)}.ct em{font:700 16px 'Chakra Petch',Barlow;color:var(--yel);font-style:normal;white-space:nowrap}
+.cs i{color:#ff8a96;font-style:normal}
+.more{display:flex;gap:14px;flex-wrap:wrap}
+.lnk{all:unset;cursor:pointer;font:600 14px 'Chakra Petch',Barlow;color:#7ff7ff;padding:8px 0;min-height:28px}.lnk:hover{color:#fff}
+.hcont{display:flex;flex-wrap:wrap;gap:6px}
+.hc{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;background:rgba(12,14,20,.86);font-size:13px;min-height:40px}.hc:hover{background:rgba(0,240,255,.12)}
+.hc img,.hc .pxp{width:32px;height:32px}
+/* panneau des autres onglets */
+.epan{position:absolute;left:50%;transform:translateX(-50%);width:min(1060px,calc(100% - 32px - var(--sl) - var(--sr)));top:calc(84px + var(--st));bottom:calc(86px + var(--sb));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc2);clip-path:var(--cut)}
+.ept{padding:10px 18px 0}.ept h3{font:600 13px 'Chakra Petch',Barlow;letter-spacing:.18em;text-transform:uppercase;color:#a9b1bc}
+.epan .dbody{background:transparent}
+.hsub,.pgrp{margin-bottom:4px}
+.pgrp{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.pgrp button{all:unset;cursor:pointer;font:600 16px 'Chakra Petch',Barlow;color:#b3bac4;padding:8px 14px;min-height:30px;border-bottom:2px solid transparent}
+.pgrp button.on{color:#fff;border-bottom-color:var(--acc2)}
+/* barre de navigation basse (zone du pouce) */
+.enav{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:10px calc(24px + var(--sr)) calc(10px + var(--sb)) calc(24px + var(--sl));background:linear-gradient(0deg,rgba(5,7,11,.97),rgba(5,7,11,.82));border-top:1px solid #1d222b}
+.enav .tab{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;font:600 17px 'Chakra Petch',Barlow;color:#b3bac4;border-bottom:3px solid transparent;position:relative}
+.enav .tab.on{color:#fff;border-bottom-color:var(--acc2)}.enav .tab.on .ico{stroke:var(--acc2)}
+.enav .tab.lock{opacity:.5;cursor:default;flex-direction:row}.enav .tab.lock small{display:none}
+.enav .tab .new{position:absolute;top:2px;right:2px;font:700 9.5px Barlow;letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:var(--acc);color:#fff;padding:1px 5px}
+.enav .sp{flex:1}
+.enav .emap{display:inline-flex;align-items:center;gap:7px;min-height:48px;font:600 16px 'Chakra Petch',Barlow}
+.enav .btn.big{min-height:54px;padding:0 38px;font:700 19px 'Chakra Petch',Barlow;letter-spacing:.06em}
+/* code couleur : jaune = argent + action principale ; cyan = navigation et actions secondaires */
+#dock .dbody .btn:not(.big):not(.ghost):not(.alt):not([data-act=deliver]):not(:disabled),#dock .todo .btn:not([data-act=deliver]):not(.ghost){background:rgba(0,240,255,.08);color:#bff9ff;box-shadow:inset 0 0 0 1px rgba(0,240,255,.55)}
+#dock .dbody .btn:not(.big):not(.ghost):not(.alt):not([data-act=deliver]):not(:disabled):hover,#dock .todo .btn:not([data-act=deliver]):not(.ghost):hover{background:rgba(0,240,255,.2);color:#fff}
+/* téléphone en paysage */
+@media (orientation:landscape) and (max-height:520px){
+  .eh{top:calc(6px + var(--st));left:calc(14px + var(--sl));right:calc(14px + var(--sr))}
+  .eh h2{font-size:22px}.ek{font-size:10px;letter-spacing:.18em}.ecr{font-size:22px}.ehr{gap:8px}.ehr .elvl{display:none}.edebt{font-size:12px}
+  .pilb{padding:4px 10px!important;min-height:38px!important}
+  .hubL,.hubR{top:calc(58px + var(--st));bottom:calc(64px + var(--sb));gap:6px}
+  .hubL{left:calc(12px + var(--sl));width:200px}.hubR{right:calc(12px + var(--sr));width:300px}
+  .hs-n b{font-size:17px}.hs-r{display:none}.gl{font-size:12.5px}
+  .btn.svc{min-height:40px;font-size:12.5px;padding:4px 8px}
+  .todo,.ctr{padding:7px 9px;font-size:12.5px}.ct b{font-size:13.5px}.ct em{font-size:14px}
+  .epan{top:calc(52px + var(--st));bottom:calc(62px + var(--sb))}
+  .enav{padding:5px calc(12px + var(--sr)) calc(5px + var(--sb)) calc(12px + var(--sl));gap:2px}
+  .enav .tab{min-height:48px;padding:0 11px;font-size:14px;gap:5px}.enav .emap span{display:none}.enav .emap{min-height:46px;padding:0 12px}
+  .enav .btn.big{min-height:50px;padding:0 24px;font-size:17px}
+}
+@media (orientation:portrait) and (max-width:700px){
+  .hubL{display:none}.hubR{left:calc(12px + var(--sl));right:calc(12px + var(--sr));width:auto;top:52%}
+  .enav .tab span,.enav .emap span{display:none}.enav .tab{padding:0 12px}
+  .ehr .elvl,.edebt{display:none}
+}
+/* HUD de vol contextuel */
+#wep,#radar{transition:opacity .4s}
+body.hcalm #wep{opacity:0;pointer-events:none}
+body.hcalm #radar{opacity:.6}
+body.vet #speed .hint{display:none}
+.hubL{background:linear-gradient(90deg,rgba(5,7,11,.72),rgba(5,7,11,.35));padding:10px 12px;clip-path:var(--cut);align-self:flex-start;bottom:auto;max-height:calc(100% - 190px - var(--st) - var(--sb))}
+.ctr.story{cursor:default;border-color:rgba(255,43,214,.4)}.ctr.story .btn{justify-self:start;margin-top:4px}
+.hubR{background:linear-gradient(270deg,rgba(5,7,11,.7),rgba(5,7,11,.3));padding:8px 10px;clip-path:var(--cut)}
+@media (orientation:landscape) and (max-height:520px){
+  .hubL{bottom:calc(66px + var(--sb));max-height:none;align-self:stretch;padding:8px 10px;gap:5px}
+  .hs-b{flex-direction:column;gap:4px}.hubL .gau{gap:2px}.hubR{padding:6px 8px}
+}
 /* RPG-CSS-END */
 </style>
 </head>
@@ -4116,34 +4229,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="ammo"
 const CLI={
  odile:{name:'Odile Varga',role:'Épicière fine',st:'kest',types:['deliv','express'],pal:{bg:'#14303a',skin:'#f0c9a8',hair:'#c9ced6',acc:'#9ff3ff',style:1,extra:'ear'},
   hi:'Mes conserves de baies de givre voyagent mal. Si tu les traites bien, je te confierai les belles commandes.',ok:'Pas un bocal fêlé. Tu reviens quand tu veux.',ko:'Tout est arrivé tiède. Mes clients m\'ont ri au nez.',
-  ch:[{t:1,txt:'Une caisse de baies de givre millésimées pour un grand restaurant. Fragile et pressé.',end:'Le chef m\'a appelée en larmes. De joie.'},{t:3,txt:'Mon fournisseur de sel de comète me lâche. Va le voir pour moi et rapporte la commande.',end:'Tu me sauves la saison.'},{t:5,txt:'J\'ouvre une deuxième boutique. Je veux que ce soit toi qui livres l\'inauguration.',end:'Tiens, une part des bénéfices. Et va voir Hugo au Dock Vega de ma part.',gift:1500,intro:'hugo'}]},
+  ch:[{t:1,txt:'Une caisse de baies de givre millésimées pour un grand restaurant. Fragile et pressé.',end:'Le chef m\'a appelée en larmes. De joie.'},{t:3,txt:'Mon fournisseur de sel de comète me lâche. Va le voir pour moi et rapporte la commande.',end:'Tu me sauves la saison.'},{t:5,txt:'J\'ouvre une deuxième boutique. Je veux que ce soit toi qui livres l\'inauguration.',end:'Tiens, une part des bénéfices. Tu es de la famille, maintenant.',gift:1500}]},
  bastien:{name:'Bastien Klee',role:'Horloger',st:'prime',types:['deliv'],pal:{bg:'#2a2412',skin:'#c99a74',hair:'#3a2a1a',acc:'#ffd36b',style:0,extra:'visor'},
   hi:'Mes pièces sont plus fines qu\'un cheveu. Évite les secousses, c\'est tout ce que je demande.',ok:'Mouvement intact. Précis comme une horloge, toi aussi.',ko:'Le balancier est tordu. Je vais devoir tout refaire.',
-  ch:[{t:1,txt:'Une montre de capitaine à réparer chez un collègue. Elle a cent ans, pas un choc.',end:'Le capitaine pleurait presque.'},{t:3,txt:'J\'ai besoin de rubis synthétiques. Personne ne livre à l\'heure, sauf toi j\'espère.',end:'Exactement à l\'heure. Ironique, non ?'},{t:5,txt:'Ma plus belle pièce part pour un musée. Je ne la confie qu\'à toi.',end:'Elle est exposée. Ton nom est sur le cartel. Inès, à Corvus, cherche quelqu\'un de fiable.',gift:1800,intro:'ines'}]},
+  ch:[{t:1,txt:'Une montre de capitaine à réparer chez un collègue. Elle a cent ans, pas un choc.',end:'Le capitaine pleurait presque.'},{t:3,txt:'J\'ai besoin de rubis synthétiques. Personne ne livre à l\'heure, sauf toi j\'espère.',end:'Exactement à l\'heure. Ironique, non ?'},{t:5,txt:'Ma plus belle pièce part pour un musée. Je ne la confie qu\'à toi.',end:'Elle est exposée. Ton nom est sur le cartel.',gift:1800}]},
  mira:{name:'Mira Sol',role:'Guide touristique',st:'vesper',types:['pax'],pal:{bg:'#14321e',skin:'#8a5a3c',hair:'#1a1414',acc:'#b6ff1a',style:2,extra:'ear'},
   hi:'Mes groupes veulent voir les étoiles, pas vomir dans tes cabines. Pilote en douceur.',ok:'Ils ont adoré. Un client a même pris une photo de toi.',ko:'Trois plaintes et un remboursement. Merci bien.',
-  ch:[{t:1,txt:'Un couple en voyage de noces. Ils veulent passer près d\'une nébuleuse.',end:'Ils m\'ont envoyé une carte. Avec ton vaisseau dessus.'},{t:3,txt:'Un groupe de retraités très bavards. Patience, et pas de pirates.',end:'Ils veulent repartir avec toi l\'an prochain.'},{t:5,txt:'Une croisière privée pour une star. Discrétion absolue.',end:'Tu as fait ma réputation. Zoé, à l\'Écume, a besoin d\'un pilote pour sa tournée.',gift:1600,intro:'zoe'}]},
+  ch:[{t:1,txt:'Un couple en voyage de noces. Ils veulent passer près d\'une nébuleuse.',end:'Ils m\'ont envoyé une carte. Avec ton vaisseau dessus.'},{t:3,txt:'Un groupe de retraités très bavards. Patience, et pas de pirates.',end:'Ils veulent repartir avec toi l\'an prochain.'},{t:5,txt:'Une croisière privée pour une star. Discrétion absolue.',end:'Tu as fait ma réputation. Je te dois beaucoup.',gift:1600}]},
  gus:{name:'Gus Ferrand',role:'Chef de chantier',st:'ombra',types:['order','deliv'],pal:{bg:'#3a1a0e',skin:'#a86b47',hair:'#5a4636',acc:'#ff7a1a',style:0,extra:'scar'},
   hi:'Sur mon chantier, une caisse en retard, c\'est vingt gars qui attendent. Compris ?',ok:'Livré, posé, signé. J\'aime ça.',ko:'Mes gars ont attendu toute la journée. Ça m\'a coûté cher.',
-  ch:[{t:1,txt:'J\'ai besoin de poutres pour un pont orbital. Lourd, mais pas compliqué.',end:'Le pont tient. Grâce à toi aussi.'},{t:3,txt:'Mes foreuses sont à court de pièces. C\'est urgent.',end:'On a repris le forage dans l\'heure.'},{t:5,txt:'Le gros contrat : une station complète à équiper. Je te prends comme fournisseur principal.',end:'Tu es dans l\'équipe maintenant. Pavel, au Relais Marée, et Ferro au Puits Cendre voudront te connaître.',gift:2000,intro:'pavel'}]},
+  ch:[{t:1,txt:'J\'ai besoin de poutres pour un pont orbital. Lourd, mais pas compliqué.',end:'Le pont tient. Grâce à toi aussi.'},{t:3,txt:'Mes foreuses sont à court de pièces. C\'est urgent.',end:'On a repris le forage dans l\'heure.'},{t:5,txt:'Le gros contrat : une station complète à équiper. Je te prends comme fournisseur principal.',end:'Tu es dans l\'équipe maintenant.',gift:2000}]},
  yuna:{name:'Dr Yuna Tesh',role:'Médecin',st:'vesper_1',types:['deliv','express'],req:{by:'mira',t:2},pal:{bg:'#0e2a2e',skin:'#e2b28e',hair:'#2a1240',acc:'#6bffd8',style:1},
   hi:'Mira dit que tu es fiable. Mes vaccins ne supportent ni la chaleur ni le retard.',ok:'Lot intact. Des gens iront mieux grâce à toi.',ko:'Lot perdu. Je dois tout recommander.',
   ch:[{t:1,txt:'Une épidémie de toux grise dans un avant-poste. Les doses partent maintenant.',end:'La fièvre baisse déjà.'},{t:3,txt:'Un organe artificiel pour une greffe. Huit heures de vie hors cuve.',end:'Le patient s\'est réveillé.'},{t:5,txt:'J\'ouvre un dispensaire volant. Il me faut le matériel, vite.',end:'Le dispensaire porte ton nom. Ne rougis pas.',gift:1800}]},
- pavel:{name:'Pavel Orlov',role:'Négociant',st:'thal_1',types:['order'],req:{by:'gus',t:2},pal:{bg:'#0b2a40',skin:'#f3d6c2',hair:'#9a948c',acc:'#00e5ff',style:0},
-  hi:'Gus m\'a parlé de toi. Moi, je paie bien ceux qui achètent bien.',ok:'Bon prix, bonne marge. On s\'entend.',ko:'Tu m\'as fait rater une vente. Ça ne se reproduira pas, hein ?',
-  ch:[{t:1,txt:'Achète-moi un lot de puces avant que les prix montent.',end:'Les prix ont doublé le lendemain. Joli.'},{t:3,txt:'Un client exigeant veut du vin de Vesper. Le meilleur.',end:'Il a commandé une deuxième caisse.'},{t:5,txt:'Je monte un comptoir. Approvisionne-le pour l\'ouverture.',end:'Associé, à partir d\'aujourd\'hui. Tu touches ta part.',gift:2200}]},
- zoe:{name:'Zoé Lantern',role:'Chanteuse en tournée',st:'thal_2',types:['pax'],req:{by:'mira',t:3},pal:{bg:'#2a0b2e',skin:'#e9c8a0',hair:'#ff2b6a',acc:'#ff2bd6',style:2,extra:'ear'},
-  hi:'Mes musiciens jouent ce soir. Si on arrive en retard, le public me le fera payer.',ok:'Pile pour la balance son. Tu veux des places ?',ko:'On a joué devant une salle à moitié vide.',
-  ch:[{t:1,txt:'Mon groupe et le matériel pour un concert à guichets fermés.',end:'Rappel, triple rappel !'},{t:3,txt:'Un festival dans une station minière. Ils n\'ont jamais vu de concert.',end:'Les mineurs chantaient avec nous.'},{t:5,txt:'La dernière date de la tournée. Je veux que tu sois là.',end:'J\'ai écrit une chanson sur toi. Elle s\'appelle « Coursier de nuit ».',gift:1700}]},
- ferro:{name:'Ferro',role:'Receleur',st:'ombra_1',types:['deliv','smug'],req:{by:'gus',t:3},pal:{bg:'#1a1c22',skin:'#7a5338',hair:'#141418',acc:'#9aa3ae',style:0,extra:'scar'},
-  hi:'Gus dit que tu ne poses pas de questions. Garde cette bonne habitude.',ok:'Rien vu, rien entendu. Parfait.',ko:'La douane a ouvert la caisse. Tu me dois une faveur.',
-  ch:[{t:1,txt:'Un paquet. Ne l\'ouvre pas, ne le perds pas.',end:'Tu as fait ça proprement.'},{t:3,txt:'Des pièces d\'un vaisseau qui n\'existe plus officiellement.',end:'Elles ont déjà changé de nom.'},{t:5,txt:'Le gros coup. Personne ne doit savoir d\'où ça vient.',end:'Avec ça, tu peux disparaître si un jour il le faut.',gift:2500}]},
- ines:{name:'Inès Corre',role:'Archiviste',st:'corvus',types:['deliv'],req:{by:'bastien',t:2},pal:{bg:'#2a1a0e',skin:'#d9a988',hair:'#6a35a0',acc:'#d08cff',style:1,extra:'mark'},
-  hi:'Bastien jure que tes mains sont sûres. Mes archives ont mille ans.',ok:'Pas une page froissée. Merci.',ko:'L\'humidité a abîmé deux rouleaux. Irremplaçables.',
-  ch:[{t:1,txt:'Des cartes stellaires d\'avant le réseau des portails.',end:'On y voit Lumen. Intéressant…'},{t:3,txt:'Un journal de bord retrouvé dans une épave. Il faut le faire analyser.',end:'Il parle d\'Ada Solenn. Tu la connaissais ?'},{t:5,txt:'Ma collection part pour une grande bibliothèque. Je t\'en confie la garde.',end:'L\'histoire te remerciera. Moi aussi.',gift:1800}]},
- hugo:{name:'Hugo Brisk',role:'Collectionneur',st:'prime_2',types:['order','deliv'],req:{by:'odile',t:2},pal:{bg:'#3a2808',skin:'#e7b98f',hair:'#c0673f',acc:'#f2b632',style:2},
-  hi:'Odile ne recommande personne. Alors je t\'écoute.',ok:'Une pièce de plus dans la collection. Magnifique.',ko:'Rayée. Une pièce unique, rayée.',
-  ch:[{t:1,txt:'Une figurine de l\'Exode, en parfait état. Elle doit le rester.',end:'Elle trône sur ma cheminée.'},{t:3,txt:'Un moteur de vaisseau de course légendaire. Pour décorer, évidemment.',end:'Il ronronne encore. Fabuleux.'},{t:5,txt:'Ma collection part en exposition. Je n\'ai confiance qu\'en toi.',end:'Le public adore. Tiens, une pièce pour ta propre collection.',gift:2000}]},
 };
 for(const [k,c] of Object.entries(CLI)){CHARS[k]={name:c.name,role:c.role,st:c.st,pal:c.pal,client:true};}
 function ensureCl(){if(!P.cl)P.cl={};}
@@ -4170,13 +4268,13 @@ const _openSheetCl=openSheet;openSheet=function(id){_openSheetCl(id);const m=(bo
 function clResult(m,good){const k=m.client,c=CLI[k],r=clOf(k);r.met=true;
   if(good){r.trust=Math.min(5,r.trust+1);r.done++;let msg=c.ok,gift=0,intro=null;
     if(m.chain!=null&&m.chain===r.ch){const st=c.ch[m.chain];msg=st.end;r.ch++;gift=st.gift||0;intro=st.intro||null;if(gift)P.credits+=gift;if(window.gainXp)gainXp(30);
-      if(intro){clOf(intro).intro=true;}if(k==='gus'&&r.ch>=3)clOf('ferro').intro=true;if(window.logE)logE(`${c.name} : contrat personnel ${m.chain+1}/3 terminé`);}
+      if(intro){clOf(intro).intro=true;}if(window.logE)logE(`${c.name} : contrat personnel ${m.chain+1}/3 terminé`);}
     queueSheet(()=>talk(k,msg+(gift?` (+${fmt(gift)} cr)`:''),[{label:intro?`Aller voir ${CLI[intro].name.split(' ')[0]}`:'Avec plaisir'}],'Client'));
     if(r.trust===3&&!r.t3){r.t3=true;toast(`${c.name} te fait confiance : ses contrats paient mieux`,'good');}}
   else{r.trust=Math.max(-2,r.trust-1);r.ko++;queueSheet(()=>talk(k,c.ko,[{label:'Désolé'}],'Client déçu'));addRep(stSys(c.st),-2);}
 }
 const _afterCl=window.afterDeliver;window.afterDeliver=afterDeliver=function(m,bd){_afterCl(m,bd);if(!m.client)return;const late=m.left!=null&&m.left<0,cond=m.cond==null||m.cond>=60;clResult(m,!late&&cond);};
-window.onMissionFail=function(m,why){if(m.client){const r=clOf(m.client);r.met=true;r.trust=Math.max(-2,r.trust-1);r.ko++;toast(`${CLI[m.client].name} est furieuse de ce retard`.replace('furieuse',/^(Bastien|Gus|Pavel|Ferro|Hugo)/.test(CLI[m.client].name)?'furieux':'furieuse'),'bad');addRep(stSys(CLI[m.client].st),-2);}};
+window.onMissionFail=function(m,why){if(m.client){const r=clOf(m.client);r.met=true;r.trust=Math.max(-2,r.trust-1);r.ko++;toast(`${CLI[m.client].name} est furieuse de ce retard`.replace('furieuse',/^(Bastien|Gus)/.test(CLI[m.client].name)?'furieux':'furieuse'),'bad');addRep(stSys(CLI[m.client].st),-2);}};
 const _abCl=abandon;abandon=function(id){const m=P.missions.find(x=>x.id===id);_abCl(id);if(m&&m.client&&!P.missions.includes(m))window.onMissionFail(m,'abandon');};
 // ---- contacts : seulement les clients rencontrés
 const _chCl=contactsHere;contactsHere=function(){return _chCl().filter(([k])=>!CLI[k]||(P.cl&&P.cl[k]&&P.cl[k].met));};
@@ -4289,11 +4387,11 @@ const RADIO={prime:['Trafic dense au portail de Kestrel, prévoir deux minutes d
   corvus:['Les fouilles ont mis au jour un nouveau sas. Accès réservé aux archivistes.','Vent de poussière sur les excavations. Visibilité réduite.','Les archives d\'Inès Corre ouvrent leurs portes jeudi.','Patrouilles renforcées autour du camp. Restez sur les couloirs balisés.'],
   veil:['… on ne dit rien, on ne voit rien …','Un ami a perdu son transpondeur. Si tu le trouves, garde-le.','Les prix du jour sont ceux qu\'on t\'annonce. Discute pas.','La Fraternité veille. Elle veille toujours.'],
   lumen:['Le vent chante dans les tours ce soir. Écoutez.','Bienvenue aux voyageurs. Lumen n\'oublie pas ceux qui l\'ont trouvée.','Les jardins suspendus sont ouverts jusqu\'à l\'aube.','Rappel : on se déchausse au temple.']};
-let radioIdx=0,radioFlyT=rnd(70,110);
+let radioIdx=0,radioFlyT=rnd(150,240);
 function radioLine(){const L=RADIO[P.sys]||RADIO.prime;return L[radioIdx%L.length];}
 const _mtR=missionsTab;missionsTab=function(){return `<div class="radiot"><span>Radio ${esc(S[P.sys].name)}</span><p id="radioP">${esc(radioLine())}</p></div>`+_mtR();};
 setInterval(()=>{if(state!=='docked')return;radioIdx++;const el=$('#radioP');if(el){el.classList.remove('in');void el.offsetWidth;el.textContent=radioLine();el.classList.add('in');}},7000);
-function radioFly(dt){if(state!=='fly'||window.SCN_ON)return;radioFlyT-=dt;if(radioFlyT>0)return;radioFlyT=rnd(90,150);if(enemies.length)return;radioIdx++;
+function radioFly(dt){if(state!=='fly'||window.SCN_ON)return;radioFlyT-=dt;if(radioFlyT>0)return;radioFlyT=rnd(240,300);if(enemies.length)return;radioIdx++;
   radio({name:'Radio '+S[P.sys].name,pal:{bg:'#14151b',skin:'#2a2d33',hair:'#1a1c22',acc:hex(S[P.sys].col3),style:0,extra:'visor'}},radioLine(),'Fréquence publique');}
 // ---- branchements
 const _fxTickA=fxTick;window.fxTick=fxTick=function(dt,run){_fxTickA(dt,run);if(AC&&BUS){if(!sysAmb.on)sysAmb.start();sysAmb.update(dt);}musicTick(dt);if(run)radioFly(dt);};
@@ -4341,7 +4439,7 @@ const _amB=ambushMul;window.ambushMul=ambushMul=function(){return _amB()*(hotCar
 const _keB=killEnemy;killEnemy=function(e){const loot=Math.random()<0.3;_keB(e);if(loot&&P.ammo){const k=Math.random()<0.6?'missile':'mine';if(P.ammo[k]<WEP[k].max){P.ammo[k]++;toast(`Butin : 1 ${k==='missile'?'missile':'mine'} récupéré`,'good');}}};
 
 /* ================= DETTE : remboursement libre + missions spéciales de Marrow ================= */
-function ensureMs(){if(!P.mspec)P.mspec={next:flightClock+420,done:0,offer:null};}
+function ensureMs(){if(!P.mspec)P.mspec={next:flightClock+600,done:0,offer:null};}
 function debtTick(){if(!P.debt)return;ensureMs();if(debtActive())P.debt.inst=flightClock<3600?400:700;}
 setInterval(debtTick,2000);
 function payDebtAll(){const d=P.debt,c=Math.round(d.amt*0.85);if(P.credits<c)return;P.credits-=c;logE(`Dette soldée d'un coup avec remise : ${fmt(c)} cr au lieu de ${fmt(d.amt)}`);d.amt=0;sfx.cash();queueSheet(debtFreed);checkAch();renderDock();}
@@ -4377,10 +4475,10 @@ function marrowOffer(){ensureMs();const L=pilotLvl(),from=P.at,sid=P.sys,partner
   m.id=MID++;m.from=from;m.left=m.time;return {m,txt};}
 function marrowCall(){ensureMs();const o=marrowOffer();P.mspec.offer=null;
   talk('marrow',o.txt,[{label:'Accepter',sub:o.m.marrow.debt?`Dette −${fmt(o.m.marrow.debt)} cr${o.m.reward?` · +${fmt(o.m.reward)} cr`:''}`:`+${fmt(o.m.reward)} cr`,fn:()=>{if(P.missions.filter(x=>!x.notimer).length>=5){toast('Tu as déjà 5 missions en cours','bad');return;}P.missions.push(o.m);P.tracked=o.m.id;logE('Mission spéciale de Marrow acceptée');renderDock();}},
-    {label:'Pas cette fois',ghost:true,sub:'Elle rappellera plus tard',fn:()=>{P.mspec.next=flightClock+300;}}],'Appel holo · mission spéciale');}
+    {label:'Pas cette fois',ghost:true,sub:'Elle rappellera plus tard',fn:()=>{P.mspec.next=flightClock+600;}}],'Appel holo · mission spéciale');}
 function marrowTick(){if(!P.debt||(!debtActive()&&!P.debt.partner))return;ensureMs();if(P.missions.some(m=>m.marrow))return;if(flightClock<P.mspec.next)return;
   if(state==='fly'&&!P.mspec.offer){P.mspec.offer=1;radio('marrow','J\'ai un travail pour toi, coursier. Accoste quelque part, on en parle.','Ilse Marrow');}
-  if(state==='docked'&&!sheetOpen&&P.mspec.offer!==2){P.mspec.offer=2;P.mspec.next=flightClock+rnd(540,780);queueSheet(marrowCall);}}
+  if(state==='docked'&&!sheetOpen&&P.mspec.offer!==2){P.mspec.offer=2;P.mspec.next=flightClock+rnd(1080,1500);queueSheet(marrowCall);}}
 setInterval(marrowTick,1500);
 const _afB=window.afterDeliver;window.afterDeliver=afterDeliver=function(m,bd){_afB(m,bd);
   if(m.secret==='captive'&&!m.freed){addFrep('guild',-5);toast('La Guilde apprend ce que tu as livré : réputation en baisse','bad');}
@@ -4398,19 +4496,24 @@ const NJOB={trader:{n:'Commerçant',col:0x7dffb0,ships:['mule','caboteur','basti
 const NFIRST=['Ines','Bram','Soren','Talia','Kenzo','Mila','Oskar','Yara','Dario','Liv','Ugo','Selma','Taro','Noor','Emeric','Zia','Pavlo','Rhea','Anouk','Joss','Viggo','Maya','Corin','Eda','Felix','Lou','Nadir','Saskia','Hugo','Iris','Mateo','Ottilie','Ravi','Sven','Tess','Ulla','Wes','Xena','Yann','Zora','Basile','Cyra','Dax','Elin','Gaspard','Hana','Ivo','Juno','Kai','Lena','Milo','Nova','Orla','Pia'];
 const NLAST=['Brisk','Vantorre','Kael-Ro','Moreau','Sol','Drift','Halden','Okoro','Vex','Marlow','Tessier','Quill','Raskin','Ombre','Lindqvist','Ferro','Nakamura','Corbel','Strand','Ivanov','Delacroix','Wren','Achterberg','Fontaine','Kovač','Larsen','Mbeki','Rossi','Santos','Varga'];
 const NPERS=['prudent','fonceur','bavard','taiseux','honnête','roublard'];
-const NPC_N=50;
+const NPC_N=15;
 function npcMake(job,R){R=R||Math.random;const name=NFIRST[Math.floor(R()*NFIRST.length)]+' '+NLAST[Math.floor(R()*NLAST.length)];const sys=SYS.filter(s=>!s.hidden||job==='pirate'||job==='smuggler');const s=sys[Math.floor(R()*sys.length)];
   const lvl=1+Math.floor(R()*R()*12);const J=NJOB[job];const sh=J.ships[Math.min(J.ships.length-1,Math.floor(lvl/3))];
   return {id:'n'+Math.floor(R()*1e9).toString(36),name,job,lvl,sys:s.id,ship:sh,cr:Math.round(4000+lvl*lvl*900*(0.6+R())),rel:0,alive:true,pers:NPERS[Math.floor(R()*NPERS.length)],stats:{deliv:0,kills:0,disc:0},hist:[],met:false,born:flightClock||0,cargo:null,cd:0};}
-function ensureNpc(){if(P.npc&&P.npc.list)return;const R=mulberry(4242+Math.floor(Math.random()*1e6));const jobs=[];for(let i=0;i<NPC_N;i++)jobs.push(i<16?'trader':i<26?'hunter':i<36?'pirate':i<43?'smuggler':'explorer');
+function ensureNpc(){if(P.npc&&P.npc.list)return;const R=mulberry(4242+Math.floor(Math.random()*1e6));const jobs=['trader','trader','trader','trader','hunter','hunter','hunter','hunter','pirate','pirate','pirate','pirate','smuggler','smuggler','explorer'];
   P.npc={list:jobs.map(j=>npcMake(j,R)),t:0,feed:[],rival:null,nemesis:null,wing:null,secur:{},respawn:[]};const tr=P.npc.list.filter(n=>n.job==='trader');const rv=tr[0];rv.rival=true;rv.rel=-20;rv.lvl=Math.max(3,rv.lvl);P.npc.rival=rv.id;if(P.wanted==null)P.wanted=0;}
+function trimNpc(){if(!P.npc||P.npc.list.length<=NPC_N+2)return;const want={trader:4,hunter:4,pirate:4,smuggler:2,explorer:1},keep=[],cnt={};
+  const pri=n=>(n.rival?100:0)+(n.id===P.npc.nemesis?100:0)+(P.npc.wing===n.id?100:0)+(n.hunting?50:0)+(n.met?20:0)+Math.abs(n.rel);
+  for(const n of P.npc.list.filter(n=>n.alive).sort((a,b)=>pri(b)-pri(a))){cnt[n.job]=cnt[n.job]||0;if(cnt[n.job]<want[n.job]||pri(n)>=50){keep.push(n);cnt[n.job]++;}}
+  for(const n of P.npc.list)if(!keep.includes(n)&&n.actor)removeNpcActor(n);P.npc.list=keep;P.npc.respawn=[];}
 const NP=id=>P.npc.list.find(n=>n.id===id);
 const npcPal=n=>randPal(n.name);
 const npcWho=n=>({name:n.name,role:`${NJOB[n.job].n} · ${SC[n.ship]?SC[n.ship].name:''} · niv. ${n.lvl}`,pal:npcPal(n)});
 function nlog(n,txt){n.hist.unshift({t:Math.round(flightClock),txt});if(n.hist.length>10)n.hist.pop();}
 function relAdd(n,v,why){const o=n.rel;n.rel=clamp(n.rel+v,-100,100);if(why)nlog(n,why);if(n.rival&&o<40&&n.rel>=40){n.ally=true;feed(`${n.name} : « D'accord, coursier. Tu as gagné mon respect. On partage la route. »`,n);}}
 // ---- fil radio
-function feed(txt,n,imp){ensureNpc();P.npc.feed.unshift({t:Math.round(flightClock),txt,sys:n?n.sys:P.sys});if(P.npc.feed.length>40)P.npc.feed.pop();if(state==='fly')feedShow(txt,n);}
+const concerns=n=>!n||n.rival||n.id===P.npc.nemesis||P.npc.wing===n.id||n.hunting||n.met||n.sys===P.sys;
+function feed(txt,n,imp){ensureNpc();P.npc.feed.unshift({t:Math.round(flightClock),txt,sys:n?n.sys:P.sys});if(P.npc.feed.length>40)P.npc.feed.pop();if(n&&(n.sys===P.sys||imp))n.heard=true;if(state==='fly'&&(imp||concerns(n)))feedShow(txt,n);}
 {const f=document.createElement('div');f.id='npcfeed';$('#hud').appendChild(f);}
 function feedShow(txt,n){const f=$('#npcfeed');if(!f)return;const d=document.createElement('p');d.innerHTML=`<i style="background:${n?hex(NJOB[n.job].col):'#9aa3ae'}"></i>${esc(txt)}`;f.prepend(d);while(f.children.length>3)f.lastChild.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),600);},9000);}
 // ---- sécurité des routes
@@ -4422,34 +4525,34 @@ function npcStep(){ensureNpc();const L=P.npc.list;for(const k in P.npc.secur){P.
   for(const n of L){if(!n.alive)continue;if(n.jail>0){n.jail--;if(!n.jail)feed(`${n.name} est sorti de cellule et reprend la route.`,n);continue;}
     if(n.actor&&n.sys===P.sys&&state==='fly')continue; // présent à l'écran : il vit en direct
     const r=Math.random();
-    if(r<0.3){const opts=nb(n.sys);if(opts.length){n.sys=pick(opts);}}
-    if(n.job==='trader'){const s=S[n.sys];if(!n.cargo){const g=pick(s.produces.filter(x=>!G[x].illegal)||['ore']);if(g&&market[n.sys][g]){const q=Math.min(25,Math.floor(market[n.sys][g].stock*0.25));if(q>3){market[n.sys][g].stock-=q;n.cargo={g,q,from:n.sys};}}}
+    if(r<0.2){const opts=nb(n.sys);if(opts.length){n.sys=pick(opts);}}
+    if(n.job==='trader'){const s=S[n.sys];if(!n.cargo){const g=pick(s.produces.filter(x=>!G[x].illegal)||['ore']);if(g&&market[n.sys][g]){const q=Math.min(12,Math.floor(market[n.sys][g].stock*0.15));if(q>3){market[n.sys][g].stock-=q;n.cargo={g,q,from:n.sys};}}}
       else if(n.cargo.from!==n.sys&&market[n.sys][n.cargo.g]&&Math.random()<0.6){const c=n.cargo;market[n.sys][c.g].stock+=c.q;const gain=Math.round(c.q*G[c.g].base*0.5);n.cr+=gain;n.stats.deliv++;n.cargo=null;
         if(n.sys===P.sys||n.met||n.rival||Math.random()<0.2)feed(`${n.name} a vendu ${c.q} ${G[c.g].name} à ${S[n.sys].name}. Les prix y baissent.`,n);}}
-    else if(n.job==='hunter'){P.npc.secur[n.sys]=clamp(secur(n.sys)+0.06,-1,1);const prey=L.find(x=>x.alive&&x.job==='pirate'&&x.sys===n.sys&&!x.actor);
-      if(prey&&Math.random()<0.18+0.02*(n.lvl-prey.lvl)){npcDie(prey,`abattu par ${n.name}`);n.stats.kills++;n.cr+=1500+prey.lvl*400;feed(`${n.name} a abattu le pirate ${prey.name} à ${S[n.sys].name}. La route est plus sûre.`,n);}
+    else if(n.job==='hunter'){P.npc.secur[n.sys]=clamp(secur(n.sys)+0.03,-1,1);const prey=L.find(x=>x.alive&&x.job==='pirate'&&x.sys===n.sys&&!x.actor);
+      if(prey&&Math.random()<0.08+0.01*(n.lvl-prey.lvl)){npcDie(prey,`abattu par ${n.name}`);n.stats.kills++;n.cr+=1500+prey.lvl*400;feed(`${n.name} a abattu le pirate ${prey.name} à ${S[n.sys].name}. La route est plus sûre.`,n);}
       if(P.wanted>=40&&!n.hunting&&Math.random()<0.08*(P.wanted/50)&&!L.some(x=>x.hunting)){n.hunting=true;feed(`${n.name} a accepté le contrat sur ta tête. Il te cherche.`,n);}
       if(n.hunting&&n.sys!==P.sys&&Math.random()<0.5){n.sys=P.sys;}}
-    else if(n.job==='pirate'){P.npc.secur[n.sys]=clamp(secur(n.sys)-0.07,-1,1);const vic=L.find(x=>x.alive&&(x.job==='trader'||x.job==='explorer')&&x.sys===n.sys&&!x.actor);
-      if(vic&&Math.random()<0.1){const loss=Math.round(vic.cr*0.15);vic.cr-=loss;n.cr+=loss;nlog(vic,`dépouillé par ${n.name}`);if(Math.random()<0.25){npcDie(vic,`tué par ${n.name}`,true);feed(`${vic.name} n'a pas survécu à l'attaque de ${n.name} près de ${S[n.sys].name}.`,vic);}else feed(`${n.name} a dépouillé le cargo de ${vic.name} à ${S[n.sys].name} (${fmt(loss)} cr).`,n);}}
+    else if(n.job==='pirate'){P.npc.secur[n.sys]=clamp(secur(n.sys)-0.035,-1,1);const vic=L.find(x=>x.alive&&(x.job==='trader'||x.job==='explorer')&&x.sys===n.sys&&!x.actor);
+      if(vic&&Math.random()<0.06){const loss=Math.round(vic.cr*0.15);vic.cr-=loss;n.cr+=loss;nlog(vic,`dépouillé par ${n.name}`);if(Math.random()<0.12){npcDie(vic,`tué par ${n.name}`,true);feed(`${vic.name} n'a pas survécu à l'attaque de ${n.name} près de ${S[n.sys].name}.`,vic);}else feed(`${n.name} a dépouillé le cargo de ${vic.name} à ${S[n.sys].name} (${fmt(loss)} cr).`,n);}}
     else if(n.job==='smuggler'){if(S[n.sys].strict&&Math.random()<0.06){n.jail=6;nlog(n,'arrêté par la douane');feed(`${n.name} s'est fait prendre par la douane de ${S[n.sys].name}.`,n);}else if(Math.random()<0.2){n.cr+=900;}}
     else if(n.job==='explorer'){if(Math.random()<0.03){n.stats.disc++;n.cr+=1200;const s=S[n.sys];if(n.sys===P.sys||nb(P.sys).includes(n.sys))feed(`${n.name} a cartographié une anomalie près de ${s.name}.`,n);}}
     if(n.cr>n.lvl*n.lvl*2500+8000&&n.lvl<16&&Math.random()<0.3){n.lvl++;const J=NJOB[n.job];const sh=J.ships[Math.min(J.ships.length-1,Math.floor(n.lvl/3))];if(sh!==n.ship){n.ship=sh;nlog(n,`passe sur un ${SC[sh].name}`);if(n.met||n.rival||n.nemesis)feed(`${n.name} s'est offert un ${SC[sh].name}.`,n);}}}
   // remplaçants
-  P.npc.respawn=P.npc.respawn.filter(r=>{if(flightClock<r.at)return true;const nn=npcMake(r.job);P.npc.list.push(nn);feed(`Nouveau visage : ${nn.name}, ${NJOB[nn.job].n.toLowerCase()}, arrive à ${S[nn.sys].name}.`,nn);return false;});
+  P.npc.respawn=P.npc.respawn.filter(r=>{if(flightClock<r.at)return true;if(P.npc.list.filter(x=>x.alive).length>=NPC_N)return false;const nn=npcMake(r.job);P.npc.list.push(nn);feed(`Nouveau visage : ${nn.name}, ${NJOB[nn.job].n.toLowerCase()}, arrive à ${S[nn.sys].name}.`,nn);return false;});
   P.npc.list=P.npc.list.filter(n=>n.alive||flightClock-n.died<1800);
   npcSyncActors();}
-function npcDie(n,why,wreck){n.alive=false;n.died=flightClock;nlog(n,why);P.npc.respawn.push({job:n.job,at:flightClock+rnd(240,600)});if(P.npc.wing===n.id)P.npc.wing=null;
+function npcDie(n,why,wreck){n.alive=false;n.died=flightClock;nlog(n,why);P.npc.respawn.push({job:n.job,at:flightClock+rnd(600,1200)});if(P.npc.wing===n.id)P.npc.wing=null;
   if(n.actor){removeNpcActor(n);}if(wreck&&n.sys===P.sys&&state==='fly')npcWreck(n);}
 // ---- le rival : prend des contrats sur le tableau de ta station
-function rivalSteal(force){const rv=NP(P.npc.rival);if(!rv||!rv.alive||rv.ally||rv.jail)return;if(state!=='docked'||!boards[P.at]||boards[P.at].stolen)return;if(!force&&Math.random()>0.3)return;boards[P.at].stolen=1;
+function rivalSteal(force){const rv=NP(P.npc.rival);if(!rv||!rv.alive||rv.ally||rv.jail)return;if(state!=='docked'||!boards[P.at]||boards[P.at].stolen)return;if(!force&&((P.npc.visits||0)-(P.npc.lastSteal||-9)<3||Math.random()>0.5))return;boards[P.at].stolen=1;P.npc.lastSteal=P.npc.visits||0;
   const L=boards[P.at].list.filter(m=>!m.client&&!m.marrow&&!m.qs&&!m.tut&&m.type!=='bounty');if(!L.length)return;const m=L.sort((a,b)=>b.reward-a.reward)[0];boards[P.at].list=boards[P.at].list.filter(x=>x!==m);
   rv.sys=P.sys;rv.stats.deliv++;feed(`${rv.name} a raflé le contrat « ${mTitle(m)} » (+${fmt(m.reward)} cr) sous ton nez.`,rv);
   dockMsgs.push({bad:true,text:`${rv.name}, ton rival, a pris le meilleur contrat du tableau : « ${mTitle(m)} ».`});if(state==='docked')renderDock();}
-setInterval(()=>{if(state==='docked'&&P.npc&&!sheetOpen)rivalSteal();},45000);
+
 // ---- acteurs en vol
 let NACT=[];
-function npcSyncActors(){if(!world||!P.npc)return;const here=P.npc.list.filter(n=>n.alive&&!n.jail&&n.sys===P.sys&&n.job!=='pirate'&&!(n.hunting&&P.wanted>=40)&&P.npc.wing!==n.id).sort((a,b)=>(b.met+!!b.rival+(b.cargo?1:0))-(a.met+!!a.rival+(a.cargo?1:0))).slice(0,gfxLevel==='low'?3:gfxLevel==='med'?5:7);
+function npcSyncActors(){if(!world||!P.npc)return;const here=P.npc.list.filter(n=>n.alive&&!n.jail&&n.sys===P.sys&&n.job!=='pirate'&&!(n.hunting&&P.wanted>=40)&&P.npc.wing!==n.id).sort((a,b)=>(b.met+!!b.rival+(b.cargo?1:0))-(a.met+!!a.rival+(a.cargo?1:0))).slice(0,gfxLevel==='low'?3:4);
   for(const a of NACT.slice())if(!here.includes(a.n))removeNpcActor(a.n);
   for(const n of here)if(!n.actor)addNpcActor(n);}
 function addNpcActor(n){const body=makeShipModel(n.ship,900+n.name.length*13);const root=new THREE.Group();root.add(body);world.add(root);
@@ -4482,7 +4585,12 @@ function hail(n){n.met=true;const w=npcWho(n),R=n.rel,ch=[],greet=R>=50?'Toujour
   // infos
   ch.push({label:'Demander des nouvelles',sub:'Prix, dangers, routes',fn:()=>npcInfo(n)});
   ch.push({label:'Couper la communication',ghost:true});
-  talk(w,greet,ch,`${NJOB[n.job].n} · relation ${R>0?'+':''}${R}`);}
+  const isC=c=>/^(Acheter|Lui vendre|Demander ce qu)/.test(c.label),isA=c=>/^(Demander \d|Réparation|L'engager)/.test(c.label);
+  const com=ch.filter(isC),aid=ch.filter(isA),tag=`${NJOB[n.job].n} · relation ${R>0?'+':''}${R}`,back={label:'Retour',ghost:true,fn:()=>setTimeout(()=>hail(n),60)};
+  const top=[];if(com.length)top.push({label:'Commerce',sub:com.map(c=>c.label).join(' · '),fn:()=>setTimeout(()=>talk(w,'Voilà ce que je peux te proposer.',com.concat([back]),tag),60)});
+  if(aid.length)top.push({label:'Demander de l\'aide',sub:aid.map(c=>c.label.replace(/ \(.*\)/,'')).join(' · '),fn:()=>setTimeout(()=>talk(w,'De quoi as-tu besoin ?',aid.concat([back]),tag),60)});
+  top.push({label:'Demander des nouvelles',sub:'Prix, dangers, routes',fn:()=>npcInfo(n)});top.push({label:'Couper la communication',ghost:true});
+  talk(w,greet,top,tag);}
 function npcInfo(n){const w=npcWho(n),R=n.rel;let txt;const roll=Math.random();
   if(n.job==='explorer'&&R>=40&&P.coords&&!P.disc.includes('veil')&&(P.coords.veil||0)<3){txt='Je vais te dire un secret : il existe une poche de nébuleuse qui n\'est sur aucune carte. Voilà un fragment de ses coordonnées.';if(window.addCoord)addCoord('veil');}
   else if(roll<0.45){const o=pick(SYS.filter(s=>known(s.id)&&s.id!==P.sys));recordPrices(o.id);txt=`J'arrive de ${o.name}. Je t'ai envoyé leurs prix du moment, tu les verras au marché.`;}
@@ -4524,13 +4632,13 @@ const _afN=window.afterDeliver;window.afterDeliver=afterDeliver=function(m,bd){_
 setInterval(()=>{if(state==='fly'&&P.wanted>0)P.wanted=Math.max(0,P.wanted-1);},30000);
 // ---- onglet Pilote : annuaire + classements
 let npcFilter='all',npcSort='rel';
-function npcTabHTML(){ensureNpc();const L=P.npc.list.filter(n=>n.alive&&(npcFilter==='all'||n.job===npcFilter));const sorted=L.sort((a,b)=>npcSort==='rel'?(b.met-a.met)||(b.rel-a.rel):b.lvl-a.lvl);
+function npcTabHTML(){ensureNpc();const L=P.npc.list.filter(n=>n.alive&&(n.met||n.heard||n.rival||n.id===P.npc.nemesis||n.hunting)&&(npcFilter==='all'||n.job===npcFilter));const sorted=L.sort((a,b)=>npcSort==='rel'?(b.met-a.met)||(b.rel-a.rel):b.lvl-a.lvl);
   const f=[['all','Tous'],['trader','Commerçants'],['hunter','Chasseurs'],['pirate','Pirates'],['smuggler','Contrebandiers'],['explorer','Explorateurs']];
   return `<div class="subtabs">${f.map(([k,l])=>`<button class="${npcFilter===k?'on':''}" data-act="x-nf" data-k="${k}">${l}</button>`).join('')}</div>
    ${P.wanted>=20?`<p class="warn">Avis de recherche : ${Math.round(P.wanted)} / 100${P.wanted>=40?' · des chasseurs de primes acceptent des contrats sur toi':''}</p>`:''}
-   <div class="npclist">${sorted.map(n=>`<button class="npcrow ${n.rival?'rival':''} ${n.id===P.npc.nemesis?'nem':''}" data-act="x-npc" data-k="${n.id}">${portrait(npcPal(n),'s')}<span><b>${esc(n.name)}${n.rival?' <em>Rival</em>':''}${n.id===P.npc.nemesis?' <em>Némésis</em>':''}${P.npc.wing===n.id?' <em>Ailier</em>':''}</b><small>${NJOB[n.job].n} · niv. ${n.lvl} · ${n.jail?'en cellule':S[n.sys].name}</small></span><i class="relb"><u style="width:${Math.abs(n.rel)/2}%;${n.rel<0?'right:50%;background:#ff4d5e':'left:50%'}"></u></i><small>${n.met?(n.rel>0?'+':'')+n.rel:'inconnu'}</small></button>`).join('')}</div>`;}
+   ${sorted.length?'':'<p class="muted">Tu ne connais encore personne. Les pilotes apparaissent ici quand tu les croises en vol, que tu les contactes ou qu\'on parle d\'eux près de toi.</p>'}<div class="npclist">${sorted.map(n=>`<button class="npcrow ${n.rival?'rival':''} ${n.id===P.npc.nemesis?'nem':''}" data-act="x-npc" data-k="${n.id}">${portrait(npcPal(n),'s')}<span><b>${esc(n.name)}${n.rival?' <em>Rival</em>':''}${n.id===P.npc.nemesis?' <em>Némésis</em>':''}${P.npc.wing===n.id?' <em>Ailier</em>':''}</b><small>${NJOB[n.job].n} · niv. ${n.lvl} · ${n.jail?'en cellule':S[n.sys].name}</small></span><i class="relb"><u style="width:${Math.abs(n.rel)/2}%;${n.rel<0?'right:50%;background:#ff4d5e':'left:50%'}"></u></i><small>${n.met?(n.rel>0?'+':'')+n.rel:'inconnu'}</small></button>`).join('')}</div>`;}
 function rankHTML(){ensureNpc();const pv=Math.round(P.credits+(typeof shipValue==='function'?shipValue():0));const me={name:'Toi',me:true,fortune:pv,kills:(P.stats.kills||0),deliv:(P.stats.deliv||0)};
-  const L=P.npc.list.filter(n=>n.alive).map(n=>({name:n.name,job:n.job,fortune:n.cr+(SC[n.ship]?SC[n.ship].price*0.5:0),kills:n.stats.kills,deliv:n.stats.deliv}));
+  const L=P.npc.list.filter(n=>n.alive).map(n=>({name:(n.met||n.heard||n.rival)?n.name:'Pilote inconnu',job:n.job,fortune:n.cr+(SC[n.ship]?SC[n.ship].price*0.5:0),kills:n.stats.kills,deliv:n.stats.deliv}));
   const tbl=(k,lab,fm)=>{const all=L.filter(x=>k!=='kills'||x.job==='hunter'||x.job==='pirate').concat([me]).sort((a,b)=>b[k]-a[k]);const rk=all.indexOf(me)+1;return `<div class="rank"><h4>${lab}</h4><ol>${all.slice(0,8).map(x=>`<li class="${x.me?'me':''}">${esc(x.name)}<b>${fm(x[k])}</b></li>`).join('')}</ol>${rk>8?`<p class="me">${rk}e · Toi <b>${fm(me[k])}</b></p>`:''}</div>`;};
   return `<div class="ranks">${tbl('fortune','Fortune',v=>fmt(Math.round(v))+' cr')}${tbl('deliv','Livraisons',v=>v)}${tbl('kills','Pirates abattus',v=>v)}</div>`;}
 function npcSheet(id){const n=NP(id);if(!n)return;const w=npcWho(n);
@@ -4549,10 +4657,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="x-nf"
 const _rlN=radioLine;radioLine=function(){ensureNpc();const f=P.npc.feed.filter(x=>x.sys===P.sys||nb(P.sys).includes(x.sys)).slice(0,4);return f.length&&radioIdx%2?f[(radioIdx>>1)%f.length].txt:_rlN();};
 // ---- boucle
 let npcT=0;
-const _fxTickN=fxTick;window.fxTick=fxTick=function(dt,run){_fxTickN(dt,run);if(!run||state==='start')return;ensureNpc();
-  if(state==='fly'){updNpcActors(dt);updWing(dt);npcEnemyTick();if(wingActor)wingActor.marker.pos=wingActor.root.position;npcT+=dt;if(npcT>18){npcT=0;npcStep();}}};
-const _dockN=dock;dock=function(extra,stId){_dockN(extra,stId);if(P.npc){npcStep();npcStep();}};
-ensureNpc();
+const _fxTickN=fxTick;window.fxTick=fxTick=function(dt,run){_fxTickN(dt,run);if(!run||state==='start')return;ensureNpc();trimNpc();
+  if(state==='fly'){updNpcActors(dt);updWing(dt);npcEnemyTick();if(wingActor)wingActor.marker.pos=wingActor.root.position;npcT+=dt;if(npcT>40){npcT=0;npcStep();}}};
+const _dockN=dock;dock=function(extra,stId){_dockN(extra,stId);if(P.npc){npcStep();P.npc.visits=(P.npc.visits||0)+1;setTimeout(()=>{if(state==='docked'&&!sheetOpen)rivalSteal();},20000);}};
+ensureNpc();trimNpc();
 /* ================= STYLE DE RENDU : Cartoon / Réaliste ================= */
 const STYLE_KEY='cargoQuest.style';let gfxStyle='toon';try{gfxStyle=localStorage.getItem(STYLE_KEY)||'toon';}catch(_){}
 // ---- carte de relief procédurale (micro-panneaux, rivets, griffures)
@@ -4640,6 +4748,241 @@ applyTz();
 if(TOUCH){const w=$('#wep'),sp=$('#speed');if(w&&sp)sp.appendChild(w);}
 // bouton d'action : toujours au-dessus du panneau de poussée, quelle que soit la taille des textes
 if(TOUCH)setInterval(()=>{const c=$('#ctx'),sp=$('#speed');if(!c||!sp||c.classList.contains('hidden'))return;const r=sp.getBoundingClientRect();if(!r.height)return;const z=parseFloat(getComputedStyle(c).zoom)||1;c.style.bottom=((innerHeight-r.top+8)/z)+'px';},300);
+/* ================= PERFORMANCES : fusion des modèles + ciel pré-calculé ================= */
+// Les vaisseaux comptaient 300 à 1 300 pièces chacune (rivets, hublots, panneaux) : une pièce = un appel de dessin.
+// On fusionne toutes les pièces fixes qui partagent un matériau en un seul maillage.
+const _mI=new THREE.Matrix4(),_mM=new THREE.Matrix4(),_mN=new THREE.Matrix3();
+function mergeTree(root,keepList){root.updateMatrixWorld(true);_mI.copy(root.matrixWorld).invert();const keep=new Set();
+  for(const k of keepList||[])if(k&&k.traverse)k.traverse(o=>keep.add(o));
+  const groups=new Map(),rm=[];
+  root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh)return;if(o.material===OUT){rm.push(o);return;}if(keep.has(o)||Array.isArray(o.material)||!o.visible)return;
+    const g=o.geometry;if(!g||!g.attributes.position||!g.attributes.normal)return;const mt=o.material,key=[mt.type,mt.color&&mt.color.getHex(),mt.emissive&&mt.emissive.getHex(),mt.map&&mt.map.uuid,mt.emissiveMap&&mt.emissiveMap.uuid,mt.transparent,mt.opacity,mt.side,mt.gradientMap&&mt.gradientMap.uuid,mt.visible].join('|');let gr=groups.get(key);if(!gr){gr=[];gr.mat=mt;groups.set(key,gr);}
+    gr.push({g,m:new THREE.Matrix4().multiplyMatrices(_mI,o.matrixWorld)});rm.push(o);});
+  for(const [key,parts] of groups){const mat=parts.mat;if(parts.length<2&&!rm.length)continue;let n=0;const ng=[];
+    for(const p of parts){let g=p.g.index?p.g.toNonIndexed():p.g.clone();g.applyMatrix4(p.m);
+      if(p.m.determinant()<0){for(const name of['position','normal','uv']){const a=g.attributes[name];if(!a)continue;const s=a.itemSize,arr=a.array;for(let i=0;i<arr.length;i+=s*3)for(let c=0;c<s;c++){const t=arr[i+s+c];arr[i+s+c]=arr[i+2*s+c];arr[i+2*s+c]=t;}}}
+      ng.push(g);n+=g.attributes.position.count;}
+    const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);let o=0;
+    for(const g of ng){const c=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);if(g.attributes.uv)uv.set(g.attributes.uv.array,o*2);o+=c;g.dispose();}
+    const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(pos,3));mg.setAttribute('normal',new THREE.BufferAttribute(nor,3));mg.setAttribute('uv',new THREE.BufferAttribute(uv,2));mg.computeBoundingSphere();
+    const mesh=new THREE.Mesh(mg,mat);mesh.userData.merged=true;root.add(mesh);}
+  for(const o of rm)if(o.parent)o.parent.remove(o);
+  root.matrixAutoUpdate=true;return root;}
+// vaisseaux : on garde à part les feux clignotants (animés)
+const _msm=makeShipModel;makeShipModel=function(id,seed){const body=_msm(id,seed);const model=body.children[0];if(model)mergeTree(model,body.userData.lights);return body;};
+// stations : tout le décor fixe tourne d'un bloc
+const _bsf=buildStationFor;buildStationFor=function(st,col){const g=_bsf(st,col);const inner=g.userData.spin&&g.userData.spin.children[0];if(inner)mergeTree(inner,[]);return g;};
+// ---- ciel pré-calculé : la nébuleuse n'est plus recalculée à chaque pixel et à chaque image
+const skyRT=new THREE.WebGLCubeRenderTarget(TOUCH?512:1024,{generateMipmaps:false,minFilter:THREE.LinearFilter});const skyCam=new THREE.CubeCamera(1,100,skyRT);
+const skyBakeMesh=new THREE.Mesh(new THREE.SphereGeometry(50,48,24),skyMat);const skyScene=new THREE.Scene();skyScene.add(skyBakeMesh);
+function bakeSky(){const tm=renderer.toneMapping;renderer.toneMapping=THREE.NoToneMapping;skyCam.update(renderer,skyScene);renderer.toneMapping=tm;scene.background=skyRT.texture;sky.visible=false;}
+const _ldP=loadSystem;loadSystem=function(sid){_ldP(sid);bakeSky();};
+if(typeof setStyle==='function'){const _ss=setStyle;setStyle=function(v){_ss(v);bakeSky();};}
+function mergeWorldShips(){if(!world)return;const bodies=[];world.traverse(o=>{if(o.userData&&o.userData.engines&&o.children[0]&&!o.userData.mergedOK)bodies.push(o);});for(const b of bodies){b.userData.mergedOK=1;let n=0;b.children[0].traverse(x=>{if(x.isMesh)n++;});if(n>40)mergeTree(b.children[0],b.userData.lights);}}
+// ---- fusion des modèles déjà présents (vaisseau du joueur, stations du système courant)
+{const m=PS.body&&PS.body.children[0];if(m)mergeTree(m,PS.body.userData.lights);for(const x of stations){const inner=x.g.userData.spin&&x.g.userData.spin.children[0];if(inner)mergeTree(inner,[]);}
+ mergeWorldShips();bakeSky();}
+// ---- qualité auto plus prudente sur téléphone
+if(TOUCH&&gfxPref==='auto'){const mem=navigator.deviceMemory||4;if(gfxLevel==='med'&&mem<=4){gfxLevel='low';applyGfx();}}
+/* ---- sauvegardes : clients retirés et population ramenée à 15 ---- */
+function calmFix(){const fix=m=>{if(m.client&&!CLI[m.client]){delete m.client;delete m.chain;}};for(const m of P.missions||[])fix(m);for(const k in boards)if(boards[k]&&boards[k].list)boards[k].list.forEach(fix);if(P.npc)trimNpc();}
+const _sgC=startGame;startGame=function(c){_sgC(c);calmFix();};
+calmFix();
+/* ================= ESCALE : hangar 3D + écran d'accueil de station + recos UX ================= */
+const UXK={market:'Marché',hangar:'Hangar'};
+function uxS(){if(!P.ux)P.ux={unl:{},fresh:{},flights:0,init:false};return P.ux;}
+const tutDone=()=>P.tut==null||P.tut>=TUT.length;
+function uxRule(k){const d=(P.stats&&P.stats.deliv)||0,l=window.pilotLvl?pilotLvl():1;
+  if(k==='market')return d>=1||l>=2||tutDone();
+  if(k==='hangar')return d>=2||l>=2||tutDone();return true;}
+function uxUnlocked(k){const u=uxS();if(u.unl[k])return true;if(uxRule(k)){u.unl[k]=true;if(u.init){u.fresh[k]=true;toast(`Nouveau : ${UXK[k]} débloqué`,'good');}}return !!u.unl[k];}
+function uxInit(){const u=uxS();if(u.init)return;for(const k in UXK)if(uxRule(k))u.unl[k]=true;u.init=true;}
+const UNLOCK_HOW={market:'Après ta première livraison',hangar:'Après ta deuxième livraison'};
+
+/* ---------- le hangar 3D ---------- */
+const HG={g:null,pos:new V3(0,-3200,0),s:1,cam:new V3(),look:new V3(),a:0,lastId:''};
+function hgTex(draw,w,h,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=4;return t;}
+function buildHangar(){
+  const g=new THREE.Group(),B=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;};
+  const floorT=hgTex((c,w,h)=>{c.fillStyle='#2b303b';c.fillRect(0,0,w,h);c.strokeStyle='#1a1e26';c.lineWidth=4;c.strokeRect(2,2,w-4,h-4);c.strokeStyle='#363c49';c.lineWidth=2;c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.stroke();
+    c.fillStyle='#232832';for(const [x,y] of[[18,18],[w-18,18],[18,h-18],[w-18,h-18]]){c.beginPath();c.arc(x,y,5,0,7);c.fill();}},128,128,22,18);
+  const wallT=hgTex((c,w,h)=>{c.fillStyle='#262b36';c.fillRect(0,0,w,h);c.fillStyle='#2f3542';c.fillRect(8,8,w-16,h*0.42);c.fillRect(8,h*0.52,w-16,h*0.4);c.fillStyle='#1b1f27';c.fillRect(0,h*0.47,w,6);
+    c.fillStyle='#3a4150';c.fillRect(w*0.2,h*0.2,w*0.6,3);},128,256,10,2);
+  const hazT=hgTex((c,w,h)=>{c.fillStyle='#16181d';c.fillRect(0,0,w,h);c.fillStyle='#e0a52a';for(let i=-h;i<w;i+=32){c.beginPath();c.moveTo(i,h);c.lineTo(i+16,h);c.lineTo(i+16+h,0);c.lineTo(i+h,0);c.fill();}},128,32,24,1);
+  const M={floor:new THREE.MeshToonMaterial({color:0xffffff,map:floorT,gradientMap:grad,emissive:0x0b0d12}),
+    wall:new THREE.MeshToonMaterial({color:0xffffff,map:wallT,gradientMap:grad,emissive:0x0d0f15}),
+    dark:toon(0x1c2029,0x07080b),steel:toon(0x4d5562,0x0c0e12),pad:toon(0x3a404c,0x0c0e12),
+    haz:new THREE.MeshToonMaterial({color:0xffffff,map:hazT,gradientMap:grad,emissive:0x101010}),
+    teal:toon(0x1f6f78,0x061416),orange:toon(0xc8641e,0x1a0a02),grey:toon(0x5c6370,0x0c0e12),yel:toon(0xf2b632,0x2a1c02),
+    cyan:new THREE.MeshBasicMaterial({color:0x00e8f8}),mag:new THREE.MeshBasicMaterial({color:0xff2bd6}),warm:new THREE.MeshBasicMaterial({color:0xffd9a0}),
+    ylB:new THREE.MeshBasicMaterial({color:0xf2b632}),scr:new THREE.MeshBasicMaterial({color:0x3fd8ff}),
+    field:new THREE.MeshBasicMaterial({color:0x29e6ff,transparent:true,opacity:0.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
+    pool:new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.22,map:hgTex((c,w,h)=>{const r=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,'rgba(255,220,170,1)');r.addColorStop(1,'rgba(255,220,170,0)');c.fillStyle=r;c.fillRect(0,0,w,h);},64,64)})};
+  M.field.userData.noGlow=true;M.pool.userData.noGlow=true;
+  // sol
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(96,76),M.floor);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,6);g.add(fl);
+  // pont d'amarrage magnétique
+  const pad=new THREE.Mesh(new THREE.CylinderGeometry(7.6,8.1,0.7,48),M.pad);pad.position.y=0.35;g.add(pad);
+  const hz=new THREE.Mesh(new THREE.RingGeometry(8.2,9.4,64),M.haz);hz.rotation.x=-Math.PI/2;hz.position.y=0.03;g.add(hz);
+  const r1=new THREE.Mesh(new THREE.TorusGeometry(7.65,0.1,6,64),M.cyan);r1.rotation.x=Math.PI/2;r1.position.y=0.72;g.add(r1);
+  for(let i=0;i<20;i++){const a=i/20*Math.PI*2;const d=B(0.9,0.06,0.22,M.ylB,Math.cos(a)*5.4,0.72,Math.sin(a)*5.4);d.rotation.y=-a;}
+  for(const s of[-1,1]){B(0.3,0.03,26,M.ylB,s*3.2,0.03,-22);}
+  // mur du fond avec grande baie ouverte sur l'espace
+  const Z=-30,H=30,DW=40,DH=20;
+  B((96-DW)/2,H,2,M.wall,-(DW/2+(96-DW)/4),H/2,Z);B((96-DW)/2,H,2,M.wall,DW/2+(96-DW)/4,H/2,Z);B(DW,H-DH,2,M.wall,0,DH+(H-DH)/2,Z);
+  B(DW+2,0.5,0.5,M.cyan,0,DH,Z+1.1);for(const s of[-1,1])B(0.5,DH,0.5,M.cyan,s*(DW/2+0.5),DH/2,Z+1.1);
+  B(DW,1.2,1.2,M.dark,0,0.6,Z+1);
+  const fld=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),M.field);fld.position.set(0,DH/2,Z);g.add(fld);HG.field=fld;
+  for(let i=0;i<3;i++)B(DW,0.08,0.08,M.cyan,0,4+i*6,Z+0.2);
+  // bandeau de quai (accents magenta) au-dessus de la baie
+  B(14,1.6,0.3,M.mag,0,DH+3.2,Z+1.2);B(DW+6,0.25,0.3,M.mag,0,H-1.5,Z+1.2);
+  // murs latéraux + piliers + lampes
+  for(const s of[-1,1]){B(2,H,76,M.wall,s*48,H/2,6);
+    for(let z=-24;z<=36;z+=12){B(2.4,H,2.4,M.dark,s*46.8,H/2,z);B(0.4,7,0.4,M.warm,s*45.5,13,z);}
+    B(0.6,0.6,60,M.steel,s*46,24,6);}
+  // poutres du plafond + rampes de lumière + halos au sol
+  for(const z of[-16,0,16]){B(96,1.6,1.6,M.steel,0,27,z);B(30,0.35,0.9,M.warm,0,26,z);const p=new THREE.Mesh(new THREE.PlaneGeometry(40,18),M.pool);p.rotation.x=-Math.PI/2;p.position.set(0,0.06,z);g.add(p);}
+  // borne de carburant + tuyau vers le pont
+  B(2.4,5,2,M.grey,-17,2.5,-12);B(2.5,0.5,2.1,M.yel,-17,4.2,-12);B(1.4,1,0.1,M.scr,-17,3,-10.95);
+  {const cv=new THREE.CatmullRomCurve3([new V3(-17,1.2,-11),new V3(-14,0.2,-8),new V3(-10,0.2,-5),new V3(-6.6,0.6,-4.2)]);const t=new THREE.Mesh(new THREE.TubeGeometry(cv,20,0.22,6),M.dark);g.add(t);}
+  // conteneurs empilés
+  const C=(m,x,y,z,ry)=>{const o=B(7,3,3,m,x,y+1.5,z);o.rotation.y=ry||0;B(7.05,0.2,3.05,M.dark,x,y+3,z).rotation.y=ry||0;};
+  C(M.teal,30,0,-20);C(M.orange,30,3.2,-20);C(M.grey,30,0,-16.6);C(M.orange,22,0,-21,0.1);C(M.teal,-31,0,-19,0.05);C(M.grey,-31,3.2,-19,0.05);C(M.orange,-38,0,-6,1.5);
+  for(const [x,z] of[[24,-8],[26,-6],[-26,-4]])B(2,2,2,M.grey,x,1,z);B(2,2,2,M.yel,25,3,-7.5);
+  // grue au-dessus du vaisseau
+  B(1,1,40,M.steel,-10,22,-6);B(1,1,40,M.steel,10,22,-6);B(22,1.4,2,M.steel,0,22,-4);B(1.2,6,1.2,M.dark,0,18.5,-4);B(3,0.4,3,M.ylB,0,15.4,-4);
+  // écrans de quai
+  B(8,4,0.3,M.dark,-30,9,Z+1.2);B(7.2,3.2,0.1,M.scr,-30,9,Z+1.4);B(8,4,0.3,M.dark,30,9,Z+1.2);B(7.2,3.2,0.1,M.mag,30,9,Z+1.4);
+  g.traverse(o=>{if(o.isMesh)o.frustumCulled=true;});
+  if(typeof mergeTree==='function')try{mergeTree(g,[fld]);}catch(_){}
+  g.position.copy(HG.pos);g.visible=false;scene.add(g);HG.g=g;}
+function hangarPlace(){if(!HG.g)buildHangar();if(!PS.body)return;
+  PS.body.rotation.z=0;ship.position.set(0,0,0);ship.quaternion.identity();ship.updateMatrixWorld(true);
+  const bb=new THREE.Box3().setFromObject(PS.body),sz=bb.getSize(new V3()),ext=Math.max(sz.x,sz.z,6);
+  const s=HG.s=Math.max(0.7,ext/11);HG.g.scale.setScalar(s);
+  const base=HG.pos.clone().add(new V3(0,(0.72+0.9)*s-bb.min.y,0));ship.position.copy(base);
+  lookFrom(ship,base,base.clone().add(new V3(-0.62,0,0.78)));vel.set(0,0,0);P.speed=0;
+  HG.shipC=base.clone().add(new V3(0,(bb.min.y+bb.max.y)/2,0));HG.ext=ext;HG.g.visible=state==='docked';}
+const _pdE=placeDocked;placeDocked=function(){_pdE();hangarPlace();};
+const _fxCamE=fxCam;fxCam=function(dt){_fxCamE(dt);if(!HG.g)return;const on=state==='docked';HG.g.visible=on;if(!on||window.SCN_ON||!HG.shipC)return;
+  HG.a+=dt;const s=HG.s,e=HG.ext,wide=innerWidth/Math.max(1,innerHeight),hub=dockTab==='escale',sw=Math.sin(HG.a*0.12)*0.07;
+  const dist=e*(wide<1.2?2.9:1.8)*(hub?1:1.1),ang=0.5+sw;
+  camera.position.set(HG.shipC.x+Math.sin(ang)*dist,HG.shipC.y+e*0.55,HG.shipC.z+Math.cos(ang)*dist);
+  camera.lookAt(HG.shipC.x,HG.shipC.y-e*0.06,HG.shipC.z-e*0.1);camera.fov=46;camera.updateProjectionMatrix();
+  if(HG.field)HG.field.material.opacity=0.06+0.025*Math.sin(HG.a*1.7);};
+
+/* ---------- facture de l'escale ---------- */
+const ESC={bill:[],force:false};
+const _dockE=dock;dock=function(extra,stId){ESC.bill=[];ESC.force=true;_dockE(extra,stId);};
+const _delE=deliver;deliver=function(id){const m=P.missions.find(x=>x.id===id),c0=P.credits;_delE(id);const d=P.credits-c0;if(m&&d>0)ESC.bill.push([m.type==='quest'?m.label:shortDesc(m),d]);};
+const _undE=undock;undock=function(){uxS().flights++;_undE();};
+
+/* ---------- petites briques ---------- */
+const ESCI={
+  clock:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',box:'<path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/>',
+  check:'<path d="M4 12l5 5L20 6"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 018 0v4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
+  home:'<path d="M3 11l9-7 9 7v9H3z"/>',list:'<path d="M4 6h16M4 12h16M4 18h10"/>',chart:'<path d="M4 18l5-6 4 3 7-9"/>',hex:'<path d="M12 3l8 5v8l-8 5-8-5V8z"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  fuel:'<path d="M6 3h8v18H6z"/><path d="M14 8h3l2 3v7a2 2 0 01-4 0v-3"/>',wrench:'<path d="M14 4a5 5 0 00-5 7l-6 6 3 3 6-6a5 5 0 007-5l-3 3-3-1-1-3z"/>',star:'<path d="M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4L12 17l-5.6 3.3 1.4-6.4L3 9.6 9.4 9z"/>'};
+const ic=(k,c)=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ESCI[k]}</svg>`;
+function gauge(lab,v,mx,col,note){const p=mx?clamp(v/mx,0,1):0;return `<div class="gau"><div class="gl"><span>${lab}</span><b style="color:${col}">${note||`${Math.round(v)} / ${mx}`}</b></div><i><b style="width:${p*100}%;background:${col}"></b></i></div>`;}
+const lvlCol=(v,mx)=>{const p=v/Math.max(1,mx);return p<0.34?'#ff4d5e':p<0.67?'#ffb36b':'#7dffb0';};
+
+function hubShip(){
+  const sh=SH(),miss=maxHull()-P.hull,fm=maxFuel()-P.fuel,rc=Math.ceil(miss*repP()),fc=Math.ceil(fm*fuelP()),low=P.fuel<jf();
+  let h=`<div class="hs-n"><b>${esc(sh.name)}</b><small>${esc(sh.cat||'')}${sh.cat?' · ':''}${RAR[sh.r]}</small></div>`;
+  h+=gauge('Coque',P.hull,maxHull(),lvlCol(P.hull,maxHull()));
+  h+=gauge('Carburant',P.fuel,maxFuel(),low?'#ff4d5e':lvlCol(P.fuel,maxFuel()),low?`${Math.round(P.fuel)} · trop bas pour sauter`:null);
+  h+=gauge('Soute',cap()-freeCargo(),cap(),'#00f0ff');
+  if(cabins())h+=gauge('Cabines',paxUsed(),cabins(),'#00f0ff');
+  const b=[];if(miss>=1)b.push(`<button class="btn sm svc ${P.hull/maxHull()<0.34?'bad':'mid'}" data-act="repair" ${P.credits<repP()?'disabled':''}>${ic('wrench')}Réparer · ${fmt(Math.min(rc,P.credits))}</button>`);
+  if(fm>=1)b.push(`<button class="btn sm svc ${low?'bad':'mid'}" data-act="refuel" ${P.credits<fuelP()?'disabled':''}>${ic('fuel')}Plein · ${fmt(Math.min(fc,P.credits))}</button>`);
+  if(b.length)h+=`<div class="hs-b">${b.join('')}</div>`;
+  if(typeof ammoCost==='function'&&P.ammo){const c=ammoCost();if(c)h+=`<button class="btn sm svc mid" data-act="ammo">Munitions · ${fmt(c)}</button>`;}
+  if(ESC.bill.length){const t=ESC.bill.reduce((a,x)=>a+x[1],0);h+=`<div class="bill"><h4>Facture de l'escale</h4>${ESC.bill.slice(-4).map(([l,v])=>`<p><span>${esc(l)}</span><b>+${fmt(v)}</b></p>`).join('')}<p class="tot"><span>Total</span><b>+${fmt(t)} cr</b></p></div>`;}
+  h+=`<div class="hs-r">${repBadge(P.sys)}</div>`;
+  return h;}
+function contractScore(m){let s=m.reward/Math.max(60,m.time||300);if(canAccept(m))s-=1e6;if(m.tut)s+=1e5;if(m.story)s+=5e4;if(m.client)s+=1e3;if(m.premium)s+=500;return s;}
+function hubTodo(){const it=[];
+  if(tutText())it.push(`<div class="todo tut">${ic('star','#f2b632')}<span><b>Guide</b>${esc(tutText())}</span><button class="btn sm ghost" data-act="tutskip">Passer</button></div>`);
+  for(const m of readyHere()){if(m.type==='quest'){const w=(qStep()||{}).who||'brann';it.push(`<div class="todo q">${ic('chat','#ff7ae5')}<span><b>${esc(m.label)}</b>Le Dernier Colis · ${esc(actOf(P.q.s))}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div>`);continue;}
+    const bd=breakdown(m);it.push(`<div class="todo ok">${ic('box','#7dffb0')}<span><b>À livrer : ${esc(shortDesc(m))}</b>${m.left<0?'En retard, prime réduite':'Arrivé dans les temps'}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Livrer · +${fmt(bd.total)}</button></div>`);}
+  if(debtActive()&&debtDue())it.push(`<div class="todo debt">${ic('clock','#ff7ae5')}<span><b>Échéance de Marrow · ${fmt(Math.min(P.debt.inst,P.debt.amt))} cr</b>Elle attend son dû</span><button class="btn sm" data-act="x-debt">Voir Marrow</button></div>`);
+  const cap=P.missions.filter(m=>m.secret==='captive'&&m.knock);if(cap.length)it.push(`<div class="todo bad">${ic('warn','#ff4d5e')}<span><b>Des bruits dans les conteneurs</b>Quelque chose frappe de l'intérieur</span><button class="btn sm" data-act="x-open" data-id="${cap[0].id}">Ouvrir</button></div>`);
+  for(const q of contactsHere().filter(([k])=>questHere(k)))it.push(`<div class="todo q">${portrait(q[0],'s')}<span><b>${esc(q[1].name)} t'attend</b>Quête principale</span><button class="btn sm" data-act="x-talk" data-k="${q[0]}">Parler</button></div>`);
+  for(const d of dockMsgs.filter(x=>!/à livrer ici/.test(x.text)))it.push(`<div class="todo msg ${d.bad?'bad':d.good?'ok':''}">${ic(d.bad?'warn':d.good?'check':'list',d.bad?'#ff4d5e':d.good?'#7dffb0':'#9aa3ae')}<span>${esc(d.text)}</span></div>`);
+  return it;}
+function hubRight(){const it=hubTodo();let h='';
+  if(it.length)h+=`<h4>À traiter</h4>${it.join('')}`;
+  const b=boards[P.at]?boards[P.at].list:[],so=typeof storyOffers==='function'?storyOffers():[];
+  if(so.length){const o=so[0];h+=`<h4>Histoire</h4><div class="ctr story"><span class="ct"><b>${esc(o.a.title)} · ${o.i+1}/${o.a.steps.length-1}</b><em>+${fmt(o.st.m.reward)} cr</em></span><span class="cs">${esc(o.st.intro)}</span><span class="cs"><button class="btn sm" data-act="storyacc" data-k="${o.a.id}">Accepter</button></span></div>`;}
+  const top=b.slice().sort((x,y)=>contractScore(y)-contractScore(x)).slice(0,3);
+  if(top.length)h+=`<h4>Contrats pour toi</h4>${top.map(m=>{const why=canAccept(m),ri=routeInfo(m),cl=m.client&&typeof CLI!=="undefined"&&CLI[m.client];
+    return `<button class="ctr ${m.tut?'hot':''} ${why?'no':''}" data-act="sheet" data-id="${m.id}"><span class="ct"><b>${esc(mTitle(m))}${cl?` · ${esc(cl.name)}`:''}</b><em>+${fmt(m.reward)} cr</em></span><span class="cs">${esc(mDesc(m))}</span><span class="cs">${ri.jumps?`${ri.jumps} saut${ri.jumps>1?'s':''}`:'Dans ce système'} · délai ${ftime(m.time)}${why?` · <i>${esc(why)}</i>`:''}</span></button>`;}).join('')}`;
+  const act=P.missions.filter(m=>!readyHere().includes(m)).length;
+  h+=`<div class="more"><button class="lnk" data-act="tab" data-k="missions">Tableau complet (${b.length}) →</button>${act?`<button class="lnk" data-act="tab" data-k="missions">${act} en cours →</button>`:''}</div>`;
+  const cs=contactsHere().filter(([k])=>!questHere(k));
+  if(cs.length)h+=`<h4>Sur la station</h4><div class="hcont">${cs.map(([k,c])=>`<button class="hc" data-act="x-talk" data-k="${k}" title="${esc(c.role)}">${portrait(k,'s')}<span>${esc(c.name)}</span></button>`).join('')}</div>`;
+  return h;}
+
+/* ---------- groupes d'onglets ---------- */
+const HANGAR_SUB=()=>[['shop','Atelier'],['custom','Personnalisation']].concat(ST[P.at].main?[['yard','Chantier']]:[]);
+const PIL_GROUPS=[['moi','Moi',['profil','crew','items','ach','log']],['contacts','Contacts',['clients','npc']],['affaires','Affaires',['debt','fac']]];
+const _pilE=pilotTab;pilotTab=function(){let h=_pilE();const m=h.match(/<div class="subtabs">([\s\S]*?)<\/div>/);if(!m)return h;
+  const btns=[...m[1].matchAll(/<button class="(on)?" data-act="x-pil" data-k="(\w+)"[^>]*>([\s\S]*?)<\/button>/g)].map(x=>({on:!!x[1],k:x[2],l:x[3]}));
+  const grpOf=k=>(PIL_GROUPS.find(g=>g[2].includes(k))||PIL_GROUPS[0]);const cur=grpOf(pilTab);
+  const dueDot=debtActive()&&debtDue();
+  const top=`<div class="pgrp">${PIL_GROUPS.map(([gk,gl,ks])=>{const first=ks.find(k=>btns.some(b=>b.k===k))||ks[0];return `<button class="${cur[0]===gk?'on':''}" data-act="x-pil" data-k="${cur[0]===gk?pilTab:first}">${gl}${gk==='affaires'&&dueDot?'<i class="dot"></i>':''}</button>`;}).join('')}</div>`;
+  const chips=btns.filter(b=>cur[2].includes(b.k)).sort((a,b)=>cur[2].indexOf(a.k)-cur[2].indexOf(b.k));
+  return h.replace(m[0],top+(chips.length>1?`<div class="subtabs">${chips.map(b=>`<button class="${pilTab===b.k?'on':''}" data-act="x-pil" data-k="${b.k}">${b.l}</button>`).join('')}</div>`:''));};
+
+/* ---------- rendu de l'écran de station ---------- */
+renderDock=function(reset){uxInit();
+  const s=S[P.sys],body=$('#dockbox .dbody'),sc=body&&!reset?body.scrollTop:0;
+  if(ESC.force){ESC.force=false;dockTab=P.garage?'garage':'escale';}
+  if(P.garage&&dockTab!=='pilot')dockTab='garage';if(!P.garage&&dockTab==='garage')dockTab='escale';
+  if(dockTab==='yard'&&!ST[P.at].main)dockTab='shop';
+  if(dockTab!=='custom'){cusLiv=null;cusTrail=null;}
+  const hangarOn=['shop','custom','yard'].includes(dockTab);
+  if(dockTab==='market')uxS().unl.market=true;if(hangarOn)uxS().unl.hangar=true;
+  const u=uxS();if(dockTab==='market')delete u.fresh.market;if(hangarOn)delete u.fresh.hangar;
+  const main=P.garage?[['garage','Garage','home']]:[['escale','Escale','home'],['missions','Missions','list'],['market','Marché','chart'],['hangar','Hangar','hex']];
+  const navBtn=([k,l,i])=>{const on=k==='hangar'?hangarOn:dockTab===k,lockK=UXK[k]?k:null,lk=lockK&&!uxUnlocked(lockK),fresh=lockK&&u.fresh[lockK];
+    const tk=k==='hangar'?'shop':k;
+    return lk?`<button class="tab lock" disabled title="${esc(UNLOCK_HOW[lockK])}">${ic('lock')}<span>${l}</span><small>${esc(UNLOCK_HOW[lockK])}</small></button>`
+      :`<button class="tab ${on?'on':''}" data-act="tab" data-k="${tk}">${ic(i)}<span>${l}</span>${fresh?'<em class="new">Nouveau</em>':''}</button>`;};
+  const hub=dockTab==='escale';
+  const f=sysF(P.sys),due=debtActive()&&debtDue();
+  let content='';
+  if(!hub){content=dockTab==='garage'?garageTab():dockTab==='missions'?missionsTab():dockTab==='market'?marketTab():dockTab==='yard'?yardTab():dockTab==='pilot'?pilotTab():dockTab==='custom'?customTab():shopTab();
+    if(hangarOn)content=`<div class="subtabs hsub">${HANGAR_SUB().map(([k,l])=>`<button class="${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>`+content;}
+  const title=dockTab==='pilot'?'Pilote':hangarOn?'Hangar':dockTab==='missions'?'Missions':dockTab==='market'?'Marché':dockTab==='garage'?'Garage':'';
+  $('#dock').classList.add('esc');$('#dock').classList.toggle('hub',hub);
+  const box=$('#dockbox');box.className='escbox';
+  box.innerHTML=`
+  <header class="eh"><div class="ehl"><span class="ek">${esc(s.name)}${f?` · ${esc(FACT[f].name)}`:''}${ST[P.at].main?'':' · avant-poste'}</span><h2>${esc(stName(P.at))}</h2></div>
+   <div class="ehr">${debtActive()?`<span class="edebt ${due?'due':''}">Dette ${fmt(P.debt.amt)}${due?' · échéance due':''}</span>`:''}<span class="elvl">Pilote niv. ${pilotLvl()}</span>
+    <button class="tab pilb ${dockTab==='pilot'?'on':''}" data-act="tab" data-k="pilot">${ic('user')}<span>Pilote</span>${due?'<i class="dot"></i>':''}</button>
+    <span class="ecr">${fmt(P.credits)} <small>cr</small></span></div></header>
+  ${hub?`<section class="hubL">${P.garage?'':hubShip()}</section><section class="hubR">${hubRight()}</section>`
+   :`<section class="epan"><div class="ept"><h3>${title}</h3></div>${dockMsgs.length&&dockTab==='missions'?`<div class="msgs">${dockMsgs.map(m=>`<p class="${m.bad?'bad':m.good?'good':''}">${esc(m.text)}</p>`).join('')}</div>`:''}<div class="dbody">${content}</div></section>`}
+  <nav class="enav">${main.map(navBtn).join('')}<span class="sp"></span><button class="btn ghost emap" data-act="map">${ic('map')}<span>Carte</span></button><button class="btn big" data-act="undock" ${P.garage?'disabled':''}>Décoller</button></nav>`;
+  if(sc&&$('#dockbox .dbody'))$('#dockbox .dbody').scrollTop=sc;
+  save();afterDockRender();tutCheck();};
+// textes agrandis : appliquer le zoom aux blocs du nouvel écran plutôt qu'au plein écran
+if(typeof TZ_RULES!=='undefined'){TZ_RULES.push(['.eh,.enav,.hubL,.hubR,.epan',.8]);applyTz();}
+
+/* ---------- HUD de vol contextuel ---------- */
+let hudHot=0;
+const _hurtX=hurt;hurt=function(n,src){hudHot=6;_hurtX(n,src);};
+setInterval(()=>{if(state!=='fly'){document.body.classList.remove('hcalm');return;}
+  hudHot=Math.max(0,hudHot-0.25);
+  const near=enemies.some(e=>e.root&&e.root.position.distanceTo(ship.position)<520);
+  if(near||(P.heat||0)>2||comms)hudHot=Math.max(hudHot,4);
+  document.body.classList.toggle('hcalm',hudHot<=0);
+  const mh=$('#mhud');if(mh)mh.classList.toggle('hidden',!P.missions.length);
+  const cb=$('#hCab');if(cb&&cb.parentElement)cb.parentElement.style.display=cabins()?'':'none';
+  document.body.classList.toggle('vet',uxS().flights>=3);},250);
 /* RPG-JS-END */
 }
 </script>
