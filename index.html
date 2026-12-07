@@ -388,6 +388,7 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -5030,7 +5031,7 @@ renderDock=function(reset){uxInit();
   let content='';
   if(!hub){content=dockTab==='company'?companyTab():dockTab==='garage'?garageTab():dockTab==='missions'?missionsTab():dockTab==='market'?marketTab():dockTab==='yard'?yardTab():dockTab==='pilot'?pilotTab():dockTab==='custom'?customTab():shopTab();
 }
-  const hsub=hangarOn?`<div class="subtabs hsub">${HANGAR_SUB().map(([k,l])=>`<button class="${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>`:'';
+  const hsub=dockTab==='company'&&P.co?coSubtabs():hangarOn?`<div class="subtabs hsub">${HANGAR_SUB().map(([k,l])=>`<button class="${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>`:'';
   const title=dockTab==='company'?'Compagnie':dockTab==='pilot'?'Pilote':hangarOn?'Hangar':dockTab==='missions'?'Missions':dockTab==='market'?'Marché':dockTab==='garage'?'Garage':'';
   $('#dock').classList.add('esc');$('#dock').classList.toggle('hub',hub);
   const box=$('#dockbox');box.className='escbox';
@@ -5827,13 +5828,14 @@ function coTick(dt){const c=P.co;if(!c)return;
 
 // ---------- onglet Compagnie ----------
 let coSub='fleet';
+function coSubtabs(){const c=P.co;return `<div class="subtabs hsub cosubs">${[['fleet','Flotte'],['pilots','Pilotes'],['buy','Concession'],['log','Journal']].map(([k,l])=>`<button class="${coSub===k?'on':''}" data-act="x-cosub" data-k="${k}">${l}${k==='fleet'&&c.inc.length?` (${c.inc.length})`:''}</button>`).join('')}</div>`;}
 function companyTab(){if(!P.co)return foundHTML();const c=P.co,rk=coRank(),R=CO_RANKS[rk],nx=CO_RANKS[rk+1],atHQ=P.at===c.hq;c.unread=0;
   const prog=nx?clamp((c.earned-R.min)/(nx.min-R.min),0,1):1;
   let h=`<div class="cohd" style="--c1:${c.c1};--c2:${c.c2}">${coLogoSVG(c.logo,c.c1,46)}<div><b>${esc(c.name)}</b><small>Rang ${R.n} · siège ${esc(stName(c.hq))} · ${c.fleet.length}/${R.ships} vaisseaux · ${c.pilots.length} pilote${c.pilots.length>1?'s':''}</small>
     <div class="corank"><i><b style="width:${prog*100}%"></b></i><span>${nx?`${fmt(c.earned)} / ${fmt(nx.min)} cr gagnés pour devenir ${nx.n}`:'Rang maximum atteint'}</span></div></div>
     <div class="coside"><span>Charges toutes les 10 min</span><b>${fmt(c.pilots.reduce((a,p)=>a+p.salary,0)+400+200*rk)} cr</b><span>Depuis ta dernière visite</span><b class="${(c.since||0)>=0?'okc':'warn'}">${(c.since||0)>=0?'+':''}${fmt(c.since||0)} cr</b></div></div>`;
   c.since=0;
-  h+=`<div class="subtabs">${[['fleet','Flotte'],['pilots','Pilotes'],['buy','Concession'],['log','Journal']].map(([k,l])=>`<button class="${coSub===k?'on':''}" data-act="x-cosub" data-k="${k}">${l}${k==='fleet'&&c.inc.length?` (${c.inc.length})`:''}</button>`).join('')}</div>`;
+
   if(coSub==='fleet'){if(!c.fleet.length)h+=`<p class="muted">Aucun vaisseau. Va dans « Concession » pour acheter ton premier vaisseau de flotte.</p>`;
     const sysK=SYS.filter(s=>known(s.id));
     h+=`<div class="cofl">${c.fleet.map(f=>{const sh=shipCo(f),pl=coPilot(f.pilot),inc=c.inc.find(i=>i.fleet===f.id),rep=Math.ceil((100-f.hull)*sh.hull*0.06);
@@ -5925,6 +5927,7 @@ const _fxTickCo=fxTick;window.fxTick=fxTick=function(dt,run){_fxTickCo(dt,run);i
 .copc{display:flex;gap:10px;background:#0f1218;border:1px solid #1d222b;padding:10px}.copc .pt{width:56px;height:56px;flex:none}.cpi{display:grid;gap:4px;flex:1}.cpi b{font:700 15px 'Chakra Petch',Barlow}.cpi small{color:#9aa3ae;font-size:12.5px}
 .psts{display:flex;gap:10px;flex-wrap:wrap}.pst{display:flex;align-items:center;gap:2px;font-size:11.5px;color:#9aa3ae}.pst small{margin-right:4px}.pst i{width:7px;height:7px;border:1px solid #59616d}.pst i.f{background:var(--acc2);border-color:var(--acc2)}
 .cpi .tr b{font-size:12.5px;color:var(--yel)}
+.cosubs{flex-wrap:nowrap;overflow-x:auto}@media (max-height:520px){.cohd{grid-template-columns:auto 1fr;padding:6px 8px;gap:8px}.cohd .coside{display:none}.cohd>div>b{font-size:17px}.cohd svg{width:30px;height:30px}}
 .colog{list-style:none;margin:0;padding:0;display:grid;gap:4px}.colog li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;background:#0f1218;font-size:13.5px}`;document.head.appendChild(st);})();
 /* ================= SAUVEGARDER ET REVENIR AU MENU PRINCIPAL ================= */
 (()=>{const st=document.createElement('style');st.textContent=`
