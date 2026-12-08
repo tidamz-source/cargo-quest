@@ -403,6 +403,9 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -7417,9 +7420,9 @@ updDockAnim=function(dt){const a=dockAnim;a.t+=dt/2.6;const k=a.t<1?(1-Math.cos(
 (function(){
 const qMis=()=>P.missions.find(m=>m.type==='quest'||m.qs!=null);
 const _obj=objective;objective=function(m){const o=_obj(m);if(m.type==='quest'){const q=qStep(),w=q&&q.who&&CHARS[q.who];o.label=`Accoster à ${ST[m.to].name}${w?` et parler à ${w.name}`:''}`;}return o;};
-function qCard(){if(!P.q)P.q={s:0,done:false,flags:{}};
+function qCard(){if(!P.q)return '';
   if(P.q.done){const E={livrer:'Colis livré',garder:'Colis gardé',vendre:'Colis vendu',frat:'Colis confié à la Fraternité'};return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>Le Dernier Colis</b><em>Terminée</em></span><span class="cs">${esc(E[P.q.ending]||'Histoire achevée')} · rejoue-la depuis une nouvelle partie</span></div>`;}
-  if(P.q.s&&QS[P.q.s]&&!qMis())setQuest(P.q.s);
+  if(P.q.s&&QS[P.q.s]&&!qMis())qGo(P.q.s,true);
   if(!P.q.s)return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>Le Dernier Colis</b><em>Prologue</em></span><span class="cs">Ada t'a laissé un message… et un colis.</span><span class="cs"><button class="btn sm" data-act="qx-intro">Lire le message d'Ada</button></span></div>`;
   const m=qMis();if(!m)return '';if(readyHere().includes(m))return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>Le Dernier Colis</b><em>${esc(actOf(P.q.s))}</em></span><span class="cs"><b>${esc(m.label)}</b> · c'est ici !</span><span class="cs"><button class="btn sm" data-act="deliver" data-id="${m.id}">Continuer l'histoire</button></span></div>`;
   const q=qStep()||{},to=m.to,j=to?Math.max(0,path(P.sys,stSys(to)).length-1):0,isT=tracked()===m;
@@ -7436,6 +7439,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="qx-in
 // le pas de quête nouvellement créé devient l'objectif suivi s'il n'y a rien d'autre
 const _qg=qGo;qGo=function(s,silent){_qg(s,silent);const m=qMis();if(m&&!flyMs().some(x=>x.id===P.tracked))P.tracked=m.id;};
 })();
+/* sauvegarde robuste : ignore les objets d'exécution (acteurs PNJ, objets 3D) qui rendaient P circulaire */
+save=function(){if(!started)return;const seen=new WeakSet();
+  const rep=(k,v)=>{if(k==='actor'||k==='marker')return undefined;if(v&&typeof v==='object'){if(v.isObject3D||v.isMaterial||v.isTexture||v.isBufferGeometry||v instanceof HTMLElement)return undefined;if(seen.has(v)&&!Array.isArray(v)&&Object.keys(v).length&&v.__cyc)return undefined;}return v;};
+  let s;try{s=JSON.stringify({P,market,boards,MID,flightClock,EVENTS,evT,t:Date.now()},rep);}catch(e){console.warn('save',e);try{s=JSON.stringify({P,market,boards,MID,flightClock,EVENTS,evT,t:Date.now()},(k,v)=>{if(k==='actor'||k==='marker')return undefined;if(v&&typeof v==='object'){if(seen.has(v))return undefined;seen.add(v);}return v;});}catch(e2){console.warn('save2',e2);return;}}
+  try{localStorage.setItem(SAVE_KEY,s);}catch(e){console.warn('save quota',e);}};
+/* nouvelle partie après une partie jouée : on repart d'une page propre (sinon l'ancien état restait en mémoire) */
+let _played=false;const _sgN=startGame;startGame=function(c){_played=true;_sgN(c);};
+document.addEventListener('click',e=>{const b=e.target.closest('#mYes,#bNew');if(!b||!_played)return;e.stopImmediatePropagation();e.preventDefault();
+  try{localStorage.removeItem(SAVE_KEY);sessionStorage.setItem('cq_new','1');}catch(_){}location.reload();},true);
+try{if(sessionStorage.getItem('cq_new')){sessionStorage.removeItem('cq_new');setTimeout(()=>{try{localStorage.removeItem(SAVE_KEY);}catch(_){}if(!started)startGame(false);},400);}}catch(_){}
 /* RPG-JS-END */
 }
 </script>
