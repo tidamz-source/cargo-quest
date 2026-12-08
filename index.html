@@ -406,6 +406,9 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -839,6 +842,13 @@ body.vet #speed .hint{display:none}
 .ctr.qmain{border-color:#ff7ae5;background:linear-gradient(90deg,rgba(255,122,229,.14),rgba(255,122,229,.03))}
 .ctr.qmain .ct em{color:#ff7ae5;font-style:normal}
 .ctr.qmain .warn{color:#ff8a96;font-style:normal}
+.mslots{display:grid;gap:6px}.mslots .mst{margin:0 0 4px;color:#9aa3ad;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.mslot{display:flex;align-items:stretch;gap:6px}.mslot .mbtn{flex:1;width:100%}.mslot.cur .mbtn{border-left-color:#f2b632}
+.mslot.empty .mbtn small{opacity:.6}.mslot .mbtn[disabled]{opacity:.45;cursor:default}
+.mdel{background:transparent;border:1px solid rgba(255,255,255,.18);color:#ff8a96;padding:0 12px;cursor:pointer;font:inherit;font-size:13px}
+.mslot.ask{display:grid;gap:6px;padding:10px 14px;border-left:3px solid #ff8a96;background:rgba(255,138,150,.08)}.mslot.ask small{color:#9aa3ad}.mslot.ask div{display:flex;gap:8px;flex-wrap:wrap}
+.mhide{display:none!important}
+.mslot .mbtn>span{font-size:17px;white-space:nowrap}.mslots{width:min(440px,92vw)}.mdel{padding:0 10px;align-self:stretch}
 /* RPG-CSS-END */
 </style>
 </head>
@@ -7443,12 +7453,37 @@ const _qg=qGo;qGo=function(s,silent){_qg(s,silent);const m=qMis();if(m&&!flyMs()
 save=function(){if(!started)return;const seen=new WeakSet();
   const rep=(k,v)=>{if(k==='actor'||k==='marker')return undefined;if(v&&typeof v==='object'){if(v.isObject3D||v.isMaterial||v.isTexture||v.isBufferGeometry||v instanceof HTMLElement)return undefined;if(seen.has(v)&&!Array.isArray(v)&&Object.keys(v).length&&v.__cyc)return undefined;}return v;};
   let s;try{s=JSON.stringify({P,market,boards,MID,flightClock,EVENTS,evT,t:Date.now()},rep);}catch(e){console.warn('save',e);try{s=JSON.stringify({P,market,boards,MID,flightClock,EVENTS,evT,t:Date.now()},(k,v)=>{if(k==='actor'||k==='marker')return undefined;if(v&&typeof v==='object'){if(seen.has(v))return undefined;seen.add(v);}return v;});}catch(e2){console.warn('save2',e2);return;}}
-  try{localStorage.setItem(SAVE_KEY,s);}catch(e){console.warn('save quota',e);}};
-/* nouvelle partie après une partie jouée : on repart d'une page propre (sinon l'ancien état restait en mémoire) */
-let _played=false;const _sgN=startGame;startGame=function(c){_played=true;_sgN(c);};
-document.addEventListener('click',e=>{const b=e.target.closest('#mYes,#bNew');if(!b||!_played)return;e.stopImmediatePropagation();e.preventDefault();
-  try{localStorage.removeItem(SAVE_KEY);sessionStorage.setItem('cq_new','1');}catch(_){}location.reload();},true);
-try{if(sessionStorage.getItem('cq_new')){sessionStorage.removeItem('cq_new');setTimeout(()=>{try{localStorage.removeItem(SAVE_KEY);}catch(_){}if(!started)startGame(false);},400);}}catch(_){}
+  try{localStorage.setItem(slotKey(),s);}catch(e){console.warn('save quota',e);}};
+/* ===== p37 · 3 emplacements de sauvegarde ===== */
+function slotKey(i){i=i||slotCur();return i===1?SAVE_KEY:SAVE_KEY+'.s'+i;}
+function slotCur(){let n=1;try{n=+localStorage.getItem('cq_slot')||1;}catch(_){}return n>=1&&n<=3?n:1;}
+readSave=function(i){try{const d=JSON.parse(localStorage.getItem(slotKey(i))||'null');return d&&d.P&&SC[d.P.shipId]?d:null;}catch(_){return null;}};
+(function(){
+let played=false,mode=null,ask=0;const _sg=startGame;startGame=function(c){played=true;_sg(c);};
+const nav=MN.querySelector('.mmenu'),box=document.createElement('div');box.className='mslots hidden';nav.insertBefore(box,$('#mSettings'));
+const bL=document.createElement('button');bL.className='mbtn';bL.id='mLoad';bL.innerHTML='<span>Charger une partie</span><small>3 emplacements de sauvegarde</small>';nav.insertBefore(bL,$('#mNew'));
+const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/60000);return m<1?'à l\'instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`;};
+const sum=d=>`${fmt(d.P.credits)} cr · ${SC[d.P.shipId]?SC[d.P.shipId].name:''} · ${stName(d.P.lastStation)}${d.P.q&&d.P.q.done?' · histoire finie':''}${d.t?' · '+ago(d.t):''}`;
+function draw(){const cur=slotCur();let h=`<p class="mst">${mode==='new'?'Nouvelle partie : choisis un emplacement':'Charger une partie'}</p>`;
+  for(const i of[1,2,3]){const d=readSave(i);
+    if(ask===i)h+=`<div class="mslot ask"><span>Écraser l'emplacement ${i} ?</span><small>${esc(d?sum(d):'')}</small><div><button class="btn" data-sl="yes" data-i="${i}">${mode==='new'?'Écraser et commencer':'Effacer'}</button><button class="btn ghost" data-sl="no">Annuler</button></div></div>`;
+    else h+=`<div class="mslot${d?'':' empty'}${i===cur?' cur':''}"><button class="mbtn" data-sl="pick" data-i="${i}" ${!d&&mode==='load'?'disabled':''}><span>Emplacement ${i}${i===cur?' · actif':''}</span><small>${d?esc(sum(d)):mode==='new'?'Vide · commencer ici':'Vide'}</small></button>${d&&mode==='load'?`<button class="mdel" data-sl="del" data-i="${i}" title="Effacer">Effacer</button>`:''}</div>`;}
+  h+=`<button class="mbtn sub" data-sl="back"><span>‹ Retour</span></button>`;box.innerHTML=h;}
+function open(m){mode=m;ask=0;draw();box.classList.remove('hidden');nav.querySelectorAll(':scope>.mbtn,:scope>.mconfirm').forEach(e=>e.classList.add('mhide'));setTimeout(()=>{const f=box.querySelector('button:not([disabled])');f&&f.focus({preventScroll:true});},30);}
+function close(){mode=null;box.classList.add('hidden');nav.querySelectorAll('.mhide').forEach(e=>e.classList.remove('mhide'));refresh();}
+function go(i,m){try{localStorage.setItem('cq_slot',String(i));if(m==='new')localStorage.removeItem(slotKey(i));}catch(_){}
+  if(played){try{sessionStorage.setItem('cq_boot',m);}catch(_){}location.reload();return;}close();MN.classList.add('hidden');startGame(m==='load');}
+box.addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;const a=b.dataset.sl,i=+b.dataset.i;
+  if(a==='back')return close();if(a==='no'){ask=0;return draw();}
+  if(a==='del'){ask=i;return draw();}
+  if(a==='yes'){if(mode==='new')return go(i,'new');try{localStorage.removeItem(slotKey(i));}catch(_){}ask=0;return draw();}
+  if(a==='pick'){const d=readSave(i);if(mode==='load'&&d)return go(i,'load');if(mode==='new'){if(d){ask=i;return draw();}return go(i,'new');}}});
+document.addEventListener('click',e=>{const b=e.target.closest('#mNew,#bNew,#mLoad');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open(b.id==='mLoad'?'load':'new');},true);
+$('#mContinue').addEventListener('click',e=>{if(played){e.stopImmediatePropagation();try{sessionStorage.setItem('cq_boot','load');}catch(_){}location.reload();}},true);
+function refresh(){const d=readSave(),any=[1,2,3].some(i=>readSave(i));$('#mContinue').classList.toggle('hidden',!d);if(d)$('#mSave').textContent=`Emplacement ${slotCur()} · ${sum(d)}`;bL.classList.toggle('hidden',!any);}
+const _ms=menuShow;menuShow=function(){_ms();if(mode)close();refresh();};
+try{const m=sessionStorage.getItem('cq_boot');if(m){sessionStorage.removeItem('cq_boot');setTimeout(()=>{if(!started)startGame(m==='load');},400);}}catch(_){}
+})();
 /* RPG-JS-END */
 }
 </script>
