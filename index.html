@@ -399,6 +399,7 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -7310,12 +7311,28 @@ STN.lumen={id:'st_lumen',f:'lumen',main:true,B:{xm:46,z0:-46,z1:46,y0:-30,y1:70}
 /* ===== 7 · GUILDE · RELAIS (avant-postes) ===== */
 function relais(variant){return{f:'guild',main:false,B:{xm:30,z0:-30,z1:52,y0:-22,y1:30},paint:stPaint('RELAIS','GUILDE · GM-RELAIS-04'),
  build(K){const {M}=K;mats(K);SB.bay(K,BAYO);SB.shell(K,-21,10,10.5,7.5,-7,2.5,M.hull,false,true);SB.shell(K,-21,-19.2,11,8,-7.5,2.7,M.acc,false,false);SB.shell(K,0,1.4,11,8,-7.5,2.7,M.acc,false,false);
-  K.mesh(K.loft(new K.Geo(),[K.oct(-12,4.5,11,7,1.5),K.oct(-2,4.5,11,7,1.5)],true,true),M.hull,true);K.box(5,1.6,0.1,M.glass,0,9.5,-12.06);
-  if(K.hi){for(const [x,h] of[[-1.5,4],[0,6],[1.5,3.5]])K.bar([x,11,-6],[x,11+h,-6],0.18,M.metal);}
+  if(variant!=='serre'){K.mesh(K.loft(new K.Geo(),[K.oct(-12,4.5,11,7,1.5),K.oct(-2,4.5,11,7,1.5)],true,true),M.hull,true);K.box(5,1.6,0.1,M.glass,0,9.5,-12.06);
+  if(K.hi){for(const [x,h] of[[-1.5,4],[0,6],[1.5,3.5]])K.bar([x,11,-6],[x,11+h,-6],0.18,M.metal);}}
+  else{// grande bulle-serre : végétation visible sous le verre
+    const bx=0,by=7.4,bz=-4,R=13,gm=c=>new THREE.MeshToonMaterial({color:c,gradientMap:M.hull.gradientMap});
+    K.cyl(R+0.8,R+1.2,1.4,24,M.acc,bx,by-0.2,bz).rotation.set(0,0,0);K.cyl(R,R,0.6,24,gm(0x5c8a3a),bx,by+0.6,bz).rotation.set(0,0,0);
+    const pond=K.cyl(3.2,3.2,0.1,16,gm(0x4aa8d8),bx+4,by+0.95,bz+3);pond.rotation.set(0,0,0);K.box(1.4,0.08,18,gm(0xd9c9a0),bx-1,by+0.95,bz).rotation.y=0.5;
+    const R1=(i,k)=>((i*9301+k*49297)%233280)/233280;
+    for(let i=0;i<26;i++){const a=R1(i,1)*Math.PI*2,r=2+R1(i,2)*(R-3.5);const x=bx+Math.cos(a)*r,z=bz+Math.sin(a)*r;if(Math.hypot(x-bx-4,z-bz-3)<3.6)continue;const h=2.5+R1(i,3)*5*(1-r/R*0.5);
+      K.cyl(0.25,0.35,h*0.5,6,gm(0x6b4a2e),x,by+0.9+h*0.25,z).rotation.set(0,0,0);
+      const crown=new THREE.Mesh(i%3?new THREE.IcosahedronGeometry(h*0.42,0):new THREE.ConeGeometry(h*0.35,h*0.9,7),gm([0x3f8f3a,0x5aa844,0x2f7a3a,0x7ab84a][i%4]));crown.position.set(x,by+0.9+h*0.55+(i%3?h*0.15:h*0.2),z);K.root.add(crown);}
+    for(let i=0;i<18;i++){const a=R1(i,5)*Math.PI*2,r=R1(i,6)*(R-1.5);const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.6+R1(i,7)*0.9,0),gm([0x6cc04a,0x9ad15a,0xe07aa8,0xf2d06a][i%4]));b.position.set(bx+Math.cos(a)*r,by+1.2,bz+Math.sin(a)*r);K.root.add(b);}
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(R,28,14,0,Math.PI*2,0,Math.PI/2),M.glassT);dome.position.set(bx,by+0.3,bz);dome.renderOrder=4;K.root.add(dome);
+    if(K.hi){for(let i=0;i<8;i++){const a=i/8*Math.PI*2,pts=[];for(let k=0;k<=6;k++){const t=k/6*Math.PI/2;pts.push([bx+Math.cos(a)*Math.cos(t)*R,by+0.3+Math.sin(t)*R,bz+Math.sin(a)*Math.cos(t)*R]);}for(let k=0;k<6;k++)K.bar(pts[k],pts[k+1],0.18,M.acc);}
+      for(const t of[0.45,0.95]){const rr=Math.cos(t)*R,yy=by+0.3+Math.sin(t)*R;for(let i=0;i<16;i++){const a=i/16*Math.PI*2,b2=(i+1)/16*Math.PI*2;K.bar([bx+Math.cos(a)*rr,yy,bz+Math.sin(a)*rr],[bx+Math.cos(b2)*rr,yy,bz+Math.sin(b2)*rr],0.14,M.acc);}}
+      // lianes et lumières de culture
+      for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.3;K.bar([bx+Math.cos(a)*R*0.7,by+R*0.7,bz+Math.sin(a)*R*0.7],[bx+Math.cos(a)*R*0.75,by+3,bz+Math.sin(a)*R*0.75],0.12,gm(0x3f8f3a));K.box(0.5,0.5,0.5,M.warm,bx+Math.cos(a)*R*0.55,by+R*0.82,bz+Math.sin(a)*R*0.55);}}
+    K.box(4,1.2,0.1,M.glass,0,4.5,-21.6);}
   // mât de communication et paraboles vers l'arrière
   SB.truss(K,[0,2,10],[0,2,46],2.2);SB.dish(K,[0,4.5,30],2.2,[0.3,0,0]);SB.dish(K,[2,-1,40],1.8,[-0.4,1.2,0]);SB.dish(K,[-2,4,44],1.6,[0.5,-1,0]);
   // grappe de réservoirs
-  for(const [x,y] of[[-9,3],[-9,-4],[9,3],[9,-4]]){const tz=K.group(x,y,6);K.mesh(K.loft(new K.Geo(),[K.oct(-3.5,3,3,-3,1),K.oct(3.5,3,3,-3,1)],true,true),M.hull,false,tz);K.box(6.2,6.2,1.2,M.acc,0,0,0,tz);}
+  for(const [x,y] of[[-9,3],[-9,-4],[9,3],[9,-4]]){const tz=K.group(x,y,6);if(variant==='serre'&&y>0){const sp=new THREE.Mesh(new THREE.SphereGeometry(3.3,16,10),M.glassT);sp.renderOrder=4;tz.add(sp);const pl=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,0),M.plant);tz.add(pl);K.box(6.6,0.8,6.6,M.acc,0,-3,0,tz);continue;}
+    K.mesh(K.loft(new K.Geo(),[K.oct(-3.5,3,3,-3,1),K.oct(3.5,3,3,-3,1)],true,true),M.hull,false,tz);K.box(6.2,6.2,1.2,M.acc,0,0,0,tz);}
   // pad cargo + serre greffée
   K.box(7,0.6,8,M.trim,-14,-6,-8);for(let i=0;i<4;i++)SB.cont(K,2,1.6,3,[0x8a7a5a,0x6a7a8a,0xb08a5a,0x5a6a7a][i],-15.5+(i%2)*3,-4.9+Math.floor(i/2)*1.7,-8+(i%2?1:-1));
   const gh=variant==='serre'?[[14,-2,-8],[14,-2,4]]:[[14,-2,-8]];for(const [x,y,z] of gh){K.mesh(K.loft(new K.Geo(),[K.oct(z-4,4,4,-4,1.4,x,y),K.oct(z+4,4,4,-4,1.4,x,y)],true,true),M.glassT,false);K.box(6.5,4,6.5,M.plant,x,y-1.5,z);K.box(8.4,0.6,8.4,M.acc,x,y-4.3,z);}}};}
