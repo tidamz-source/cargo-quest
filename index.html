@@ -402,6 +402,7 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -7416,9 +7417,11 @@ updDockAnim=function(dt){const a=dockAnim;a.t+=dt/2.6;const k=a.t<1?(1-Math.cos(
 (function(){
 const qMis=()=>P.missions.find(m=>m.type==='quest'||m.qs!=null);
 const _obj=objective;objective=function(m){const o=_obj(m);if(m.type==='quest'){const q=qStep(),w=q&&q.who&&CHARS[q.who];o.label=`Accoster à ${ST[m.to].name}${w?` et parler à ${w.name}`:''}`;}return o;};
-function qCard(){if(!P.q||P.q.done)return '';
+function qCard(){if(!P.q)P.q={s:0,done:false,flags:{}};
+  if(P.q.done){const E={livrer:'Colis livré',garder:'Colis gardé',vendre:'Colis vendu',frat:'Colis confié à la Fraternité'};return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>Le Dernier Colis</b><em>Terminée</em></span><span class="cs">${esc(E[P.q.ending]||'Histoire achevée')} · rejoue-la depuis une nouvelle partie</span></div>`;}
+  if(P.q.s&&QS[P.q.s]&&!qMis())setQuest(P.q.s);
   if(!P.q.s)return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>Le Dernier Colis</b><em>Prologue</em></span><span class="cs">Ada t'a laissé un message… et un colis.</span><span class="cs"><button class="btn sm" data-act="qx-intro">Lire le message d'Ada</button></span></div>`;
-  const m=qMis();if(!m||readyHere().includes(m))return '';
+  const m=qMis();if(!m)return '';if(readyHere().includes(m))return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>Le Dernier Colis</b><em>${esc(actOf(P.q.s))}</em></span><span class="cs"><b>${esc(m.label)}</b> · c'est ici !</span><span class="cs"><button class="btn sm" data-act="deliver" data-id="${m.id}">Continuer l'histoire</button></span></div>`;
   const q=qStep()||{},to=m.to,j=to?Math.max(0,path(P.sys,stSys(to)).length-1):0,isT=tracked()===m;
   const req=[];if(m.lvl&&pilotLvl()<m.lvl)req.push(`<i class="warn">Niveau de pilote ${m.lvl} requis (toi : ${pilotLvl()})</i>`);
   if(m.need)req.push(Object.entries(m.need).map(([g,n])=>`${esc(G[g].name)} ${Math.min(P.cargo[g]||0,n)}/${n}`).join(' · '));
