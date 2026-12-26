@@ -4,7 +4,7 @@ function onJump(a,b){const k=linkKey(a,b);P.routes[k]=(P.routes[k]||0)+1;P.lastL
   const u=P.routes[k];if(u===5||u===10||u===20)toast(u>=10?'Route familière : les pirates commencent à connaître ton passage':'Route familière : saut moins cher sur cette liaison');}
 function onArrive(sid){if(!P.stats.vis.includes(sid))P.stats.vis.push(sid);checkAch();
   const u=P.lastLink?P.routes[P.lastLink]||0:0;if(u>=12&&Math.random()<0.4)radio({name:'Fréquence inconnue',pal:{bg:'#14151b',skin:'#7a5338',hair:'#0d0d10',acc:'#ff4d5e',style:0,extra:'visor'}},'On connaît ta route par cœur, coursier. On t\'attendait.','Brouillé');
-  const q=P.q;if(q&&!q.done&&P.camp!=='dec'){
+  const q=P.q;if(q&&!q.done&&P.camp!=='esp'){
     if(q.s>=5&&q.s<=6&&sid==='corvus'&&!q.r3){q.r3=1;radio({name:'Voix inconnue',pal:CHARS.sera.pal},'Ada ? … Non. Tu n\'es pas elle. Mais tu portes son colis.','Fréquence ancienne');}
     if(q.s===16&&sid==='corvus'&&!q.r6){q.r6=1;radio('teo','Tu y es, petit. Le Vigilance garde le portail mort. Une fois tombé, le portail s\'allumera pour toi.','Message enregistré');}
     if(q.s===17&&sid==='lumen'&&!q.r7){q.r7=1;radio('sera','Vaisseau inconnu, ici Havre de Lumen. Approche lentement. Nous n\'avons pas vu de visiteur depuis dix ans.','Lumen');}

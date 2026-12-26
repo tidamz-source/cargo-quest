@@ -237,7 +237,7 @@ const _bsfK2=buildStationFor;
  const def=(k,o,pick)=>{STN[k]=Object.assign({id:'st_'+k,main:true,B:{xm:40,z0:-48,z1:42,y0:-36,y1:42},paint(){},baked:1,glow2:0xffa040,trim:0x5d6168,deep:0x1c1e22,metal:0x8a9099,eng:[],
    build(K){const [id,data]=pick();CQM.build(K,id,data,S0);const A=K.root.userData.anims=[];if(K.anim.cranes.length)A.push((dt,t)=>{for(const c of K.anim.cranes)c({t,gear:0,crane:0});});}},o);};
  def('sablier',{c1:0xb9ad94,c2:0x9a7a42,glow:0x86c8ff,len:96,cz:13},()=>['sablier',CQ2_SABLIER]);
- def('aval',{c1:0x8c5a44,c2:0xd59a3a,glow:0xffb070,len:96,cz:10},()=>{const y=(typeof decOn==='function'&&decOn()&&window.decAval)?decAval().y:999,g=y<25?0:y<80?1:2;return ['aval'+g,CQ2_AVAL[g]];});
+ def('aval',{c1:0x8c5a44,c2:0xd59a3a,glow:0xffb070,len:96,cz:10},()=>{const g=window.avalStage?Math.max(0,Math.min(2,avalStage())):2;return ['aval'+g,CQ2_AVAL[g]];});
  STMAP.sablier='sablier';STMAP.aval='aval';})();
 /* NEWST-END */
 buildStationFor=function(st,col){const key=STMAP[st.id];if(!key||!STN[key])return _bsfK2(st,col);const D=STN[key];let lod;

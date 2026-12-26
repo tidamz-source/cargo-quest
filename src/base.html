@@ -415,6 +415,20 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -874,24 +888,31 @@ body.vet #speed .hint{display:none}
 /* 8 · loi de Fitts : cibles tactiles ≥ 44 px */
 @media (pointer:coarse){.btn,.btn.sm,.mbtn,.mdel{min-height:44px}.btn.sm{min-width:44px}.acts .btn.sm{min-width:48px}}
 @media (prefers-reduced-motion:reduce){.ux-pulse,.ux-swap,.ux-gain,.ux-spend,.ux-reveal{animation:none!important}#sheet:not(.hidden){backdrop-filter:none}.btn:active,.mbtn:active{transform:none}}
-/* ===== Le Décalage ===== */
-#decClock{display:grid;align-content:center;gap:1px;padding:4px 10px;min-height:44px;background:var(--panel);border:1px solid var(--line);color:var(--paper);font:600 12px Barlow;cursor:pointer;text-align:left;border-radius:2px}
-#decClock small{font:600 11px Barlow;color:#e9c38a;letter-spacing:.02em}#decClock b{font:600 12px 'Chakra Petch',Barlow;color:var(--paper);white-space:nowrap}
-#decClock.hidden{display:none}#decClock:active{transform:scale(.97)}
-.decsheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,8,0);backdrop-filter:blur(0);transition:background .18s,backdrop-filter .18s}
-.decsheet.hidden{display:none}.decsheet.on{background:rgba(3,4,8,.55);backdrop-filter:blur(8px)}
-.decsheet .dcbox{width:min(560px,100%);max-height:86vh;overflow:auto;overscroll-behavior:contain;background:#0d1017;border:1px solid var(--line);border-bottom:0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(24px);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.25,1.05),opacity .18s}
-.decsheet.on .dcbox{transform:none;opacity:1}
-.dch{display:grid;gap:2px;margin-bottom:10px}.dch b{font:700 18px 'Chakra Petch',Barlow;color:#e9c38a}.dch small{color:var(--mute);font:500 13px Barlow}
-.decsheet ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.decsheet li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:rgba(255,255,255,.03);border-left:3px solid #4a5260}
-.decsheet li.cur{border-color:var(--acc2);background:rgba(0,240,255,.06)}.decsheet li.fast{border-color:#ff6a3d}.decsheet li.quick{border-color:#f2b632}.decsheet li.slow{border-color:#86c8ff}
-.decsheet .dn,.decsheet .dy{display:grid;gap:1px}.decsheet .dy{text-align:right}.decsheet li b{font:600 14px Barlow;color:var(--paper)}.decsheet li small{font:500 12px Barlow;color:var(--mute)}
-.decsheet .dcn{font:500 13px/1.4 Barlow;color:var(--mute);margin:12px 0}.decsheet .btn{width:100%}
-.whcard .whl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
-.whcard .whl span{display:grid;gap:1px}.whcard .whl small{color:var(--mute);font:500 12px Barlow}.whcard i.up{color:var(--good);font-style:normal}.whcard i.down{color:var(--bad);font-style:normal}
-.mcamp em.mnew{font:700 10px Barlow;font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:#e9c38a;color:#120d02;padding:2px 6px;margin-left:6px;vertical-align:middle}
-@media (prefers-reduced-motion:reduce){.decsheet,.decsheet .dcbox{transition:opacity .12s}.decsheet .dcbox{transform:none}}
+/* ===== Hors des cartes : opérations, prototypes, dossiers ===== */
+#opHud{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:grid;gap:4px;min-width:260px;max-width:min(460px,70vw);padding:8px 12px;font:500 13px Barlow;color:var(--paper);pointer-events:none}
+#opHud.hidden{display:none}#opHud b{font:700 13px 'Chakra Petch',Barlow;letter-spacing:.04em}#opHud b i{font-style:normal;color:var(--yel)}#opHud b em{font-style:normal;color:var(--yel);font-size:11px;margin-left:4px}
+#opHud .warn{color:#ff9aa3}#opHud .det{position:relative;height:16px;background:rgba(255,255,255,.08);overflow:hidden}#opHud .det i{position:absolute;inset:0 auto 0 0;transition:width .12s linear}
+#opHud .det small{position:relative;display:block;padding:0 6px;font:600 11px/16px Barlow;color:var(--paper);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+#abBox{position:fixed;right:calc(108px + env(safe-area-inset-right));bottom:calc(118px + env(safe-area-inset-bottom));z-index:31;display:flex;flex-direction:row;gap:8px}
+#abBox.hidden{display:none}
+.abb{width:64px;min-height:58px;display:grid;place-items:center;gap:0;padding:4px;background:var(--panel);border:1px solid rgba(134,200,255,.45);color:var(--paper);border-radius:2px;cursor:pointer;touch-action:manipulation}
+.abb i{font-style:normal;font-size:20px;line-height:1;color:#86c8ff}.abb small{font:600 10px Barlow;color:var(--mute)}
+.abb.on{background:#86c8ff;border-color:#86c8ff}.abb.on i,.abb.on small{color:#0b0d13}.abb.cd{opacity:.55}.abb:active{transform:scale(.95)}
+.abb.pasb{border-color:rgba(233,195,138,.7)}.abb.pasb i{color:#e9c38a}
+@media (hover:hover) and (pointer:fine){#abBox{right:16px;bottom:120px;flex-direction:column}}
+.lab-list{display:grid;gap:6px}.lab-p,.lab-n{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;background:rgba(255,255,255,.03);border-left:3px solid #4a5260}
+.lab-p span,.lab-n span{display:grid;gap:2px}.lab-p small,.lab-n small{color:var(--mute);font:500 12px Barlow}.lab-n.own{border-color:var(--good)}.lab-p .btn,.lab-n .btn{flex:0 0 auto;white-space:normal;max-width:180px}
+.dossiers .dsr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.dossiers .dsr span{display:grid;gap:1px}.dossiers .dsr small{color:var(--mute);font:500 12px Barlow}
+.dossiers .dsr.cur b{color:var(--yel)}.dossiers .dsr.ok b{color:var(--good)}.dossiers .dsr>i{font-style:normal;color:var(--good);font-size:18px}.dossiers em.warn{font-style:normal;color:#ff9aa3}
+.pasrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-bottom:6px}.pasrow>b{width:100%;font:600 12px Barlow;color:#e9c38a}
+.pas{display:grid;justify-items:center;min-width:52px;padding:4px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.pas i{font-style:normal;font-size:16px;color:#4a5260}.pas small{font:500 10px Barlow;color:var(--mute)}
+.pas.on{border-color:#e9c38a}.pas.on i{color:#e9c38a}
+.dossiers .trust{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px;padding-top:8px;border-top:1px solid var(--line)}.dossiers .trust>b{grid-column:1/-1;font:600 12px Barlow;color:var(--mute)}
+.tru{display:grid;gap:2px}.tru b{font:600 12px Barlow}.tru i{display:block;height:4px;background:linear-gradient(90deg,#ff6a3d,#f2b632,#8fe36b);border-radius:2px}.tru small{color:var(--mute);font:500 11px Barlow}
+.licence{margin:6px 0 0;padding:0 0 0 16px;display:grid;gap:3px;font:500 12px Barlow;color:var(--mute)}.licence b{color:var(--paper)}
+.mk .acc{display:inline-block;margin-left:6px;padding:0 5px;background:#ff4d5e;color:#fff;font:700 10px Barlow;border-radius:2px}.mk.locked .dia{opacity:.5}
+.lvlock{opacity:.55}
+@media (prefers-reduced-motion:reduce){#opHud .det i{transition:none}}
 /* RPG-CSS-END */
 </style>
 </head>
@@ -949,7 +970,7 @@ body.vet #speed .hint{display:none}
 <div id="menu" class="overlay hidden"><nav class="mmenu">
   <div class="mlogo">Cargo <b>Quest</b></div>
   <button class="mbtn" id="mContinue"><span>Continuer</span><small id="mSave"></small></button>
-  <button class="mbtn" id="mNew"><span>Nouvelle partie</span><small>Le Dernier Colis ou Le Décalage</small></button>
+  <button class="mbtn" id="mNew"><span>Nouvelle partie</span><small>Le Dernier Colis ou Hors des cartes</small></button>
   <div class="mconfirm hidden" id="mConfirm"><p>Ta sauvegarde actuelle sera effacée.</p><div><button class="btn" id="mYes">Effacer et commencer</button><button class="btn ghost" id="mNo">Annuler</button></div></div>
   <button class="mbtn" id="mSettings"><span>Réglages</span><small>Graphismes, son, pirates, manette</small></button>
   <button class="mbtn" id="mControls"><span>Commandes</span><small>Clavier, tactile, manette</small></button>
@@ -1053,10 +1074,10 @@ const SYS=[
    desc:'Une colonie coupée du réseau depuis quarante ans.'},
   {id:'sablier',hidden:true,name:'Sablier',station:'Halte du Sablier',col:0xe9c38a,col2:0x171108,col3:0x86c8ff,sun:0xfff2d6,astCol:0xa89878,planetCol:0xc79a5c,ring:true,
    produces:['relic','water'],rare:{food:1.45,med:1.5,stim:1.35,textile:1.3},fuel:6,repair:6,danger:0.1,strict:false,asteroids:80,mx:600,my:300,sunDir:[0.5,0.3,0.8],planetDir:[-0.4,-0.75,-0.5],
-   desc:'Le temps y coule presque à l\'arrêt. Une semaine ici, un an ailleurs.'},
+   desc:'Une halte d\'horlogers au bout du réseau, officiellement fermée. On y règle des mécanismes que personne d\'autre ne sait faire.'},
   {id:'aval',hidden:true,name:'Aval',station:'Cité d\'Aval',col:0xff6a3d,col2:0x2a0a06,col3:0xffd36b,sun:0xffc39a,astCol:0xb0705a,planetCol:0xe0603a,ring:false,
    produces:['tools','textile','implant'],rare:{relic:1.8,wine:1.6,spore:1.4,ice:1.3},fuel:5,repair:3,danger:0.3,strict:false,asteroids:110,mx:420,my:420,sunDir:[-0.3,0.5,-0.8],planetDir:[0.5,-0.7,0.4],
-   desc:'Une colonie où le temps file : une génération passe entre deux de tes visites.'},
+   desc:'Une colonie ouvrière sous blocus. Ses chantiers construisent des vaisseaux pour qui les menace.'},
 ];
 const S=Object.fromEntries(SYS.map((s,i)=>[s.id,Object.assign(s,{i})]));
 const LINKS=[['prime','kest'],['prime','ombra'],['kest','vesper'],['ombra','vesper'],['prime','thal'],['ombra','thal'],['kest','corvus'],['vesper','corvus'],['ombra','veil'],['thal','veil'],['corvus','lumen'],['vesper','sablier'],['lumen','sablier'],['ombra','aval'],['veil','aval'],['sablier','aval']];
@@ -1213,8 +1234,8 @@ function genMissions(stId){
   }
   return out;
 }
-const mTitle=m=>(m.story?'Histoire · ':'')+({deliv:m.sealed?'Colis confidentiels':m.fragile?'Livraison fragile':'Livraison',pax:m.freed?'Personnes libérées':m.rescue?'Rescapés':m.vip?'Passagers VIP':'Passagers',order:'Approvisionnement',smug:'Contrebande',multi:'Tournée',express:'Express',quest:'Le Dernier Colis',captive:'Cargaison humaine',arr:'Arrangement',recup:'Récupération',bounty:'Prime'})[m.type];
-const mShort=m=>({deliv:'LIV',pax:'PAX',order:'CMD',smug:'CTB',multi:'TRN',express:'EXP',quest:'QUÊTE',captive:'CAP',arr:'ARR',recup:'RÉC',bounty:'CHS'})[m.type];
+const mTitle=m=>m.op&&window.OPK?window.OPK[m.op.kind].n:(m.story?'Histoire · ':'')+({deliv:m.sealed?'Colis confidentiels':m.fragile?'Livraison fragile':'Livraison',pax:m.freed?'Personnes libérées':m.rescue?'Rescapés':m.vip?'Passagers VIP':'Passagers',order:'Approvisionnement',smug:'Contrebande',multi:'Tournée',express:'Express',quest:'Le Dernier Colis',captive:'Cargaison humaine',arr:'Arrangement',recup:'Récupération',bounty:'Prime'})[m.type];
+const mShort=m=>m.op?'OPS':({deliv:'LIV',pax:'PAX',order:'CMD',smug:'CTB',multi:'TRN',express:'EXP',quest:'QUÊTE',captive:'CAP',arr:'ARR',recup:'RÉC',bounty:'CHS'})[m.type];
 function mDesc(m){
   const st={station:stName(m.to),name:S[stSys(m.to)].name};
   if(m.type==='multi')return `${m.total} colis en ${m.stops.length} étapes : ${m.stops.map(x=>(x.done?'✓ ':'')+stName(x.st)).join(' → ')}`;
@@ -3003,7 +3024,7 @@ const ACH=[
   {id:'savior',name:'Ange gardien',desc:'Aider 5 vaisseaux en détresse',c:()=>st('helped')>=5},
   {id:'freed',name:'Briseur de chaînes',desc:'Libérer une cargaison humaine',c:()=>st('freed')>=1},
   {id:'crew',name:'Équipage au complet',desc:'Avoir 3 membres d\'équipage',c:()=>(P.crew||[]).length>=3},
-  {id:'debt',name:'Libre',desc:'Rembourser Ilse Marrow',c:()=>P.camp!=='dec'&&P.debt&&P.debt.amt<=0},
+  {id:'debt',name:'Libre',desc:'Rembourser Ilse Marrow',c:()=>P.camp!=='esp'&&P.debt&&P.debt.amt<=0},
   {id:'mech',name:'Client fidèle',desc:'Atteindre le niveau 3 chez un mécano',c:()=>Object.values(P.mech||{}).some(m=>m.xp>=4)},
   {id:'plan',name:'Archéologue',desc:'Faire déchiffrer un plan',c:()=>(P.plans||[]).length>=1},
   {id:'rare3',name:'Collectionneur',desc:'Posséder 3 pièces rares',c:()=>allItems().filter(x=>x.rare).length>=3},
@@ -3012,8 +3033,9 @@ const ACH=[
   {id:'epic',name:'Haut de gamme',desc:'Piloter un vaisseau épique',c:()=>SH().r>=3},
   {id:'legend',name:'Légende',desc:'Piloter un vaisseau légendaire',c:()=>SH().r>=4},
   {id:'contract',name:'Contrat honoré',desc:'Livrer 5 contrats exigeants',c:()=>st('contracts')>=5},
-  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.camp!=='dec'&&P.q&&P.q.done},
-  {id:'decal',name:'Le Décalage',desc:'Terminer la campagne de Salomé',c:()=>P.camp==='dec'&&P.q&&P.q.done},
+  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.camp!=='esp'&&P.q&&P.q.done},
+  {id:'horscartes',name:'Agent du Cadastre',desc:'Terminer la campagne Hors des cartes',c:()=>P.camp==='esp'&&P.q&&P.q.done},
+  {id:'pas',name:'Le Pas',desc:'Réunir les cinq composants du Pas',c:()=>P.esp&&P.esp.pasOn},
 ];
 function checkAch(){for(const a of ACH)if(!P.ach.includes(a.id)&&a.c()){P.ach.push(a.id);logE(`Succès : ${a.name}`);toast(`Succès débloqué : ${a.name}`,'good');sfx.ok();}}
 
@@ -3376,7 +3398,7 @@ function onJump(a,b){const k=linkKey(a,b);P.routes[k]=(P.routes[k]||0)+1;P.lastL
   const u=P.routes[k];if(u===5||u===10||u===20)toast(u>=10?'Route familière : les pirates commencent à connaître ton passage':'Route familière : saut moins cher sur cette liaison');}
 function onArrive(sid){if(!P.stats.vis.includes(sid))P.stats.vis.push(sid);checkAch();
   const u=P.lastLink?P.routes[P.lastLink]||0:0;if(u>=12&&Math.random()<0.4)radio({name:'Fréquence inconnue',pal:{bg:'#14151b',skin:'#7a5338',hair:'#0d0d10',acc:'#ff4d5e',style:0,extra:'visor'}},'On connaît ta route par cœur, coursier. On t\'attendait.','Brouillé');
-  const q=P.q;if(q&&!q.done&&P.camp!=='dec'){
+  const q=P.q;if(q&&!q.done&&P.camp!=='esp'){
     if(q.s>=5&&q.s<=6&&sid==='corvus'&&!q.r3){q.r3=1;radio({name:'Voix inconnue',pal:CHARS.sera.pal},'Ada ? … Non. Tu n\'es pas elle. Mais tu portes son colis.','Fréquence ancienne');}
     if(q.s===16&&sid==='corvus'&&!q.r6){q.r6=1;radio('teo','Tu y es, petit. Le Vigilance garde le portail mort. Une fois tombé, le portail s\'allumera pour toi.','Message enregistré');}
     if(q.s===17&&sid==='lumen'&&!q.r7){q.r7=1;radio('sera','Vaisseau inconnu, ici Havre de Lumen. Approche lentement. Nous n\'avons pas vu de visiteur depuis dix ans.','Lumen');}
@@ -3534,7 +3556,7 @@ function pilotTab(){const sub=[['profil','Profil'],['crew','Équipage'],['debt',
     <p class="muted">La discrétion monte quand tu livres des colis sans les ouvrir. Haute, elle ouvre les colis confidentiels. Basse, les clients paient moins. Au-delà de 50 % d'usure, le vaisseau perd de la vitesse : fais une révision à l'atelier.</p><h3>Traits · forgés par tes actes</h3><div class="contacts">${tr}</div>`;}
   else if(pilTab==='crew'){h+=`<p class="muted">Couchettes : ${P.crew.length}/${crewMax()} (${esc(SH().cat)}). Des passagers, rescapés ou personnes libérées proposent parfois de rester à bord. Chacun a ses convictions : son moral change selon tes choix, et sous 15 il quitte le bord.</p>`;
     h+=P.crew.length?P.crew.map(c=>`<article class="card"><div class="dlg">${portrait(c.pal)}<div class="who"><b>${esc(c.name)}</b><small>${esc(ROLES[c.role].name)} · ${esc(c.origin)}</small><p class="sub" style="margin:4px 0">${esc(ROLES[c.role].fx)}</p><p class="sub" style="margin:0">Aime : ${ROLES[c.role].likes.map(likeTxt).join(', ')} · Déteste : ${ROLES[c.role].hates.map(likeTxt).join(', ')}</p><div class="meter" style="max-width:220px"><i style="width:${c.morale}%;background:${c.morale<35?'var(--bad)':'var(--good)'}"></i></div><small class="muted">Moral ${Math.round(c.morale)} %</small></div></div><div class="right"><button class="btn sm ghost" data-act="x-fire" data-k="${c.id}">Débarquer</button></div></article>`).join(''):'<p class="muted">Personne à bord pour l\'instant.</p>';}
-  else if(pilTab==='debt'){if(!P.debt||P.camp==='dec')h+='<p class="muted">Aucune dette.</p>';else if(P.debt.amt<=0)h+=`<p>Dette remboursée.${P.debt.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes.':''}</p>`;
+  else if(pilTab==='debt'){if(!P.debt||P.camp==='esp')h+='<p class="muted">Aucune dette.</p>';else if(P.debt.amt<=0)h+=`<p>Dette remboursée.${P.debt.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes.':''}</p>`;
     else{const d=P.debt,n=Math.min(d.inst,d.amt);h+=`<article class="card"><div class="dlg">${portrait('marrow')}<div class="who"><b>Ilse Marrow</b><small>Armatrice · ta créancière</small><p class="sub" style="margin:6px 0">Reste dû : <b style="color:var(--yel)">${fmt(d.amt)} cr</b> · échéance de ${fmt(n)} cr ${debtDue()?'<span class="warn">due maintenant</span>':'dans '+ftime(d.next-flightClock)+' de vol'} · échéances manquées : ${d.missed}</p>
       <p class="sub" style="margin:0">Une échéance manquée ajoute 8 % d'intérêts. Deux, et ses recouvreurs t'attendent en vol. Trois, et elle se sert sur ton compte à Station Halo.</p></div></div></article>
       <div class="bb" style="justify-content:flex-start">${debtDue()?`<button class="btn" data-act="x-debt">Régler l'échéance</button>`:''}${[500,2000].map(v=>`<button class="btn alt" data-act="x-pay" data-n="${v}" ${P.credits<Math.min(v,d.amt)?'disabled':''}>Rembourser ${fmt(Math.min(v,d.amt))} cr</button>`).join('')}<button class="btn alt" data-act="x-pay" data-n="${d.amt}" ${P.credits<d.amt?'disabled':''}>Tout rembourser · ${fmt(d.amt)} cr</button></div>`;}}
@@ -3618,9 +3640,9 @@ function act2(e){const b=e.target.closest('[data-act]');if(!b||b.disabled)return
   else if(a==='x-planto'){P.plan=path(P.sys,k);mapPlan=false;drawMap();toast('Itinéraire tracé : suis les portails en surbrillance','good');}
   else if(a==='x-pin'){P.pins[k]=!P.pins[k];drawMap();}}
 function talkTo(k){if(questHere(k)){const m=P.missions.find(x=>x.type==='quest');questArrive(m);return;}
-  const L={marrow:()=>debtActive()?debtScene():talk('marrow',P.camp==='dec'?'Ilse Marrow, armatrice. Le jour où tu voudras un vaisseau à crédit, tu sais où me trouver.':P.debt&&P.debt.partner?'Associé. Les affaires tournent, et tu touches ta part.':'Nous sommes quittes, coursier. Ça me manquerait presque.',[{label:'Au revoir'}]),
+  const L={marrow:()=>debtActive()?debtScene():talk('marrow',P.camp==='esp'?'Ilse Marrow, armatrice. Le jour où tu voudras un vaisseau à crédit, tu sais où me trouver.':P.debt&&P.debt.partner?'Associé. Les affaires tournent, et tu touches ta part.':'Nous sommes quittes, coursier. Ça me manquerait presque.',[{label:'Au revoir'}]),
     kael:()=>talk('kael','Le Consortium s\'intéresse à tout ce qui n\'apparaît pas sur les cartes. Si tu trouves quelque chose… tu sais où me trouver.',[{label:'Noté'}]),
-    brann:()=>talk('brann',P.camp==='dec'?'Encore toi ? Pour moi, ta dernière visite remonte à des années. Passe à l\'atelier si tu veux du sur-mesure.':P.q&&P.q.frag?'Alors, ce colis ? Ada aurait été fière de te voir aller au bout. Tu as besoin de pièces ? Regarde l\'atelier.':'Le vaisseau d\'Ada… Ça fait longtemps. Passe à l\'atelier si tu veux du sur-mesure.',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
+    brann:()=>talk('brann',P.camp==='esp'?'Alors le Cadastre t\'a mis le grappin dessus ? Ada aurait ri. Passe à l\'atelier si tu veux du sur-mesure.':P.q&&P.q.frag?'Alors, ce colis ? Ada aurait été fière de te voir aller au bout. Tu as besoin de pièces ? Regarde l\'atelier.':'Le vaisseau d\'Ada… Ça fait longtemps. Passe à l\'atelier si tu veux du sur-mesure.',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
     ivo:()=>talk('ivo','Le froid conserve tout, même les moteurs. Apporte-moi les pièces, je te fais un réservoir qui ne gèle jamais.',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
     maelle:()=>talk('maelle','Un laser, c\'est de la joaillerie. Un double fond aussi, d\'ailleurs. Tu as les pièces ?',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
     nima:()=>talk('nima','Les archives ne mentent pas, elles attendent. Apporte-moi des fragments de plans : trois par plan, et je te les rends lisibles.',[{label:'Les archives',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Merci',ghost:true}]),
@@ -3767,7 +3789,7 @@ function garageTab(){const o=P.garage[garageSel],d=SC[o.id];
    <div class="bb" style="justify-content:flex-start"><button class="btn" data-act="x-gbuy" ${P.credits<o.price?'disabled':''}>Acheter · ${fmt(o.price)} cr</button></div></div></div></div>`;}
 function buyUsed(){const o=P.garage[garageSel];if(P.credits<o.price)return;P.credits-=o.price;P.shipId=o.id;P.shipPaid=o.price;P.wear=o.wear;P.defect=o.defect;P.livery=o.liv;P.garage=null;P.mods=[];
   P.hull=maxHull();P.fuel=maxFuel();setPlayerShip(o.id);placeDocked();PVW.key='';PV_LIV=null;dockTab='missions';sfx.cash();logE(`Premier vaisseau : ${SC[o.id].name} d'occasion (${DEFECTS[o.defect].name})`);
-  if(P.camp==='dec')talk('salome',`Un ${SC[o.id].name}. Il a de la bouteille, mais il volera. Les Cristaux de données sont au Marché : prends-en trois, et file à Kestrel.`,[{label:'En route',fn:()=>renderDock(true)}],'Salomé · Station Halo');
+  if(P.camp==='esp')talk('mado',`Un ${SC[o.id].name}. Pas vraiment discret, mais le Cadastre aime les pilotes qui commencent petit. Je t'attends ici même, à Station Halo.`,[{label:'En route',fn:()=>renderDock(true)}],'Mado Ferrière · Cadastre');
   else talk('marrow',`Un ${SC[o.id].name}. Il tiendra… peut-être. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');}
 
 /* ---------- chantier : 30 vaisseaux, reprise et vente relais ---------- */
@@ -4467,7 +4489,7 @@ function targetScene(m,e){const lines=TGT_LINES[m.qs];if(!lines)return;const big
       if(s.t<3.8){const side=_sc2.set(1,0,0).applyQuaternion(e.root.quaternion);camAt(_sc3.copy(p).addScaledVector(side,big?34:14).add(new V3(0,big?9:4,0)).addScaledVector(new V3(0,0,-1).applyQuaternion(e.root.quaternion),big?30:12),p,big?52:48,s.shot!==1?1:0.08);s.shot=1;}
       else{const len=PS.body.userData.len||7;camAt(_sc3.set(len*0.9,len*0.45,len*1.7).applyQuaternion(ship.quaternion).add(ship.position),p,big?30:38,s.shot!==2?1:0.06);s.shot=2;}},
     end(){e.root.position.copy(to);lookFrom(e.root,to,ship.position);for(const q of esc)q.x.root.position.copy(to).add(_sc2.copy(q.o).applyQuaternion(e.root.quaternion));}});}
-const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(P.camp==='dec'||!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(P.camp==='esp'||!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
 // ---- scène : première arrivée au Voile
 function veilScene(){const x=stations.find(s=>s.st.main)||stations[0];if(!x)return;const c=x.st.pos;
   playScene({id:'veil',dur:9,lines:[[0.4,'lys','Bienvenue au Voile. Ici, personne ne t\'a vu entrer.'],[4.4,'lys','Coupe ton transpondeur et suis les balises. Les curieux ne ressortent pas.']],cap:'LE VOILE',
@@ -4481,7 +4503,7 @@ function endScene2(end){const x=stations.find(s=>s.st.main)||stations[0];const c
   playScene({id:'end',dur:10,lines:L.concat([[8.6,'ada','Fin de la quête. La partie continue.']]),cap:'ÉPILOGUE',
     tick(s){const a=s.t*0.12+2,R=95+s.t*4;camAt(_sc1.set(c.x+Math.cos(a)*R,c.y+14+s.t*2,c.z+Math.sin(a)*R),_sc2.copy(c),48,s.shot?0.05:1);s.shot=1;}});}
 const _qEnd=questEnd;questEnd=function(end,buyer){_qEnd(end,buyer);scnPending={fn:()=>endScene2(end),when:()=>!sheetOpen&&(state==='docked'||state==='fly')};};
-const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(P.camp!=='dec'&&sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(P.camp!=='esp'&&sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
 // ---- boucle
 const _fxCamS=fxCam;window.fxCam=fxCam=function(dt){_fxCamS(dt);if(SCN){SCN.t+=dt;if(SCN.tick)SCN.tick(SCN,dt);scnLines(SCN);if(SCN&&SCN.t>=SCN.dur)endScene();}
   else if(scnPending&&scnPending.when()){const f=scnPending.fn;scnPending=null;f();}};
@@ -4591,7 +4613,7 @@ function ensureMs(){if(!P.mspec)P.mspec={next:flightClock+600,done:0,offer:null}
 function debtTick(){if(!P.debt)return;ensureMs();if(debtActive())P.debt.inst=flightClock<3600?400:700;}
 setInterval(debtTick,2000);
 function payDebtAll(){const d=P.debt,c=Math.round(d.amt*0.85);if(P.credits<c)return;P.credits-=c;logE(`Dette soldée d'un coup avec remise : ${fmt(c)} cr au lieu de ${fmt(d.amt)}`);d.amt=0;sfx.cash();queueSheet(debtFreed);checkAch();renderDock();}
-function debtTabHTML(){const d=P.debt;if(!d||P.camp==='dec')return '<p class="muted">Aucune dette.</p>';ensureMs();
+function debtTabHTML(){const d=P.debt;if(!d||P.camp==='esp')return '<p class="muted">Aucune dette.</p>';ensureMs();
   const spec=`<h3>Missions spéciales de Marrow</h3><p class="muted">${P.mspec.done?`${P.mspec.done} mission${P.mspec.done>1?'s':''} accomplie${P.mspec.done>1?'s':''} pour elle.`:'Elle te contactera quand elle aura un travail.'} ${P.mspec.done>=3?'Elle te fait confiance : la prochaine échéance manquée ne coûtera pas d\'intérêts.':'Au bout de trois, elle te fera une fleur sur les intérêts.'}</p>`;
   if(d.amt<=0)return `<p>Dette remboursée.${d.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes, et ses missions spéciales te paient en crédits.':''}</p>`+(d.partner?spec:'');
   const n=Math.min(d.inst,d.amt),mx=Math.max(100,Math.min(P.credits,d.amt)),v=Math.min(mx,Math.max(100,Math.round(mx/2/100)*100)),all=Math.round(d.amt*0.85);
@@ -5063,7 +5085,7 @@ function hubShip(){
 function contractScore(m){let s=m.reward/Math.max(60,m.time||300);if(canAccept(m))s-=1e6;if(m.tut)s+=1e5;if(m.story)s+=5e4;if(m.client)s+=1e3;if(m.premium)s+=500;return s;}
 function hubTodo(){const it=[];
   if(tutText())it.push(`<div class="todo tut">${ic('star','#f2b632')}<span><b>Guide</b>${esc(tutText())}</span><button class="btn sm ghost" data-act="tutskip">Passer</button></div>`);
-  for(const m of readyHere()){if(m.type==='quest'){const w=(qStep()||{}).who||'brann';it.push(`<div class="todo q">${ic('chat','#ff7ae5')}<span><b>${esc(m.label)}</b>${esc(CAMPN())} · ${esc(actOf(P.q.s))}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div>`);continue;}
+  for(const m of readyHere()){if(m.type==='quest'){const qq=qStep();if(qq&&qq.cond&&!qq.cond())continue;const w=(qStep()||{}).who||'brann';it.push(`<div class="todo q">${ic('chat','#ff7ae5')}<span><b>${esc(m.label)}</b>${esc(CAMPN())} · ${esc(actOf(P.q.s))}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div>`);continue;}
     const bd=breakdown(m);it.push(`<div class="todo ok">${ic('box','#7dffb0')}<span><b>À livrer : ${esc(shortDesc(m))}</b>${m.left<0?'En retard, prime réduite':'Arrivé dans les temps'}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Livrer · +${fmt(bd.total)}</button></div>`);}
   if(debtActive()&&debtDue())it.push(`<div class="todo debt">${ic('clock','#ff7ae5')}<span><b>Échéance de Marrow · ${fmt(Math.min(P.debt.inst,P.debt.amt))} cr</b>Elle attend son dû</span><button class="btn sm" data-act="x-debt">Voir Marrow</button></div>`);
   const cap=P.missions.filter(m=>m.secret==='captive'&&m.knock);if(cap.length)it.push(`<div class="todo bad">${ic('warn','#ff4d5e')}<span><b>Des bruits dans les conteneurs</b>Quelque chose frappe de l'intérieur</span><button class="btn sm" data-act="x-open" data-id="${cap[0].id}">Ouvrir</button></div>`);
@@ -7541,7 +7563,7 @@ const _bsfK2=buildStationFor;
  const def=(k,o,pick)=>{STN[k]=Object.assign({id:'st_'+k,main:true,B:{xm:40,z0:-48,z1:42,y0:-36,y1:42},paint(){},baked:1,glow2:0xffa040,trim:0x5d6168,deep:0x1c1e22,metal:0x8a9099,eng:[],
    build(K){const [id,data]=pick();CQM.build(K,id,data,S0);const A=K.root.userData.anims=[];if(K.anim.cranes.length)A.push((dt,t)=>{for(const c of K.anim.cranes)c({t,gear:0,crane:0});});}},o);};
  def('sablier',{c1:0xb9ad94,c2:0x9a7a42,glow:0x86c8ff,len:96,cz:13},()=>['sablier',CQ2_SABLIER]);
- def('aval',{c1:0x8c5a44,c2:0xd59a3a,glow:0xffb070,len:96,cz:10},()=>{const y=(typeof decOn==='function'&&decOn()&&window.decAval)?decAval().y:999,g=y<25?0:y<80?1:2;return ['aval'+g,CQ2_AVAL[g]];});
+ def('aval',{c1:0x8c5a44,c2:0xd59a3a,glow:0xffb070,len:96,cz:10},()=>{const g=window.avalStage?Math.max(0,Math.min(2,avalStage())):2;return ['aval'+g,CQ2_AVAL[g]];});
  STMAP.sablier='sablier';STMAP.aval='aval';})();
 /* NEWST-END */
 buildStationFor=function(st,col){const key=STMAP[st.id];if(!key||!STN[key])return _bsfK2(st,col);const D=STN[key];let lod;
@@ -7574,11 +7596,11 @@ function qCard(){if(!P.q)return '';
   if(P.q.done){const E=CAMP_END;return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>${esc(CAMPN())}</b><em>Terminée</em></span><span class="cs">${esc(E[P.q.ending]||'Histoire achevée')} · rejoue-la depuis une nouvelle partie</span></div>`;}
   if(P.q.s&&QS[P.q.s]&&!qMis())qGo(P.q.s,true);
   if(!P.q.s)return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>${esc(CAMPN())}</b><em>Prologue</em></span><span class="cs">${esc(campIntroTxt()[0])}</span><span class="cs"><button class="btn sm" data-act="qx-intro">${esc(campIntroTxt()[1])}</button></span></div>`;
-  const m=qMis();if(!m)return '';if(readyHere().includes(m))return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>${esc(CAMPN())}</b><em>${esc(actOf(P.q.s))}</em></span><span class="cs"><b>${esc(m.label)}</b> · c'est ici !</span><span class="cs"><button class="btn sm" data-act="deliver" data-id="${m.id}">Continuer l'histoire</button></span></div>`;
-  const q=qStep()||{},to=m.to,j=to?Math.max(0,path(P.sys,stSys(to)).length-1):0,isT=tracked()===m;
+  const m=qMis();if(!m)return '';const qq=qStep(),pend=qq&&qq.cond&&!qq.cond();if(readyHere().includes(m)&&!pend)return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>${esc(CAMPN())}</b><em>${esc(actOf(P.q.s))}</em></span><span class="cs"><b>${esc(m.label)}</b> · c'est ici !</span><span class="cs"><button class="btn sm" data-act="deliver" data-id="${m.id}">Continuer l'histoire</button></span></div>`;
+  const q=qStep()||{},opz=q.op&&window.storyOp&&pend?storyOp(P.q.s):null,to=m.to,j=opz?Math.max(0,path(P.sys,opz.sys).length-1):to?Math.max(0,path(P.sys,stSys(to)).length-1):0,isT=tracked()===m;
   const req=[];if(m.lvl&&pilotLvl()<m.lvl)req.push(`<i class="warn">Niveau de pilote ${m.lvl} requis (toi : ${pilotLvl()})</i>`);
   if(m.need)req.push(Object.entries(m.need).map(([g,n])=>`${esc(G[g].name)} ${Math.min(P.cargo[g]||0,n)}/${n}`).join(' · '));
-  const where=to?`${esc(ST[to].name)} · ${esc(S[stSys(to)].name)} · ${j?`${j} saut${j>1?'s':''}`:'dans ce système'}`:'';
+  const where=opz?`Zone d'opération · ${esc(S[opz.sys].name)} · ${j?`${j} saut${j>1?'s':''}`:'dans ce système'} · rapport à ${esc(ST[to].name)}`:to?`${esc(ST[to].name)} · ${esc(S[stSys(to)].name)} · ${j?`${j} saut${j>1?'s':''}`:'dans ce système'}`:'';
   return `<h4>Quête principale</h4><div class="ctr story qmain"><span class="ct"><b>${esc(CAMPN())}</b><em>${esc(actOf(P.q.s))}</em></span><span class="cs"><b>${esc(m.label)}</b></span>${where?`<span class="cs">${where}</span>`:''}${req.length?`<span class="cs">${req.join(' · ')}</span>`:''}<span class="cs">${isT?'<span class="tag" style="background:var(--yel)">Suivie en vol</span>':`<button class="btn sm" data-act="track" data-id="${m.id}">Suivre en vol</button>`}</span></div>`;}
 const _hr=hubRight;hubRight=function(){return qCard()+_hr();};
 const _ac=activeCard;activeCard=function(m){let h=_ac(m);if(m.type==='quest'){const isT=tracked()===m;h=h.replace(" · la quête principale n'apparaît pas dans le suivi en vol",'').replace(/<\/div><\/article>$/,`</div><div class="right"><div class="bb">${isT?'<span class="tag" style="background:var(--yel)">Suivie</span>':`<button class="btn sm alt" data-act="track" data-id="${m.id}">Suivre</button>`}</div></div></article>`);}return h;};
@@ -7603,22 +7625,25 @@ let played=false,mode=null,ask=0;const _sg=startGame;startGame=function(c){playe
 const nav=MN.querySelector('.mmenu'),box=document.createElement('div');box.className='mslots hidden';nav.insertBefore(box,$('#mSettings'));
 const bL=document.createElement('button');bL.className='mbtn';bL.id='mLoad';bL.innerHTML='<span>Charger une partie</span><small>3 emplacements de sauvegarde</small>';nav.insertBefore(bL,$('#mNew'));
 const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/60000);return m<1?'à l\'instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`;};
-const sum=d=>`${fmt(d.P.credits)} cr · ${SC[d.P.shipId]?SC[d.P.shipId].name:''} · ${stName(d.P.lastStation)}${d.P.camp==='dec'?' · Le Décalage':''}${d.P.q&&d.P.q.done?' · histoire finie':''}${d.t?' · '+ago(d.t):''}`;
+const sum=d=>`${fmt(d.P.credits)} cr · ${SC[d.P.shipId]?SC[d.P.shipId].name:''} · ${stName(d.P.lastStation)}${d.P.camp==='esp'||d.P.camp==='dec'?' · Hors des cartes':''}${d.P.q&&d.P.q.done?' · histoire finie':''}${d.t?' · '+ago(d.t):''}`;
 function draw(){const cur=slotCur();let h=`<p class="mst">${mode==='new'?'Nouvelle partie : choisis un emplacement':'Charger une partie'}</p>`;
   for(const i of[1,2,3]){const d=readSave(i);
     if(ask===i)h+=`<div class="mslot ask"><span>Écraser l'emplacement ${i} ?</span><small>${esc(d?sum(d):'')}</small><div><button class="btn" data-sl="yes" data-i="${i}">${mode==='new'?'Écraser et commencer':'Effacer'}</button><button class="btn ghost" data-sl="no">Annuler</button></div></div>`;
     else h+=`<div class="mslot${d?'':' empty'}${i===cur?' cur':''}"><button class="mbtn" data-sl="pick" data-i="${i}" ${!d&&mode==='load'?'disabled':''}><span>Emplacement ${i}${i===cur?' · actif':''}</span><small>${d?esc(sum(d)):mode==='new'?'Vide · commencer ici':'Vide'}</small></button>${d&&mode==='load'?`<button class="mdel" data-sl="del" data-i="${i}" title="Effacer">Effacer</button>`:''}</div>`;}
   h+=`<button class="mbtn sub" data-sl="back"><span>‹ Retour</span></button>`;box.innerHTML=h;}
 function open(m){mode=m;ask=0;draw();box.classList.remove('hidden');nav.querySelectorAll(':scope>.mbtn,:scope>.mconfirm').forEach(e=>e.classList.add('mhide'));setTimeout(()=>{const f=box.querySelector('button:not([disabled])');f&&f.focus({preventScroll:true});},30);}
-function campPick(i){ask=0;box.innerHTML=`<p class="mst">Emplacement ${i} · choisis ta campagne</p>`+Object.entries(CAMPS).map(([k,c])=>`<button class="mbtn mcamp" data-sl="camp" data-c="${k}" data-i="${i}"><span>${esc(c.name)}${k==='dec'?' <em class="mnew">Nouveau</em>':''}</span><small>${esc(c.desc)}</small></button>`).join('')+`<button class="mbtn sub" data-sl="back"><span>‹ Retour</span></button>`;
-  const f=box.querySelector('[data-c=dec]');f&&f.focus({preventScroll:true});}
+function campPick(i){ask=0;box.innerHTML=`<p class="mst">Emplacement ${i} · choisis ta campagne</p>`+Object.entries(CAMPS).map(([k,c])=>`<button class="mbtn mcamp" data-sl="camp" data-c="${k}" data-i="${i}"><span>${esc(c.name)}${k==='esp'?' <em class="mnew">Nouveau</em>':''}</span><small>${esc(c.desc)}</small></button>`).join('')+`<button class="mbtn sub" data-sl="back"><span>‹ Retour</span></button>`;
+  const f=box.querySelector('[data-c=esp]');f&&f.focus({preventScroll:true});}
+function dcPick(i){box.innerHTML=`<p class="mst">Hors des cartes · comment as-tu fini Le Dernier Colis ?</p>`+Object.entries(DC_END).map(([k,v])=>`<button class="mbtn mcamp" data-sl="dcend" data-e="${k}" data-i="${i}"><span>${esc(v[0])}</span><small>${esc(v[1].charAt(0).toUpperCase()+v[1].slice(1))}</small></button>`).join('')+`<button class="mbtn sub" data-sl="back"><span>‹ Retour</span></button>`;
+  const f=box.querySelector('[data-e]');f&&f.focus({preventScroll:true});}
 function close(){mode=null;box.classList.add('hidden');nav.querySelectorAll('.mhide').forEach(e=>e.classList.remove('mhide'));refresh();}
 function go(i,m){try{localStorage.setItem('cq_slot',String(i));if(m==='new')localStorage.removeItem(slotKey(i));}catch(_){}
   if(played){try{sessionStorage.setItem('cq_boot',m);}catch(_){}location.reload();return;}close();MN.classList.add('hidden');startGame(m==='load');}
 box.addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;const a=b.dataset.sl,i=+b.dataset.i;
   if(a==='back')return close();if(a==='no'){ask=0;return draw();}
   if(a==='del'){ask=i;return draw();}
-  if(a==='camp'){try{sessionStorage.setItem('cq_camp',b.dataset.c);}catch(_){}return go(i,'new');}
+  if(a==='camp'){if(b.dataset.c==='esp')return dcPick(i);try{sessionStorage.setItem('cq_camp',b.dataset.c);}catch(_){}return go(i,'new');}
+  if(a==='dcend'){try{sessionStorage.setItem('cq_camp','esp');sessionStorage.setItem('cq_dc',b.dataset.e);}catch(_){}return go(i,'new');}
   if(a==='yes'){if(mode==='new')return campPick(i);try{localStorage.removeItem(slotKey(i));}catch(_){}ask=0;return draw();}
   if(a==='pick'){const d=readSave(i);if(mode==='load'&&d)return go(i,'load');if(mode==='new'){if(d){ask=i;return draw();}return campPick(i);}}});
 document.addEventListener('click',e=>{const b=e.target.closest('#mNew,#bNew,#mLoad');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open(b.id==='mLoad'?'load':'new');},true);
@@ -7667,7 +7692,7 @@ const own=()=>started&&SH().k2==='kestrel',ready=()=>started&&state==='docked';
 const snap=()=>({id:P.shipId,paid:P.shipPaid,wear:P.wear,defect:P.defect,livery:P.livery,mods:P.mods,hull:P.hull,crew:[]});
 function fit(){P.hull=Math.min(P.hull,maxHull());P.fuel=Math.min(P.fuel,maxFuel());setPlayerShip(P.shipId);placeDocked();yardSel=null;PVW.key='';sfx.cash();arm(null);save();renderDock(true);draw();}
 // début de partie : le Kestrel remplace l'achat au garage d'occasion
-const first1=()=>{P.garage=null;PV_LIV=null;delete P.prevShip;dockTab='missions';ESC.force=true;(P.camp==='dec'?talk.bind(null,'salome',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Les cristaux sont au Marché : trois, et file à Kestrel.`):talk.bind(null,'marrow',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`))([{label:'En route',fn:()=>renderDock(true)}],P.camp==='dec'?'Salomé · Station Halo':'Créancière');};
+const first1=()=>{P.garage=null;PV_LIV=null;delete P.prevShip;dockTab='missions';ESC.force=true;(P.camp==='esp'?talk.bind(null,'mado',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Je t'attends ici même, à Station Halo.`):talk.bind(null,'marrow',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`))([{label:'En route',fn:()=>renderDock(true)}],P.camp==='esp'?'Mado Ferrière · Cadastre':'Créancière');};
 const _og=openGarage;openGarage=function(){const k=own()&&P.shipPaid===1;_og();if(k){first1();renderDock(true);}};
 function give(id){const gar=!!P.garage;if(P.shipId===id){arm(null);toast('Tu pilotes déjà ce Kestrel');return;}const why=shipFitNew(id);if(why){arm(null);toast(why+' : livre d\'abord, puis redemande-le','bad');return;}
   const old=SH().name,first=SH().k2!=='kestrel'||!P.prevShip,ps=first?snap():P.prevShip;if(!first)P.stash=P.stash.concat(P.mods);
@@ -7733,263 +7758,518 @@ skyMat.needsUpdate=true;if(typeof bakeSky==='function'){const _l=loadSystem;bake
 renderer.toneMappingExposure=TOUCH?1.1:1.18;
 strip(scene);applyStyle();
 })();
-/* ===== p43 · LE DÉCALAGE : chaque système vit à son propre rythme =====
-   Temps de bord : il avance en vol (1 jour = 60 s) et à chaque saut. Le système où tu te trouves vit à ton rythme ;
-   les autres avancent selon leur vitesse propre. Les prix suivent le temps écoulé (inflation), la cargaison
-   vieillit en passant les portails, l'entrepôt vieillit au rythme de son système. Actif dans la campagne « Le Décalage ». */
-const DEC_Y0=3104,DEC_DAY=60;
-const DEC_RATE={prime:0.32,kest:0.035,ombra:0.12,vesper:0.09,thal:0.07,corvus:0.006,veil:0.05,lumen:0.03,sablier:0.0008,aval:3.4};
-const DEC_AGE={wine:[0.12,4.2],spore:[0.09,3],relic:[0.03,2],lux:[0.02,1.6],food:[-0.14,0.08],med:[-0.12,0.1],stim:[-0.18,0.05],ice:[-0.05,0.35],water:[-0.01,0.8]};
-function decOn(){return !!(P&&P.camp==='dec');}
-function decS(){if(!P.dec)P.dec={bord:0,clk:{},age:{},store:{},mail:[],k:{},wh:false};const d=P.dec;for(const s of SYS)if(d.clk[s.id]==null)d.clk[s.id]=0;return d;}
-function decRate(sid){const d=decS();return (DEC_RATE[sid]||0.05)*(d.k[sid]||1);}
-function decYear(sid){return DEC_Y0+(decS().clk[sid]||0);}
-function decYearTxt(sid){return 'an '+Math.floor(decYear(sid));}
-function decInfl(sid){return Math.min(2.8,Math.pow(1.019,decS().clk[sid]||0));}
-function decAgeMul(g,a){const r=DEC_AGE[g];if(!r||!a)return 1;return r[0]>0?Math.min(r[1],1+r[0]*a):Math.max(r[1],1+r[0]*a);}
-function decAgeTxt(g,a){if(!a||a<0.05)return 'neuf';const y=a<1?Math.round(a*12)+' mois':(a<10?a.toFixed(1).replace('.',','):Math.round(a))+' an'+(a>=2?'s':'');return y;}
-function decSpeedTxt(sid){const r=decRate(sid)*365;if(sid===P.sys)return 'à ton rythme';if(r>=365)return `${Math.round(r/365)} an${r>=730?'s':''} par jour de bord`;if(r>=30)return `${Math.round(r/30)} mois par jour`;if(r>=1)return `${Math.round(r)} jour${r>=2?'s':''} par jour`;return `${Math.max(1,Math.round(r*24))} h par jour`;}
-// avance de dd jours de bord ; le système courant vit au rythme du pilote
-function decAdvance(dd){const d=decS();d.bord+=dd;for(const s of SYS){const id=s.id;if(id===P.sys&&state!=='jump')d.clk[id]+=dd/365;else d.clk[id]+=decRate(id)*dd;}}
-// âge courant d'un lot en entrepôt
-function decLotAge(sid,lot){return lot.a+((decS().clk[sid]||0)-lot.t);}
-(function(){
-// ---- horloge : vol et saut
-let ui=0;const _ft=fxTick;window.fxTick=fxTick=function(dt,run){_ft(dt,run);if(!decOn()||!started)return;
-  if((state==='fly'||state==='jump')&&!window.SCN_ON)decAdvance(dt/DEC_DAY);
-  if((ui-=dt)<=0){ui=0.5;decHud();}};
-const _oj=onJump;onJump=window.onJump=function(a,b){if(_oj)_oj(a,b);if(!decOn())return;const d=decS();
-  decAdvance(0.5);const J=0.5*(decRate(a)+decRate(b))*(SH().seal||1);
-  for(const g in P.cargo)d.age[g]=(d.age[g]||0)+J;
-  d.lastJ=J;};
-const _oa=window.onArrive;window.onArrive=onArrive=function(sid){if(_oa)_oa(sid);if(!decOn())return;const d=decS();
-  if(d.lastJ>0.4&&Object.keys(P.cargo).some(g=>DEC_AGE[g]))setTimeout(()=>toast(`Le portail a vieilli ta cargaison de ${decAgeTxt(null,d.lastJ)}`,'warn'),1600);
-  decMail(sid);decNpc();};
-// ---- prix : inflation locale, vieillissement à la vente
-const _po=priceOf;priceOf=function(sid,gid){window._decG=gid;const p=_po(sid,gid);return decOn()&&p!=null?p*decInfl(sid):p;};
-const _tk=tradeK;window.tradeK=tradeK=function(dir,sid){const k=_tk(dir,sid);if(dir<0&&decOn()){const g=window._decG;if(g&&P.cargo[g])return k*decAgeMul(g,decS().age[g]||0);}return k;};
-// ---- achat : les unités neuves rajeunissent la moyenne
-const _tr=trade;trade=function(g,n){if(!decOn())return _tr(g,n);const d=decS(),c0=P.cargo[g]||0,a0=d.age[g]||0;_tr(g,n);const c1=P.cargo[g]||0;
-  if(c1>c0)d.age[g]=a0*c0/c1;if(!c1)delete d.age[g];};
-// ---- courrier : lettres envoyées depuis un système, lues à l'arrivée
-window.decSend=function(to,who,text,from){decS().mail.push({to,who,text,from:from||P.sys,y:Math.floor(decYear(from||P.sys))});};
-function decMail(sid){const d=decS(),L=d.mail.filter(m=>m.to===sid||m.to==='*');if(!L.length)return;d.mail=d.mail.filter(m=>!L.includes(m));
-  L.forEach((m,i)=>setTimeout(()=>radio(m.who,m.text,`Courrier daté de l'${'an '+m.y} · lu en l'${decYearTxt(sid)}`),2200+i*400));}
-window.decMail=decMail;
-// ---- personnages qui vieillissent
-window.decNpc=function(){if(!decOn()||typeof CHARS==='undefined')return;const d=decS();
-  if(CHARS.salome)CHARS.salome.role=`Ta sœur · ${Math.floor(32+d.clk.prime)} ans · Station Halo`;
-  if(CHARS.vantal)CHARS.vantal.role=`Horlogère · ${Math.floor(71+d.clk.sablier)} ans · Halte du Sablier`;
-  if(CHARS.yse&&window.decAval){const a=decAval();CHARS.yse.name=a.name;CHARS.yse.role=a.role;CHARS.yse.pal=a.pal;}};
-const decNpc=window.decNpc;
-// ---- interface : horloge sous le nom du système
-let chip=null;
-function decHud(){const on=decOn()&&started;if(!chip){const sc=$('#sysChip');if(!sc)return;chip=document.createElement('button');chip.id='decClock';chip.type='button';chip.setAttribute('aria-label','Horloges du réseau');sc.after(chip);
-    chip.addEventListener('click',e=>{e.stopPropagation();decClocks();});}
-  chip.classList.toggle('hidden',!on);if(!on)return;const d=decS(),t=`<small>${esc(decYearTxt(P.sys))}</small><b>Bord · jour ${Math.floor(d.bord)+1}</b>`;if(chip._t!==t){chip._t=t;chip.innerHTML=t;}}
-window.decHud=decHud;
-// ---- feuille « Horloges du réseau »
-let sheet=null;
-window.decClocks=function(){if(!decOn())return;if(!sheet){sheet=document.createElement('div');sheet.id='decSheet';sheet.className='decsheet hidden';document.body.appendChild(sheet);
-    sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-dc=close]'))decClose();});}
-  const d=decS(),known=SYS.filter(s=>!s.hidden||(P.disc||[]).includes(s.id));
-  const rows=known.map(s=>{const r=decRate(s.id)*365,cls=s.id===P.sys?'cur':r>=365?'fast':r>=60?'quick':r<3?'slow':'';
-    return `<li class="${cls}"><span class="dn"><b>${esc(s.name)}</b><small>${esc(decSpeedTxt(s.id))}</small></span><span class="dy"><b>${esc(decYearTxt(s.id))}</b><small>prix ×${decInfl(s.id).toFixed(2).replace('.',',')}</small></span></li>`;}).join('');
-  sheet.innerHTML=`<div class="dcbox" role="dialog" aria-label="Horloges du réseau"><div class="dch"><b>Horloges du réseau</b><small>Toi : jour ${Math.floor(d.bord)+1} de bord · ${(d.bord/365*12).toFixed(1).replace('.',',')} mois vécus</small></div><ul>${rows}</ul>
-   <p class="dcn">Le système où tu te trouves vit à ton rythme. Dès que tu le quittes, il reprend sa vitesse. Plus un système a vécu, plus ses prix sont hauts.</p><button class="btn" data-dc="close">Fermer</button></div>`;
-  sheet.classList.remove('hidden');requestAnimationFrame(()=>sheet.classList.add('on'));};
-function decClose(){if(!sheet)return;sheet.classList.remove('on');setTimeout(()=>sheet.classList.add('hidden'),180);}
-// ---- entrepôt temporel (escale)
-function whCard(){if(!decOn()||!decS().wh)return '';const d=decS(),sid=P.sys,st=d.store[sid]||{};
-  const hold=Object.keys(P.cargo).filter(g=>G[g]&&P.cargo[g]>0),lots=Object.keys(st).filter(g=>st[g].n>0);
-  const line=(g,n,a,act,lbl)=>{const m=decAgeMul(g,a),eff=m>1.01?`<i class="up">valeur ×${m.toFixed(2).replace('.',',')}</i>`:m<0.99?`<i class="down">valeur ×${m.toFixed(2).replace('.',',')}</i>`:'';
-    return `<div class="whl"><span><b>${n} ${esc(G[g].name)}</b><small>${esc(decAgeTxt(g,a))} ${eff}</small></span><button class="btn sm${act==='wout'?'':' alt'}" data-act="${act}" data-g="${g}">${lbl}</button></div>`;};
-  return `<h4>Entrepôt temporel</h4><div class="ctr story whcard"><span class="ct"><b>${esc(S[sid].name)}</b><em>${esc(decYearTxt(sid))} · ${esc(decSpeedTxt(sid).replace('à ton rythme','vit à ton rythme ici'))}</em></span>
-   <span class="cs">Ce que tu laisses ici vieillit au rythme de ${esc(S[sid].name)} : le vin se bonifie, les vivres se gâtent.</span>
-   ${lots.map(g=>line(g,st[g].n,decLotAge(sid,st[g]),'wout','Reprendre')).join('')}${hold.map(g=>line(g,P.cargo[g],d.age[g]||0,'win','Déposer')).join('')}${!lots.length&&!hold.length?'<span class="cs"><i>Soute et entrepôt vides.</i></span>':''}</div>`;}
-const _hr=hubRight;hubRight=function(){return whCard()+_hr();};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act="win"],[data-act="wout"]');if(!b||!decOn())return;e.stopPropagation();const d=decS(),sid=P.sys,g=b.dataset.g,st=d.store[sid]||(d.store[sid]={});
-  if(b.dataset.act==='win'){const n=P.cargo[g]||0;if(!n)return;const a=d.age[g]||0,lot=st[g];
-    if(lot&&lot.n){const la=decLotAge(sid,lot);st[g]={n:lot.n+n,a:(la*lot.n+a*n)/(lot.n+n),t:d.clk[sid]};}else st[g]={n,a,t:d.clk[sid]};
-    delete P.cargo[g];delete d.age[g];toast(`${n} ${G[g].name} en entrepôt à ${S[sid].name}`,'good');}
-  else{const lot=st[g];if(!lot)return;const room=freeCargo(),n=Math.min(room,lot.n);if(n<=0){toast('Soute pleine','bad');return;}
-    const la=decLotAge(sid,lot),c0=P.cargo[g]||0;d.age[g]=((d.age[g]||0)*c0+la*n)/(c0+n);P.cargo[g]=c0+n;lot.n-=n;if(!lot.n)delete st[g];
-    toast(`${n} ${G[g].name} récupérés · ${decAgeTxt(g,la)}`,'good');if(typeof pulse==='function')pulse(b);}
-  sfx.click();renderDock();},true);
-})();
-/* ===== p44 · CAMPAGNE « LE DÉCALAGE » (au choix à la nouvelle partie) =====
-   Une course de vingt minutes. Neuf ans à Néon Prime. Une sœur qui vieillit pendant que tu livres,
-   une colonie où chaque visite saute une génération, et un Comptoir qui vend le temps des autres. */
+/* ===== p46 · ESPIONNAGE : prototypes, arbre de recherche, opérations en vol, contrats du Cadastre, confiance =====
+   Actif dans la campagne « Hors des cartes » (P.camp==='esp'). */
+function espOn(){return !!(P&&P.camp==='esp');}
+function espS(){if(!P.esp)P.esp={};const E=P.esp;
+  E.proto=E.proto||{camo:0,jam:0,bug:0,grap:0,charge:0};E.res=E.res||{};E.intel=E.intel||0;E.parts=E.parts||0;
+  E.trust=E.trust||{mado:50,roy:45,iris:40,nour:25,holm:20};E.opOK=E.opOK||{};E.fails=E.fails||{};E.thr=E.thr||{};E.done=E.done||{};E.ev=E.ev||{};
+  E.stats=E.stats||{ops:0,contracts:0};return E;}
+const PROTO={
+  camo:{name:'Camouflage optique',short:'Camouflage',key:'C',ic:'◐',buy:9000,lv:['','8 s · recharge 30 s','12 s · recharge 22 s','16 s · recharge 15 s'],dur:[0,8,12,16],cd:[0,30,22,15],
+    desc:'Ton vaisseau devient presque invisible : les capteurs ne te voient plus le temps de l\'effet.'},
+  jam:{name:'Brouilleur de scans',short:'Brouilleur',key:'J',ic:'≋',buy:6000,lv:['','détection ×0,4 · 14 s','détection ×0,25 · 20 s','détection ×0,1 · 28 s'],dur:[0,14,20,28],cd:[0,28,22,16],k:[1,0.4,0.25,0.1],
+    desc:'Les capteurs ennemis te repèrent beaucoup plus lentement. Réduit aussi le risque de scan douanier.'},
+  bug:{name:'Lanceur de mouchards',short:'Mouchard',ic:'⌖',buy:5000,lv:['','portée 70 u','portée 110 u','portée 160 u'],range:[0,70,110,160],
+    desc:'Plante un traceur sur une cible pour écouter ses communications. Nécessaire pour les poses de mouchard.'},
+  grap:{name:'Grappin magnétique',short:'Grappin',ic:'⚓',buy:5000,lv:['','portée 45 u','portée 70 u','portée 100 u · remorquage sans perte de vitesse'],range:[0,45,70,100],
+    desc:'Arrime une capsule ou un conteneur. Nécessaire pour les extractions.'},
+  charge:{name:'Charges de sabotage',short:'Charge',ic:'✸',buy:7000,lv:['','mèche 10 s','mèche 14 s','mèche 18 s · souffle doublé'],fuse:[0,10,14,18],
+    desc:'Explosif à retardement à poser sur une cible. Nécessaire pour les sabotages.'}};
+const PROTO_FOR={extraction:'grap',mouchard:'bug',sabotage:'charge'};
+const PROTO_LVL={grap:1,bug:2,jam:3,camo:4,charge:5};
+// arbre de recherche : niveaux 2 et 3 des prototypes + trois aptitudes passives
+const RTREE=[
+  ...['camo','jam','bug','grap','charge'].flatMap(k=>[
+    {id:k+'2',proto:k,lvl:2,name:PROTO[k].short+' II',desc:PROTO[k].lv[2],cost:{intel:4,cr:6000,parts:0},where:'any',plv:PROTO_LVL[k]+3},
+    {id:k+'3',proto:k,lvl:3,name:PROTO[k].short+' III',desc:PROTO[k].lv[3],cost:{intel:9,cr:15000,parts:2},where:'sablier',iris:50,plv:PROTO_LVL[k]+7}]),
+  {id:'ghost',name:'Signature fantôme',desc:'Rayon de détection des capteurs ennemis −20 %. Moins de pirates sur ta route.',cost:{intel:6,cr:9000,parts:1},where:'any',plv:5},
+  {id:'deep',name:'Capteurs profonds',desc:'Les zones de détection ennemies s\'affichent même hors de portée, avec leur rayon exact.',cost:{intel:5,cr:7000,parts:0},where:'any',plv:4},
+  {id:'brief',name:'Réseau d\'informateurs',desc:'Contrats du Cadastre mieux payés (+25 %) et un contrat de plus par station.',cost:{intel:8,cr:12000,parts:1},where:'any',plv:6},
+  {id:'ghost2',name:'Coque silencieuse',desc:'Rayon de détection encore −15 %, la jauge redescend deux fois plus vite.',cost:{intel:12,cr:22000,parts:3},where:'sablier',iris:60,need:'ghost',plv:10}];
+const pLv=k=>espS().proto[k]||0, hasR=id=>!!espS().res[id];
+// ---------- confiance ----------
+const TRUSTN={mado:'Mado Ferrière',roy:'le Directeur Roy',iris:'Iris Vantal',nour:'Nour',holm:'Dray Holm'};
+function trust(k){return espS().trust[k]||0;}
+function trustAdd(k,d,why){const E=espS(),o=E.trust[k]||0;E.trust[k]=clamp(o+d,0,100);if(d)toast(`Confiance de ${TRUSTN[k]} ${d>0?'+':'−'}${Math.abs(d)}${why?' · '+why:''}`,d>0?'good':'bad');if(why)logE(`${TRUSTN[k]} : ${why} (confiance ${d>0?'+':''}${d})`);}
+function trustTxt(v){return v>=75?'loyal':v>=55?'confiant':v>=35?'prudent':v>=15?'méfiant':'hostile';}
+// ---------- opérations : définitions ----------
+const OPK={filature:{n:'Filature',ic:'◎',col:0x5ad8ff},infiltration:{n:'Infiltration',ic:'◇',col:0xb04dff},extraction:{n:'Extraction',ic:'⇪',col:0x8fe36b},
+  mouchard:{n:'Pose de mouchard',ic:'⌖',col:0xf2b632},sabotage:{n:'Sabotage',ic:'✸',col:0xff7a1a},rdv:{n:'Rendez-vous secret',ic:'◌',col:0xff7ae5}};
+window.OPK=OPK;
+const OPHELP={filature:'Suis la cible sans t\'approcher à moins de 90 u, et sans la perdre au-delà de 420 u. Quand elle vérifie ses arrières, recule ou passe en camouflage.',
+  infiltration:'Atteins le point central sans être repéré par les patrouilles (cercles violets), reste dessus pendant le téléchargement, puis ressors de la zone.',
+  extraction:'Rejoins la capsule, ralentis et arrime-la au grappin, puis quitte la zone ou saute vers un autre système. Des intercepteurs arrivent dès l\'arrimage.',
+  mouchard:'Approche la cible à portée de ton lanceur sans être repéré, tire le mouchard, puis reste à moins de 450 u pendant l\'écoute.',
+  sabotage:'Pose la charge sur la cible (à moins de 40 u), puis éloigne-toi au-delà de 240 u avant l\'explosion. Les gardes réagissent ensuite.',
+  rdv:'Rejoins le point de rendez-vous, arrête-toi et attends le contact sans te faire voir des drones de surveillance.'};
+function opReq(op){const r=[],s=op.stars||1,pk=PROTO_FOR[op.kind];
+  if(pk&&pLv(pk)<1)r.push(`prototype ${PROTO[pk].name}`);
+  if(op.kind==='filature'&&maxSpd()<op.spd*1.12)r.push(`vitesse ${Math.ceil(op.spd*1.12)} (toi : ${Math.round(maxSpd())})`);
+  if(op.kind==='extraction'&&s>=2&&cabins()<1)r.push('1 cabine pour le transfuge');
+  if((op.kind==='extraction'||op.kind==='sabotage')&&s>=3&&armRating()<s*1.6)r.push(`armement ${(s*1.6).toFixed(1).replace('.0','')} (toi : ${armRating()})`);
+  if((op.kind==='extraction'||op.kind==='sabotage')&&s>=2&&maxHull()<60+s*30)r.push(`coque ${60+s*30} (toi : ${maxHull()})`);
+  return r;}
+function opMake(kind,sys,stars,extra){const s=stars||1;return Object.assign({kind,sys,stars:s,zc:zonePoint(sys),spd:[0,30,36,42,48,56][s],n:[0,1,2,3,4,5][s],R:[0,95,105,115,125,140][s],
+  wait:10+s*2,listen:16+s*3,down:5+s},extra||{});}
+// ---------- capacités actives ----------
+const AB={camo:{until:0,cd:0},jam:{until:0,cd:0}};
+const abOn=k=>flightClock<AB[k].until;
+function useAb(k){if(k==='pas'){if(window.pasSheet)pasSheet();return;}if(!espOn()||state!=='fly'||pLv(k)<1)return;const a=AB[k],L=pLv(k),p=PROTO[k];if(flightClock<a.cd){toast(`${p.short} en recharge : ${Math.ceil(a.cd-flightClock)} s`,'bad');return;}
+  a.until=flightClock+p.dur[L];a.cd=a.until+p.cd[L];sfx.ok();toast(`${p.short} actif · ${p.dur[L]} s`,'good');if(k==='camo')camoFx(true);abDraw(true);}
+let camoMats=null;
+function camoFx(on){if(!PS.body)return;if(on){if(camoMats)return;camoMats=[];PS.body.traverse(o=>{if(!o.isMesh||!o.material)return;const m=o.material;camoMats.push([m,m.transparent,m.opacity,m.depthWrite]);m.transparent=true;m.opacity=0.22;m.depthWrite=false;m.needsUpdate=true;});}
+  else if(camoMats){for(const [m,t,op,dw] of camoMats){m.transparent=t;m.opacity=op;m.depthWrite=dw;m.needsUpdate=true;}camoMats=null;}}
+function detK(){let k=1;if(hasR('ghost'))k*=0.8;if(hasR('ghost2'))k*=0.85;k*=Math.max(0.5,1-MS('stealth'));return k;}
+// ---------- opérations : en vol ----------
+const OPR={};let opHud=null,abBox=null;
+function storyOp(s){const E=espS(),q=QS[s];if(!q||!q.op)return null;E.opz=E.opz||{};let o=E.opz[s];if(!o||o.kind!==q.op.kind||o.sys!==q.op.sys){o=E.opz[s]=opMake(q.op.kind,q.op.sys,q.op.stars,{ship:q.op.ship});}return o;}
+function opList(){if(!espOn())return [];const L=[],q=qStep();
+  if(q&&q.op&&!espS().opOK[P.q.s])L.push({key:'q'+P.q.s,op:storyOp(P.q.s),story:P.q.s,label:qLabel(q)});
+  for(const m of P.missions)if(m.op&&!m.killed)L.push({key:'c'+m.id,op:m.op,m,label:m.target});return L;}
+function trackedOp(){const tm=tracked();if(!tm)return null;if(tm.op&&!tm.killed)return opList().find(x=>x.m===tm)||null;if(tm.type==='quest')return opList().find(x=>x.story===P.q.s)||null;return null;}
+function shipMesh(id,sc){if(!SC[id])id='caboteur';const b=makeShipModel(id,331);const g=new THREE.Group();g.add(b);if(sc)g.scale.setScalar(sc);return g;}
+function ringMesh(R,col){const g=new THREE.Mesh(new THREE.RingGeometry(R-1.2,R,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.22,side:THREE.DoubleSide,depthWrite:false}));g.rotation.x=-Math.PI/2;g.userData.noGlow=1;return g;}
+function podMesh(col){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,4,14),new THREE.MeshPhongMaterial({color:0xd8dde3,shininess:60}));b.rotation.x=Math.PI/2;g.add(b);
+  const l=new THREE.Mesh(new THREE.SphereGeometry(0.7,10,8),new THREE.MeshBasicMaterial({color:col}));l.position.set(0,1.5,0);g.add(l);g.userData.l=l;return g;}
+function rtClear(k){const r=OPR[k];if(!r)return;for(const o of r.objs)if(o.parent)o.parent.remove(o);for(const m of r.mks)try{removeMarker(m);}catch(_){}delete OPR[k];}
+function rtMk(r,pos,name,col,kind){const m=addMarker(pos,name,kind||'zone',null,col);r.mks.push(m);return m;}
+function rtAdd(r,o){world.add(o);r.objs.push(o);return o;}
+function orbit(r,n,R0,R1,model,sc){const L=[];for(let i=0;i<n;i++){const g=rtAdd(r,shipMesh(model||'pinson',sc||0.75));const s={g,a:rnd(0,6.28),R:rnd(R0,R1),w:rnd(0.12,0.22)*(Math.random()<0.5?-1:1),y:rnd(-15,15),ring:null};
+    s.ring=rtAdd(r,ringMesh(r.op.R*detK(),0xb04dff));L.push(s);}return L;}
+function opInit(it){const op=it.op,r={key:it.key,it,op,objs:[],mks:[],sus:0,t:0,phase:'go',world};const c=new V3(...op.zc);r.c=c;
+  const col=OPK[op.kind].col;r.zm=rtMk(r,c.clone(),OPK[op.kind].n,col);
+  if(op.kind==='filature'){const pts=[c.clone()];let p0=c.clone();for(let i=0;i<3;i++){let d;for(let k=0;k<12;k++){d=p0.clone().add(new V3(rnd(-1,1),rnd(-0.12,0.12),rnd(-1,1)).normalize().multiplyScalar(rnd(320,480)));if(d.length()<820&&d.length()>240)break;}pts.push(d);p0=d;}
+    r.path=pts;r.leg=0;r.tg=rtAdd(r,shipMesh(op.ship||'caboteur',1));r.tg.position.copy(c);r.look=0;r.lost=0;r.check=rnd(10,16);}
+  else if(op.kind==='infiltration'){r.pat=orbit(r,op.n+1,op.R*detK()*1.25,op.R*2.3);r.dl=0;r.core=rtAdd(r,podMesh(col));r.core.position.copy(c);r.core.scale.setScalar(1.6);}
+  else if(op.kind==='extraction'){r.pod=rtAdd(r,podMesh(0x8fe36b));r.pod.position.copy(c);r.hooked=false;}
+  else if(op.kind==='mouchard'){r.tg=rtAdd(r,shipMesh(op.ship||'atlas',1.1));r.tg.position.copy(c);r.vel=new V3(rnd(-1,1),0,rnd(-1,1)).normalize().multiplyScalar(8+op.stars*2);
+    r.pat=orbit(r,Math.max(0,op.n-1),op.R*1.3,op.R*1.9);r.tring=rtAdd(r,ringMesh(op.R*0.8*detK(),0xf2b632));r.bugged=false;r.li=0;}
+  else if(op.kind==='sabotage'){r.tg=rtAdd(r,shipMesh(op.ship||'mastodonte',2.2));r.tg.position.copy(c);r.pat=orbit(r,op.n,op.R*detK()*1.45,op.R*2.4);r.armed=false;r.fuse=0;}
+  else if(op.kind==='rdv'){r.pat=orbit(r,op.n,op.R*detK()*1.3,op.R*2.2,'moineau',0.7);r.w=0;r.beacon=rtAdd(r,ringMesh(40,0xff7ae5));r.beacon.position.copy(c);}
+  OPR[it.key]=r;return r;}
+function sensors(r){const L=[];if(r.pat)for(const s of r.pat)L.push([s.g.position,r.op.R*detK()]);
+  if(r.op.kind==='mouchard'&&r.tg)L.push([r.tg.position,r.op.R*0.8*detK()]);
+  if(r.op.kind==='filature'&&r.tg&&r.look>0)L.push([r.tg.position,210*detK()]);return L;}
+function opDetect(r,dt){if(abOn('camo')){r.sus=Math.max(0,r.sus-25*dt);return;}let rate=0;
+  for(const [p,R] of sensors(r)){const d=p.distanceTo(ship.position);if(d<R)rate+=30+(1-d/R)*170;}
+  if(rate>0)r.sus=Math.min(100,r.sus+rate*dt*(abOn('jam')?PROTO.jam.k[pLv('jam')]:1));else r.sus=Math.max(0,r.sus-(hasR('ghost2')?36:18)*dt);
+  if(r.sus>=100)opFail(r,'Tu as été repéré !');}
+function opFail(r,why){if(r.phase==='fail'||r.phase==='ok')return;r.phase='fail';r.failT=0;sfx.alert();toast(`Opération compromise · ${why}`,'bad');const k=r.it.story!=null?'q'+r.it.story:'c'+(r.it.m&&r.it.m.id);const E=espS();E.fails[k]=(E.fails[k]||0)+1;
+  if(r.op.kind!=='filature'&&r.op.kind!=='rdv'){const n=Math.min(4,1+Math.floor(r.op.stars/2));for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===r.op.sys)spawnPirate('fight');},400+i*700);}
+  if(r.it.story!=null&&window.espOnFail)espOnFail(r.it.story,r.op);}
+function opWin(r){if(r.phase==='ok')return;r.phase='ok';sfx.cash();burst(ship.position,0x8fe36b,24,14,2);const E=espS();E.stats.ops++;gainXp(30+r.op.stars*15);
+  if(r.it.story!=null){E.opOK[r.it.story]=true;const q=QS[r.it.story];toast(`${OPK[r.op.kind].n} réussie · fais ton rapport à ${stName(q&&q.at)}`,'good');logE(`Opération réussie : ${qLabel(q)}`);if(window.espOnWin)espOnWin(r.it.story,r.op);
+    P.tracked=null;}
+  else{const m=r.it.m,b=Math.round(m.reward),iv=m.op.stars+(r.sus<20?1:0),pt=m.op.kind==='sabotage'||m.op.kind==='extraction'?(m.op.stars>=3?1:0)+(m.op.stars>=5?1:0):0;
+    P.credits+=b;E.intel+=iv;E.parts+=pt;E.stats.contracts++;bump('deliv');addFrep('guild',1+Math.floor(m.op.stars/2));
+    P.missions=P.missions.filter(x=>x!==m);if(P.tracked===m.id)P.tracked=null;
+    radio({name:'Cadastre · transmission chiffrée',pal:{bg:'#0b1c2e',skin:'#9aa3ae',hair:'#2a2d33',acc:'#86c8ff',style:0,extra:'visor'}},`Rapport reçu. ${b.toLocaleString('fr-FR')} cr versés, ${iv} renseignement${iv>1?'s':''}${pt?`, ${pt} pièce${pt>1?'s':''} de prototype`:''}. Bon travail.`,'Contrat du Cadastre');
+    logE(`Contrat réussi : ${m.target} (+${b} cr)`);}
+  setTimeout(()=>rtClear(r.key),2500);}
+function opTick(dt){if(!espOn()||!world){if(opHud)opHud.classList.add('hidden');return;}
+  const L=opList(),keys=new Set(L.map(x=>x.key));
+  for(const k in OPR){const r=OPR[k];if(r.op.kind==='extraction'&&r.hooked&&r.phase==='go'&&r.op.sys!==P.sys){opWin(r);rtClear(k);continue;}if(!keys.has(k)&&r.phase!=='ok'||r.world!==world||r.op.sys!==P.sys)rtClear(k);}
+  if(state!=='fly'){hud(null);return;}
+  let shown=null;
+  for(const it of L){if(it.op.sys!==P.sys)continue;const miss=opReq(it.op);let r=OPR[it.key];
+    if(miss.length){if(r)rtClear(it.key);if(!shown||trackedOp()===it)shown={it,miss};continue;}
+    if(!r)r=opInit(it);if(r.phase==='fail'){r.failT+=dt;if(r.failT>9&&!enemies.length){rtClear(it.key);toast('Opération réinitialisée : tu peux retenter','good');}if(!shown||trackedOp()===it)shown={it,r};continue;}
+    if(r.phase==='ok'){continue;}
+    r.t+=dt;step(r,dt);if(!shown||trackedOp()===it)shown={it,r};}
+  hud(shown);abDraw();
+  if(camoMats&&!abOn('camo'))camoFx(false);}
+function moveOrbit(r,dt){if(!r.pat)return;for(const s of r.pat){s.a+=s.w*dt;s.g.position.set(r.c.x+Math.cos(s.a)*s.R,r.c.y+s.y,r.c.z+Math.sin(s.a)*s.R);const nx=new V3(r.c.x+Math.cos(s.a+0.1*Math.sign(s.w))*s.R,r.c.y+s.y,r.c.z+Math.sin(s.a+0.1*Math.sign(s.w))*s.R);lookFrom(s.g,s.g.position,nx);
+  s.ring.position.copy(s.g.position);s.ring.visible=hasR('deep')||s.g.position.distanceTo(ship.position)<s.R+r.op.R*2.2;}}
+function step(r,dt){const op=r.op,sp=ship.position,dc=sp.distanceTo(r.c);moveOrbit(r,dt);
+  if(op.kind==='filature'){const tg=r.tg;if(r.phase==='go'&&dc<260){r.phase='run';radio({name:'Mado Ferrière',pal:{bg:'#14151b',skin:'#e0b896',hair:'#2a1a14',acc:'#86c8ff',style:1,extra:'ear'}},'La cible démarre. Reste à distance, et ne la perds pas.','Filature');}
+    if(r.phase==='run'){const to=r.path[r.leg+1];if(!to){opWin(r);return;}const d=to.clone().sub(tg.position),l=d.length();if(l<8)r.leg++;else{tg.position.addScaledVector(d.normalize(),Math.min(l,op.spd*dt));lookFrom(tg,tg.position,to);}
+      r.check-=dt;if(r.check<=0&&r.look<=0){r.look=3.2;toast('La cible vérifie ses arrières !','bad');}if(r.look>0){r.look-=dt;if(r.look<=0)r.check=rnd(9,15);}
+      const d2=tg.position.distanceTo(sp);if(d2<90&&!abOn('camo'))r.sus=Math.min(100,r.sus+(1-d2/90)*120*dt+20*dt);
+      if(d2>420){r.lost+=dt;if(r.lost>8){opFail(r,'cible perdue');return;}}else r.lost=Math.max(0,r.lost-dt*2);
+      opDetect(r,dt);r.zm.pos.copy(tg.position);r.dist=d2;}
+    return;}
+  if(op.kind==='infiltration'){opDetect(r,dt);if(r.phase==='go'){if(dc<30&&P.speed<16){r.dl+=dt;if(r.dl>=op.down){r.phase='out';toast('Données copiées · ressors de la zone','good');sfx.ok();}}else r.dl=Math.max(0,r.dl-dt*0.5);}
+    else if(r.phase==='out'&&dc>520)opWin(r);return;}
+  if(op.kind==='extraction'){if(r.hooked){const back=new V3(0,0,1).applyQuaternion(ship.quaternion).multiplyScalar(PS.body&&PS.body.userData.len?PS.body.userData.len*0.7+4:10);r.pod.position.lerp(sp.clone().add(back),Math.min(1,dt*6));
+      if(pLv('grap')<3)P.speed=Math.min(P.speed,maxSpd()*0.8);if(dc>900)opWin(r);}
+    else{r.pod.rotation.y+=dt*0.6;r.pod.userData.l.visible=Math.sin(T*5)>0;}return;}
+  if(op.kind==='mouchard'){const tg=r.tg;tg.position.addScaledVector(r.vel,dt);lookFrom(tg,tg.position,tg.position.clone().add(r.vel));r.tring.position.copy(tg.position);r.tring.visible=true;r.zm.pos.copy(tg.position);
+    r.c.copy(tg.position);opDetect(r,dt);const d=tg.position.distanceTo(sp);r.dist=d;
+    if(r.bugged){if(d<450){r.li+=dt;if(r.li>=op.listen)opWin(r);}else{r.li=Math.max(0,r.li-dt*2);}}return;}
+  if(op.kind==='sabotage'){opDetect(r,dt);if(r.armed){r.fuse-=dt;if(r.fuse<=0){r.armed=false;burst(r.tg.position,0xff7a1a,90,60,6);burst(r.tg.position,0xffd08a,50,40,4);sfx.boom();shake=1.2;
+        const d=r.tg.position.distanceTo(sp);if(d<240){const dmg=Math.round(maxHull()*0.45*(1-d/240)*(pLv('charge')>=3?1.3:1));P.hull=Math.max(1,P.hull-dmg);toast(`Pris dans le souffle : coque −${dmg}`,'bad');}
+        r.tg.visible=false;const n=1+Math.floor(op.stars/2);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},800+i*600);opWin(r);}}return;}
+  if(op.kind==='rdv'){opDetect(r,dt);if(dc<40&&P.speed<6){r.w+=dt;if(r.w>=op.wait)opWin(r);}else r.w=Math.max(0,r.w-dt);return;}}
+// ---------- action contextuelle (E / gros bouton) ----------
+function opCtx(act){if(!espOn()||state!=='fly')return '';const sp=ship.position;
+  for(const k in OPR){const r=OPR[k];if(r.phase!=='go'&&r.phase!=='run'&&!(r.op.kind==='sabotage'&&r.phase==='go'))continue;const op=r.op;
+    if(op.kind==='extraction'&&!r.hooked){const d=r.pod.position.distanceTo(sp),R=PROTO.grap.range[pLv('grap')];if(d<R){if(P.speed>40)return 'Ralentis pour arrimer la capsule';if(act){r.hooked=true;sfx.ok();toast('Capsule arrimée · quitte la zone !','good');const n=Math.min(5,op.stars+1);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},1500+i*900);return true;}return 'Arrimer la capsule'+(TOUCH?'':' · E');}}
+    if(op.kind==='mouchard'&&!r.bugged){const d=r.tg.position.distanceTo(sp),R=PROTO.bug.range[pLv('bug')];if(d<R){if(act){r.bugged=true;sfx.ok();toast('Mouchard posé · reste à portée d\'écoute','good');return true;}return 'Tirer le mouchard'+(TOUCH?'':' · E');}}
+    if(op.kind==='sabotage'&&!r.armed&&r.tg.visible){const d=r.tg.position.distanceTo(sp);if(d<40){if(act){r.armed=true;r.fuse=PROTO.charge.fuse[pLv('charge')];sfx.click();toast(`Charge posée · ${r.fuse} s pour t'éloigner !`,'bad');return true;}return 'Poser la charge'+(TOUCH?'':' · E');}}}
+  return '';}
+{const _ct=window.ctxText;window.ctxText=ctxText=function(){const t=opCtx(false);return t||(_ct?_ct():'');};
+ const _ce=ctxExtra;window.ctxExtra=ctxExtra=function(){if(opCtx(true)===true)return true;return _ce();};}
+window.storyOp=storyOp;
+// ---------- interface en vol ----------
+function hud(sh){if(!opHud){opHud=document.createElement('div');opHud.id='opHud';opHud.className='panel hidden';document.body.appendChild(opHud);}
+  if(!sh){opHud.classList.add('hidden');return;}const {it,r,miss}=sh,op=it.op,K=OPK[op.kind];let lines='',bar=null,warn='';
+  if(miss){lines=`Il te faut : ${miss.join(' · ')}`;warn=' warn';}
+  else if(r.phase==='fail')lines='Opération compromise · éloigne-toi, elle se réinitialise';
+  else{const s=Math.round(r.sus);
+    if(op.kind==='filature'){lines=r.phase==='go'?'Approche la zone : la cible va démarrer':`Distance ${Math.round(r.dist||0)} u · reste entre 90 et 420 u${r.lost>0.5?` · signal perdu ${Math.ceil(8-r.lost)} s`:''}${r.look>0?' · ELLE REGARDE':''}`;}
+    else if(op.kind==='infiltration')lines=r.phase==='go'?(r.dl>0?`Téléchargement ${Math.round(r.dl/op.down*100)} %`:'Atteins le point central, ralentis sous 16 u/s'):'Ressors de la zone (520 u)';
+    else if(op.kind==='extraction')lines=r.hooked?`Capsule arrimée · éloigne-toi : ${Math.round(Math.max(0,900-ship.position.distanceTo(r.c)))} u`:'Rejoins la capsule et arrime-la';
+    else if(op.kind==='mouchard')lines=r.bugged?`Écoute ${Math.round(r.li/op.listen*100)} % · reste à moins de 450 u (${Math.round(r.dist||0)} u)`:`Approche à ${PROTO.bug.range[pLv('bug')]} u sans être vu`;
+    else if(op.kind==='sabotage')lines=r.armed?`Explosion dans ${Math.ceil(r.fuse)} s · éloigne-toi au-delà de 240 u`:'Approche la cible et pose la charge';
+    else if(op.kind==='rdv')lines=r.w>0?`Contact en approche ${Math.round(r.w/op.wait*100)} %`:'Arrête-toi au point de rendez-vous';
+    bar=s;}
+  const h=`<b><i>${K.ic}</i> ${esc(K.n)}${op.stars?` <em>${'★'.repeat(op.stars)}</em>`:''}</b><span class="${warn}">${esc(lines)}</span>${bar!=null?`<div class="det"><i style="width:${bar}%;background:${bar>70?'var(--bad)':bar>35?'var(--yel)':'var(--good)'}"></i><small>Détection ${bar} %${abOn('camo')?' · camouflé':abOn('jam')?' · brouillé':''}</small></div>`:''}`;
+  if(opHud._h!==h){opHud._h=h;opHud.innerHTML=h;}opHud.classList.remove('hidden');}
+function abDraw(force){if(!abBox){abBox=document.createElement('div');abBox.id='abBox';document.body.appendChild(abBox);
+    abBox.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ab]');if(!b)return;e.preventDefault();e.stopPropagation();useAb(b.dataset.ab);});}
+  const pas=espOn()&&espS().pasOn;const show=espOn()&&state==='fly'&&(pLv('camo')||pLv('jam')||pas);abBox.classList.toggle('hidden',!show);if(!show)return;
+  const h=(pas?'<button class="abb pasb" data-ab="pas" aria-label="Le Pas"><i>⟁</i><small>Pas'+(TOUCH?'':' · X')+'</small></button>':'')+['camo','jam'].filter(k=>pLv(k)).map(k=>{const a=AB[k],on=abOn(k),cd=!on&&flightClock<a.cd;const v=on?Math.ceil(a.until-flightClock):cd?Math.ceil(a.cd-flightClock):0;
+    return `<button class="abb${on?' on':''}${cd?' cd':''}" data-ab="${k}" aria-label="${PROTO[k].name}"><i>${PROTO[k].ic}</i><small>${on||cd?v+' s':PROTO[k].short+(TOUCH?'':' · '+PROTO[k].key)}</small></button>`;}).join('');
+  if(force||abBox._h!==h){abBox._h=h;abBox.innerHTML=h;}}
+addEventListener('keydown',e=>{if(e.repeat||!espOn()||state!=='fly'||(e.target&&e.target.tagName==='INPUT'))return;const k=e.key.toLowerCase();if(k==='c')useAb('camo');else if(k==='j')useAb('jam');else if(k==='x')useAb('pas');});
+{const _ft=fxTick;window.fxTick=fxTick=function(dt,run){_ft(dt,run);try{opTick(dt);}catch(e){if(!window.__opErr){window.__opErr=1;console.error('op',e);}}};}
+// pilote automatique et objectif : la zone de l'opération suivie
+{const _at=autoTarget;autoTarget=function(){const t=_at();if(t)return t;const it=trackedOp();if(it&&it.op.sys===P.sys){const r=OPR[it.key];return {pos:r?r.zm.pos:new V3(...it.op.zc),zone:true};}return null;};}
+{const _ob=objective;objective=function(m){if(espOn()){
+    if(m.op&&!m.killed)return {sys:m.op.sys,st:null,label:`${OPK[m.op.kind].n} : ${m.target} (${S[m.op.sys].name})`,then:'Rapport transmis automatiquement'};
+    if(m.type==='quest'){const q=qStep();if(q&&q.op&&!espS().opOK[P.q.s])return {sys:storyOp(P.q.s).sys,st:null,label:`${OPK[q.op.kind].n} dans ${S[q.op.sys].name}`,then:`Rapport à ${stName(q.at)}`};}}
+  return _ob(m);};}
+{const _sd=shortDesc;shortDesc=function(m){if(m.op)return `${OPK[m.op.kind].n} ${'★'.repeat(m.op.stars)} · ${S[m.op.sys].name}`;return _sd(m);};
+ const _md=mDesc;mDesc=function(m){if(m.op)return `${OPK[m.op.kind].n} : ${m.target} dans ${S[m.op.sys].name}`;return _md(m);};}
+{const _st=spawnTarget;spawnTarget=function(m){if(m.op)return;return _st(m);};}
+// ---------- contrats du Cadastre sur les tableaux de missions ----------
+const OPTGT={filature:['un messager du Consortium','un cargo sans transpondeur','un courrier diplomatique','un capitaine qui vend des codes'],
+  infiltration:['un dépôt de la contrebande','un relais d\'écoute pirate','une cache du Consortium','un hangar d\'armes'],
+  extraction:['un informateur grillé','une ingénieure en fuite','un pilote abattu derrière les lignes','un comptable trop bavard'],
+  mouchard:['un convoi d\'armes','un yacht de négociant','un ravitailleur militaire','un cargo de la Fraternité'],
+  sabotage:['un relais de brouillage','une barge de munitions','un chantier clandestin','un dépôt de carburant volé'],
+  rdv:['un contact des douanes','une source au Conseil','un transfuge d\'Ostre','un indicateur de la Fraternité']};
+function opContract(stId){const sid=stSys(stId),L=pilotLvl(),near=SYS.filter(s=>known(s.id)&&dist(sid,s.id)<=2&&s.id!=='lumen'&&(typeof accOf!=='function'||accOf(s.id)<=L));const z=(pick(near)||S[sid]).id;
+  const kinds=Object.keys(OPK).filter(k=>!PROTO_FOR[k]||pLv(PROTO_FOR[k])>0||Math.random()<0.3);const kind=pick(kinds);
+  const stars=clamp(Math.max(1+Math.floor((L-1)/3)+ri(-1,1),typeof thrOf==='function'?thrOf(z)-1:1),1,5),op=opMake(kind,z,stars,{ship:pick(['caboteur','atlas','mule','titan','omnibus'])});
+  const base=[0,900,1900,3800,7200,13500][stars]*(hasR('brief')?1.25:1)*(1+dist(sid,z)*0.15);
+  return {type:'bounty',op,zsys:z,diff:stars,target:pick(OPTGT[kind]),units:0,to:stId,from:stId,reward:r10(base),time:1800+stars*300,fac:'guild',killed:false,id:MID++};}
+{const _gm=genMissions;genMissions=function(stId){const out=_gm(stId);if(espOn()&&espS().unlocked){const n=1+(Math.random()<0.5?1:0)+(hasR('brief')?1:0);for(let i=0;i<n;i++)out.push(opContract(stId));}return out;};}
+function opCardTag(m){return `<span class="tag" style="background:${hex(OPK[m.op.kind].col)};color:#0b0d13">${OPK[m.op.kind].ic} ${OPK[m.op.kind].n}</span> <span class="tag t-req">${'★'.repeat(m.op.stars)}${'☆'.repeat(5-m.op.stars)}</span>`;}
+{const _bc=boardCard;boardCard=function(m){if(!m.op)return _bc(m);const miss=opReq(m.op);
+  return `<article class="card op"><div>${gIcon('bounty')}${opCardTag(m)} <b>${esc(mDesc(m))}</b><p class="sub">Contrat du Cadastre · ${esc(S[m.op.sys].name)} · ${dist(P.sys,m.op.sys)?dist(P.sys,m.op.sys)+' saut(s)':'dans ce système'}${miss.length?` · <span class="warn">il te faut : ${esc(miss.join(', '))}</span>`:''}</p></div>
+   <div class="right"><span class="rew">+${fmt(m.reward)} cr</span><button class="btn sm" data-act="sheet" data-id="${m.id}">Voir la fiche</button></div></article>`;};
+ const _ac=activeCard;activeCard=function(m){if(!m.op)return _ac(m);const isT=tracked()===m;
+  return `<article class="card op ${isT?'trk-on':''}"><div>${gIcon('bounty')}${opCardTag(m)} <b>${esc(mDesc(m))}</b><p class="sub">Reste ${ftime(m.left)} · rapport transmis automatiquement à la réussite</p></div>
+   <div class="right"><span class="rew">${fmt(m.reward)} cr</span><div class="bb">${isT?'<span class="tag" style="background:var(--yel)">Suivie</span>':`<button class="btn sm alt" data-act="track" data-id="${m.id}">Suivre</button>`}<button class="btn sm ghost" data-act="abandon" data-id="${m.id}">Abandonner</button></div></div></article>`;};
+ const _ca=canAccept;canAccept=function(m){const w=_ca(m);if(w||!m.op)return w;const miss=opReq(m.op);return miss.length?`Il te faut : ${miss.join(', ')}`:'';};
+ const _os=openSheet;openSheet=function(id){_os(id);const m=(boards[P.at]?boards[P.at].list:[]).find(x=>x.id===id);if(!m||!m.op)return;const box=$('#sheetbox');if(!box)return;
+  const tg=box.querySelector('header .tag');if(tg)tg.outerHTML=opCardTag(m);const ul=box.querySelector('.rules');
+  if(ul)ul.innerHTML=`<li>${esc(OPHELP[m.op.kind])}</li><li>Zone d'opération dans ${esc(S[m.op.sys].name)} (marqueur coloré). Le rapport part tout seul à la réussite : pas besoin de revenir.</li>${opReq(m.op).length?`<li class="warn">Il te faut : ${esc(opReq(m.op).join(', '))}</li>`:''}<li>Prime : ${fmt(m.reward)} cr, plus ${m.op.stars} renseignement${m.op.stars>1?'s':''} pour l'arbre de recherche.</li>`;
+  const fx=box.querySelector('.facts');if(fx){const pk=PROTO_FOR[m.op.kind],j=dist(P.sys,m.op.sys),fu=j*jf(),pth=path(P.sys,m.op.sys);
+    fx.innerHTML=`<dt>Zone</dt><dd>${esc(S[m.op.sys].name)} · menace ${'★'.repeat(typeof thrOf==='function'?thrOf(m.op.sys):1)}</dd><dt>Itinéraire</dt><dd class="route">${pth.map(s=>`<span style="border-left-color:${hex(S[s].col)}">${esc(S[s].name)}</span>`).join('<i>→</i>')}</dd><dt>Sauts</dt><dd>${j} · carburant ${fu} (réservoir ${Math.round(P.fuel)})</dd><dt>Délai</dt><dd>${ftime(m.time)}</dd><dt>Prototype</dt><dd>${pk?`${esc(PROTO[pk].name)} <span class="${pLv(pk)?'okc':'warn'}">${pLv(pk)?'installé':'manquant'}</span>`:'aucun obligatoire'}</dd><dt>Prime</dt><dd class="rew">${fmt(m.reward)} cr + ${m.op.stars} renseignement${m.op.stars>1?'s':''}</dd>`;}};}
+// ---------- bureau du Cadastre et atelier : achat et recherche ----------
+function canResearch(n){const E=espS();if(E.res[n.id])return 'acquis';if(n.plv&&pilotLvl()<n.plv)return `niveau de pilote ${n.plv}`;if(n.proto&&pLv(n.proto)<n.lvl-1)return `${PROTO[n.proto].short} ${['','I','II'][n.lvl-1]} requis`;if(n.need&&!E.res[n.need])return 'aptitude précédente requise';
+  if(n.where==='sablier'&&P.sys!=='sablier')return 'à l\'Atelier Vantal (Sablier)';if(n.iris&&trust('iris')<n.iris)return `confiance d'Iris ${n.iris} requise`;
+  if(E.intel<n.cost.intel)return `${n.cost.intel} renseignements`;if(P.credits<n.cost.cr)return `${fmt(n.cost.cr)} cr`;if(E.parts<n.cost.parts)return `${n.cost.parts} pièces de prototype`;return '';}
+function labCard(){if(!espOn()||!espS().lab)return '';const here=P.sys==='prime'||P.sys==='sablier';if(!here)return '';const E=espS();
+  return `<h4>${P.sys==='sablier'?'Atelier Vantal':'Bureau du Cadastre'}</h4><div class="ctr story labcard"><span class="ct"><b>Prototypes et recherche</b><em>${E.intel} renseignements · ${E.parts} pièce${E.parts>1?'s':''}</em></span>
+   <span class="cs">${Object.keys(PROTO).map(k=>`${PROTO[k].short} ${pLv(k)?['','I','II','III'][pLv(k)]:'—'}`).join(' · ')}</span><span class="cs"><button class="btn sm" data-act="esp-lab">Ouvrir l'atelier</button></span></div>`;}
+{const _hr=hubRight;hubRight=function(){return _hr()+labCard();};}
+function labSheet(){const E=espS();const pro=Object.entries(PROTO).map(([k,p])=>{const L=pLv(k);
+    return `<div class="lab-p"><span><b>${p.ic} ${esc(p.name)}</b><small>${esc(p.desc)}</small><small>${L?`Niveau ${['','I','II','III'][L]} : ${esc(p.lv[L])}`:'Non installé'}</small></span>${L?'':pilotLvl()<PROTO_LVL[k]?`<button class="btn sm" disabled>Niveau de pilote ${PROTO_LVL[k]}</button>`:`<button class="btn sm" data-act="esp-buy" data-k="${k}" ${P.credits<p.buy||P.sys!=='prime'?'disabled':''}>${P.sys==='prime'?`Acheter · ${fmt(p.buy)} cr`:'Au bureau de Halo'}</button>`}</div>`;}).join('');
+  const tree=RTREE.map(n=>{const w=canResearch(n),own=E.res[n.id];return `<div class="lab-n${own?' own':''}"><span><b>${esc(n.name)}</b><small>${esc(n.desc)}</small><small>${n.cost.intel} rens. · ${fmt(n.cost.cr)} cr${n.cost.parts?` · ${n.cost.parts} pièce${n.cost.parts>1?'s':''}`:''}${n.where==='sablier'?' · Atelier Vantal':''}</small></span>${own?'<span class="tag" style="background:var(--good);color:#0b0d13">Acquis</span>':`<button class="btn sm" data-act="esp-res" data-k="${n.id}" ${w?'disabled':''} title="${esc(w)}">${w?esc(w):'Rechercher'}</button>`}</div>`;}).join('');
+  showSheet(`<header><span class="tag t-quest">${P.sys==='sablier'?'Atelier Vantal':'Bureau du Cadastre'}</span><h2>Prototypes et recherche</h2></header>
+   <p class="muted">${E.intel} renseignements · ${E.parts} pièce${E.parts>1?'s':''} de prototype · ${fmt(P.credits)} cr. Les renseignements viennent des opérations réussies, les pièces des sabotages et extractions difficiles.</p>
+   <h3>Prototypes</h3><div class="lab-list">${pro}</div><h3>Arbre de recherche</h3><div class="lab-list">${tree}</div><footer><span></span><button class="btn" data-act="close">Fermer</button></footer>`);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="esp-"]');if(!b||b.disabled)return;const a=b.dataset.act,k=b.dataset.k,E=espS();e.stopPropagation();
+  if(a==='esp-lab'){labSheet();return;}
+  if(a==='esp-buy'){const p=PROTO[k];if(pLv(k)||P.credits<p.buy||pilotLvl()<PROTO_LVL[k])return;P.credits-=p.buy;E.proto[k]=1;sfx.cash();toast(`${p.name} installé`,'good');logE(`Prototype acquis : ${p.name}`);labSheet();renderDock();return;}
+  if(a==='esp-res'){const n=RTREE.find(x=>x.id===k);if(!n||canResearch(n))return;E.intel-=n.cost.intel;P.credits-=n.cost.cr;E.parts-=n.cost.parts;E.res[n.id]=1;if(n.proto)E.proto[n.proto]=n.lvl;sfx.cash();toast(`Recherche terminée : ${n.name}`,'good');logE(`Recherche : ${n.name}`);labSheet();renderDock();return;}},true);
+// brouilleur : la douane scanne moins souvent pendant qu'il tourne ; signature fantôme : moins de pirates
+{const _ms=MS;MS=function(k){let v=_ms(k);if(espOn()&&k==='stealth'){if(abOn('jam'))v+=0.25;if(hasR('ghost'))v+=0.08;}return v;};window.MS=MS;}
+/* ===== p44 · CAMPAGNES : Le Dernier Colis ou « Hors des cartes » (espionnage) =====
+   Hors des cartes : le Cadastre t'a repéré à Lumen. Prologue, cinq dossiers à suivre dans l'ordre de ton choix,
+   chacun rapporte un composant du Pas. Les cinq composants assemblés ouvrent l'acte final : l'agence ou les rebelles.
+   La confiance de chaque contact décide qui t'aide et qui te trahit. */
 const CAMPS={dlc:{name:'Le Dernier Colis',desc:'Le colis d\'Ada, la dette de Marrow, le système scellé de Lumen.'},
-  dec:{name:'Le Décalage',desc:'Chaque portail décale le temps. Une course de vingt minutes, neuf ans à Néon Prime. Une sœur vieillit pendant que tu livres.'}};
+  esp:{name:'Hors des cartes',desc:'Le Cadastre t\'a repéré à Lumen. Espionnage, guerre, rebelles et trahisons. Petit vaisseau, grandes missions.'}};
 function CAMPN(){return (CAMPS[(P&&P.camp)||'dlc']||CAMPS.dlc).name;}
-function campIntroTxt(){return P&&P.camp==='dec'?['Salomé t\'attend à Station Halo.','Écouter Salomé']:['Ada t\'a laissé un message… et un colis.','Lire le message d\'Ada'];}
-const CAMP_END={livrer:'Colis livré',garder:'Colis gardé',vendre:'Colis vendu',frat:'Colis confié à la Fraternité',
-  briser:'Horloge Mère brisée',tenir:'Horloge Mère gardée',rendre:'Horloge Mère confiée à Aval',salome:'Néon Prime ralentie pour Salomé'};
+function isDLC(){return !P||!P.camp||P.camp==='dlc';}
+function campIntroTxt(){return P&&P.camp==='esp'?['Un message chiffré du Cadastre t\'attend.','Lire le message']:['Ada t\'a laissé un message… et un colis.','Lire le message d\'Ada'];}
+const CAMP_END={livrer:'Colis livré',garder:'Colis gardé',vendre:'Colis vendu',frat:'Colis confié à la Fraternité',agence:'Roy tombe, le Cadastre reste',rebelles:'La Ligue d\'Aval l\'emporte'};
+const DC_END={livrer:['Livré','Lumen a rejoint le réseau'],garder:['Gardé','tu as brûlé la clé, Lumen reste secrète'],vendre:['Vendu','Kael et le Consortium exploitent Lumen'],frat:['Confié à la Fraternité','Lumen est le refuge des pilotes sans pavillon']};
+const PAS={bous:['Boussole d\'Ostre','C'],coeur:['Cœur du Pas','S'],reg:['Régulateur d\'Aval','A'],mat:['Matrice de Lumen','L'],len:['Lentille du Voile','V']};
+const DOSS={C:'Dossier Corbeau',S:'Dossier Sablier',A:'Dossier Aval',L:'Dossier Lumen',V:'Dossier Voile'};
 (function(){
-// ---- personnages de la campagne
 Object.assign(CHARS,{
-  salome:{name:'Salomé',role:'Ta sœur · 32 ans · Station Halo',st:null,pal:{bg:'#2a0b2e',skin:'#e2b595',hair:'#3a1d14',acc:'#ff9b3d',style:1,extra:'ear'}},
-  varenne:{name:'Auguste Varenne',role:'Courtier du Comptoir des Heures',st:null,pal:{bg:'#0b1c2e',skin:'#e9c8a8',hair:'#c9c6c0',acc:'#e9c38a',style:3,extra:'visor'}},
-  iko:{name:'Iko',role:'Magasinier de Port Givre',st:null,pal:{bg:'#07264a',skin:'#b07a56',hair:'#101418',acc:'#7dffb0',style:0,extra:'goggles'}},
-  vantal:{name:'Iris Vantal',role:'Horlogère · Halte du Sablier',st:null,pal:{bg:'#171108',skin:'#d9b08c',hair:'#e8e2d8',acc:'#86c8ff',style:2,extra:'goggles'}},
-  yse:{name:'Ysé',role:'Enfant d\'Aval',st:null,pal:{bg:'#2a0a06',skin:'#9a6243',hair:'#1a0f0a',acc:'#ffd36b',style:1,extra:'mark'}}});
-const DEC_ST={salome:'prime',varenne:'prime',iko:'kest',vantal:'sablier',yse:'aval'};
-const QF2=()=>P.q?(P.q.flags||(P.q.flags={})):{};
-const dd=()=>decS(),yA=()=>dd().clk.aval-(QF2().avalT0||0);
-// la lignée d'Aval : une génération passe entre deux visites
-window.decAval=function(){const y=yA();
-  if(y<72)return {name:'Ysé',role:`${y<9?'Enfant':'Gardienne'} d'Aval · ${Math.floor(9+y)} ans`,pal:{bg:'#2a0a06',skin:'#9a6243',hair:y>45?'#d8d2ca':y>30?'#6a5a52':'#1a0f0a',acc:'#ffd36b',style:y<9?1:2,extra:'mark'},g:0,y};
-  if(y<150)return {name:'Nour',role:`Petite-fille d'Ysé · ${Math.floor(y-58)} ans`,pal:{bg:'#2a0a06',skin:'#8a5236',hair:y>120?'#cfc8c0':'#2b1a12',acc:'#ff6a3d',style:y>120?3:1,extra:'ear'},g:1,y};
-  return {name:'Ysé la Jeune',role:`Arrière-petite-fille de Nour · ${Math.floor(y-140)} ans`,pal:{bg:'#2a0a06',skin:'#a06a48',hair:'#1a0f0a',acc:'#ffd36b',style:1,extra:'mark'},g:2,y};};
-const age=()=>Math.floor(32+dd().clk.prime);
-const yrs=n=>`${Math.round(n)} an${Math.round(n)>1?'s':''}`;
-const A1='Acte I · Vingt minutes',A2='Acte II · Le cours de l\'heure',A3='Acte III · L\'Heure Mère';
-const actOf2=s=>s<=6?A1:s<=13?A2:A3;
-// vin millésimé en soute
-const aged=(g,n,a)=>(P.cargo[g]||0)>=n&&(dd().age[g]||0)>=a;
-const agedTxt=(g,n,a)=>`Il me faut ${n} ${G[g].name} d'au moins ${yrs(a)}. En soute : ${P.cargo[g]||0}, âge ${decAgeTxt(g,dd().age[g]||0)}. Achète-les, dépose-les dans un entrepôt d'un système qui file, et reviens les prendre plus tard.`;
-const QS2={
- 1:{who:'iko',at:'kest',label:'Livrer 3 Cristaux de données à Iko (Port Givre, Kestrel)',short:'3 Cristaux pour Iko',need:{data:3},
-   run:()=>dialogue([{who:'iko',text:`Des cristaux de Halo ? Tu as fait vite… Attends. Ton transpondeur affiche l'${decYearTxt('prime')} pour Néon Prime.`},
-     {who:'iko',text:`Ici, à Kestrel, il s'est passé une heure depuis ton départ. Mais le portail a toussé quand tu es passé, on l'a tous entendu sur le quai. Rentre chez toi. Vite.`}],
-     [{label:'Rentrer à Néon Prime',fn:()=>{P.credits+=900;qGo(2);}}],A1)},
- 2:{who:'salome',at:'prime',label:'Rentrer à Station Halo et retrouver Salomé',short:'Retrouver Salomé',
-   run:()=>dialogue([{who:'salome',text:`(Elle te regarde longtemps.) Tu n'as pas changé. Pas une ride. Ça fait ${yrs(dd().clk.prime)}, tu sais. Pour toi, vingt minutes.`},
-     {who:'salome',text:`J'ai tenu le comptoir comme j'ai pu. Puis le Comptoir des Heures s'est installé sur le quai d'en face. Ils achètent à Kestrel, où rien ne bouge, et revendent ici, où tout a pris ${Math.round((decInfl('prime')-1)*100)} % en ${yrs(dd().clk.prime)}. Moi, j'ai coulé.`},
-     {who:'salome',text:`Les portails ont toujours un peu décalé le temps. Depuis neuf ans, ils le décalent beaucoup. Quelqu'un les force. Ouvre l'horloge du réseau, en haut de l'écran : tu verras à quelle vitesse vit chaque système.`}],
-     [{label:'On remonte le comptoir',sub:'Ensemble, cette fois',fn:()=>{QF2().promise=1;qGo(3);}},{label:'Qui force les portails ?',ghost:true,fn:()=>{talk('salome','Je ne sais pas. Mais le Comptoir des Heures gagne de l\'or à chaque année qui passe ici. Commence par m\'aider.',[{label:'D\'accord',fn:()=>qGo(3)}],A1);}}],A1)},
- 3:{who:'salome',at:'prime',label:'Rapporter 6 Glaces de Kestrel à Salomé : là-bas le temps dort, les prix aussi',short:'6 Glaces pour Salomé',need:{ice:6},
-   run:()=>{dd().wh=true;dialogue([{who:'salome',text:`Achetées au prix d'il y a neuf ans, revendues au prix d'aujourd'hui. C'est tout le secret du Comptoir. Et maintenant, c'est aussi le nôtre.`},
-     {who:'salome',text:`Autre chose : j'ai gardé l'entrepôt du comptoir. Ce que tu y laisses vieillit au rythme du système. Ici, à Néon Prime, une journée à toi, c'est des mois pour la marchandise.`},
-     {who:'salome',text:`Le vin de Vesper se bonifie avec les années. Les vivres, eux, pourrissent. Chaque station a un entrepôt : regarde l'encadré à l'escale.`}],[{label:'Faire vieillir du vin',fn:()=>{P.credits+=600;qGo(4);}}],A1);}},
- 4:{who:'salome',at:'prime',label:'Rapporter à Salomé 4 Vins de Vesper d\'au moins 4 ans d\'âge',short:'4 Vins millésimés',
-   cond:()=>aged('wine',4,4),condTxt:()=>agedTxt('wine',4,4),
-   run:()=>{take('wine',4);P.credits+=5200;sfx.cash();dialogue([{who:'salome',text:`Un millésime de ${decAgeTxt('wine',dd().age.wine||4)}. Le collectionneur de Dock Vega en a pleuré. 5 200 cr pour toi, et le comptoir rouvre demain.`},
-     {who:'salome',text:`(Elle a ${age()} ans maintenant.) Ne pars pas trop longtemps, d'accord ? Chaque fois que tu passes ce portail, je vieillis pendant que tu fais demi-tour.`}],[{label:'Promis',fn:()=>qGo(5)}],A1);}},
- 5:{who:'varenne',at:'prime',label:'Répondre à la convocation d\'Auguste Varenne, du Comptoir des Heures (Station Halo)',short:'Voir Varenne',
-   run:()=>dialogue([{who:'varenne',text:`Vous faites commerce du temps sans licence. C'est charmant, et c'est fini. Le Comptoir détient la concession du décalage sur tout le réseau.`},
-     {who:'varenne',text:`Je vous propose mieux : travaillez pour nous. Nos convoyeurs ne vieillissent pas, et ils sont riches. Votre sœur, elle, n'a plus beaucoup d'années à perdre.`}],
-     [{label:'Refuser',sub:'Salomé apprécie',fn:()=>{QF2().refus=1;logE('Tu as refusé l\'offre de Varenne');talk('varenne','Comme vous voudrez. Le temps travaille pour moi, pas pour vous.',[{label:'Partir',fn:()=>qGo(6)}],A1);}},
-      {label:'Accepter, pour voir',sub:'Tu pourras lire ses ordres de route',ghost:true,fn:()=>{QF2().taupe=1;P.credits+=2500;logE('Tu as pris l\'argent de Varenne');talk('varenne','Excellent. Voici une avance. Nos forceuses tiennent le réseau ; ne posez pas de questions sur leur origine.',[{label:'Partir',fn:()=>qGo(6)}],A1);}}],A1)},
- 6:{who:'brann',at:'ombra',label:'Montrer une pièce de forceuse à Brann et lui fournir 3 Pièces détachées (Forge Rouille, Ombra)',short:'Brann et la forceuse',need:{parts:3},
-   run:()=>dialogue([{who:'brann',text:`Une forceuse. Ça s'accroche à l'anneau d'un portail et ça étire le temps d'un côté. (Il retourne la pièce.) Regarde ce poinçon : Atelier Vantal.`},
-     {who:'brann',text:`L'Atelier Vantal a disparu il y a trois cents ans, pour nous. Si quelqu'un sait où est passée l'horlogère, c'est Nima, au Sanctuaire Corvus. Là-bas, le temps traîne : elle se souviendra comme si c'était hier.`}],[{label:'En route pour Corvus',fn:()=>qGo(7)}],A1)},
- 7:{who:'nima',at:'corvus',lvl:3,label:'Interroger Nima sur l\'Atelier Vantal (Sanctuaire Corvus)',short:'Nima et l\'Atelier Vantal',need:{relic:1},
-   run:()=>dialogue([{who:'nima',text:`Tu m'apportes une relique… comme la dernière fois. Pour moi, c'était il y a quelques semaines. Pour la galaxie, des années.`},
-     {who:'nima',text:`Iris Vantal a fui là où le temps ne bouge presque plus. Un système derrière Vesper : le Sablier. Une semaine là-bas, un an ailleurs. Voici les coordonnées du portail.`}],
-     [{label:'Rejoindre le Sablier',fn:()=>{discover('sablier','coordonnées de Nima');qGo(8);}}],A2)},
- 8:{who:'vantal',at:'sablier',label:'Trouver Iris Vantal à la Halte du Sablier',short:'Iris Vantal',
-   run:()=>dialogue([{who:'vantal',text:`Un visiteur. Pour moi, la dernière fois, c'était le mois dernier. Pour vous, trois siècles. (Elle range ses loupes.) Oui, j'ai construit les forceuses.`},
-     {who:'vantal',text:`Je les ai construites pour Aval. Une colonie mourante, de l'autre côté du réseau. Je voulais leur donner du temps pour guérir, un siècle en quelques mois. Le Comptoir les a volées.`},
-     {who:'vantal',text:`Maintenant Aval travaille pour eux. Une génération d'ouvriers entre deux cargos, des outils et des tissus pour presque rien. Allez-y. Apportez des médicaments : ils en manquent toujours.`}],
-     [{label:'Partir pour Aval',sub:'6 Médicaments à prévoir',fn:()=>{discover('aval','carte d\'Iris Vantal');qGo(9);}}],A2)},
- 9:{who:'yse',at:'aval',label:'Apporter 6 Médicaments à Aval',short:'6 Médicaments pour Aval',need:{med:6},
-   run:()=>{QF2().avalT0=dd().clk.aval-0.01;decNpc();dialogue([{who:'yse',text:`Un vaisseau des Anciens ! Grand-mère disait qu'ils viennent du temps lent. (Elle serre la caisse.) Merci. Mon frère tousse depuis l'hiver.`},
-     {who:'yse',text:`Tu reviendras ? Grand-mère dit que les visiteurs reviennent toujours trop tard. Moi, je t'attendrai.`}],[{label:'Je reviendrai vite',fn:()=>{P.cargo.tools=(P.cargo.tools||0)+Math.min(4,Math.max(0,freeCargo()));qGo(10);}}],A2);}},
- 10:{who:'yse',at:'aval',label:'Revenir à Aval avec 8 Médicaments et 6 Pièces détachées',short:'Revenir à Aval',need:{med:8,parts:6},
-   run:()=>{const a=decAval(),y=Math.round(yA());dialogue(a.g===0?[{who:'yse',text:`Tu n'as pas changé du tout. Moi, j'ai ${Math.floor(9+yA())} ans. Ça fait ${yrs(y)} que tu es parti. J'ai gardé ta caisse vide, elle est au musée.`},
-       {who:'yse',text:`Le Comptoir envoie une barge tous les cinq ans. Elle prend tout et paie en promesses. La prochaine est là, au-dessus de nos têtes : l'Échéance. Si tu la chasses, Aval respirera.`}]
-     :[{who:'yse',text:`Je suis ${a.name}. Grand-mère Ysé t'a attendu toute sa vie. Elle est morte il y a ${yrs(y-72)}, en regardant le portail. Elle m'a laissé ton nom.`},
-       {who:'yse',text:`Le Comptoir envoie une barge tous les cinq ans. Elle prend tout. La prochaine, l'Échéance, est en orbite. Si tu la chasses, Aval respirera.`}],
-     [{label:'Chasser l\'Échéance',fn:()=>qGo(11)}],A2);}},
- 11:{label:'Abattre la barge du Comptoir, l\'Échéance (Aval)',mission:()=>({type:'bounty',zsys:'aval',diff:2,esc:1,target:'la barge Échéance',to:'aval',reward:3500,killed:false,units:0}),
-   done:()=>{radio('yse','La barge est tombée ! Toute la cité est sur les toits. Tu es une légende, maintenant.','Cité d\'Aval');
-     decSend('prime','salome',`Varenne est furieux. Il a fait saisir le comptoir pour « dette de temps ». Reviens vite. Je t'en prie.`,'prime');qGo(12);}},
- 12:{who:'salome',at:'prime',label:'Racheter le comptoir de Salomé à Varenne (Station Halo)',short:'Sauver le comptoir',
-   run:()=>{const ch=[{label:'Payer 12 000 cr',dis:P.credits<12000,sub:P.credits<12000?`Tu as ${fmt(P.credits)} cr`:'Varenne encaisse, et sourit',fn:()=>{P.credits-=12000;sfx.cash();logE('Comptoir de Salomé racheté');qGo(13);}},
-       {label:'Payer en 6 Vins de 10 ans',dis:!aged('wine',6,10),sub:aged('wine',6,10)?'Il ne peut pas refuser un tel millésime':`Il faut 6 Vins d'au moins 10 ans (en soute : ${P.cargo.wine||0}, ${decAgeTxt('wine',dd().age.wine||0)})`,fn:()=>{take('wine',6);logE('Comptoir racheté avec des millésimes');qGo(13);}}];
-     if(QF2().taupe)ch.push({label:'Montrer ses ordres de route',sub:'Tu as lu ses papiers en travaillant pour lui',ghost:true,fn:()=>{logE('Varenne recule devant ses propres ordres');talk('varenne','… Gardez votre comptoir. Et gardez le silence.',[{label:'Pour l\'instant',fn:()=>qGo(13)}],A2);}});
-     dialogue([{who:'salome',text:`(Elle a ${age()} ans. Ses mains tremblent un peu.) Tu as chassé leur barge. Toute la station en parle. Et Varenne me fait payer.`},
-       {who:'varenne',text:`Dette de temps : l'entrepôt a vieilli sur notre concession. 12 000 cr, ou le comptoir est à nous. Les règles du réseau.`}],ch,A2);}},
- 13:{who:'vantal',at:'sablier',label:'Demander à Iris Vantal comment arrêter les forceuses (Halte du Sablier)',short:'Le plan d\'Iris',
-   run:()=>dialogue([{who:'vantal',text:`Toutes les forceuses obéissent à l'Horloge Mère, accrochée au portail de Néon Prime. Pour l'ouvrir, il faut une contre-clé.`},
-     {who:'vantal',text:`La fabriquer demande quarante ans de calculs et d'usinage. Personne n'a quarante ans. Sauf Aval. (Elle sourit.) Apportez-leur mes plans et ces matériaux, puis partez. Revenez quand ils auront fini.`}],
-     [{label:'Porter les plans à Aval',sub:'Prévoir 4 Alliages et 4 Puces',fn:()=>qGo(14)}],A2)},
- 14:{who:'yse',at:'aval',label:'Confier les plans de la contre-clé à Aval, avec 4 Alliages et 4 Puces',short:'Les plans pour Aval',need:{alloy:4,chip:4},
-   run:()=>{QF2().plansT=dd().clk.aval;const a=decAval();dialogue([{who:'yse',text:`Quarante ans de travail ? Nous avons l'habitude. Pars. Va vivre ta journée. Nous, nous vivrons nos vies.`}],
-     [{label:'Partir et laisser le temps faire',fn:()=>qGo(15)}],A3);}},
- 15:{who:'yse',at:'aval',label:'Laisser passer 40 ans à Aval, puis revenir chercher la contre-clé',short:'Attendre la contre-clé',
-   cond:()=>dd().clk.aval-(QF2().plansT||0)>=40,condTxt:()=>`La contre-clé n'est pas finie. Il s'est passé ${yrs(dd().clk.aval-(QF2().plansT||0))} ici depuis les plans, il en faut 40. Va voler ailleurs : ici, chaque jour de bord vaut plus de trois ans.`,
-   run:()=>{const a=decAval();dialogue([{who:'yse',text:`Elle est prête. Des générations d'ouvriers l'ont limée. On a gravé leurs noms sur la tranche, il y en a quatre cent douze.`},
-     a.g===0?{who:'yse',text:`(Ses mains sont devenues celles d'une vieille femme.) Je t'ai attendu deux fois, maintenant. Ne reviens pas trop tard pour ceux qui t'attendent dans le temps rapide. Ta sœur, par exemple.`}
-     :{who:'yse',text:`Une dernière chose. Grand-mère Ysé a laissé une lettre pour toi : « Ne reviens pas trop tard pour ceux qui t'attendent dans le temps rapide. » Je crois qu'elle parlait de ta sœur.`}],
-     [{label:'Prendre la contre-clé',fn:()=>{QF2().key=1;logE('Contre-clé reçue des mains d\'Aval');decSend('prime','salome',`Je t'ai vue passer au radar. J'ai ${age()} ans. Le Comptoir a posé son grand vaisseau devant l'Horloge Mère. Fais attention à toi.`,'prime');qGo(16);}}],A3);}},
- 16:{label:'Abattre l\'Échéancier, le vaisseau amiral de Varenne (Néon Prime)',mission:()=>({type:'bounty',zsys:'prime',diff:4,esc:2,target:'Auguste Varenne · l\'Échéancier',to:'prime',reward:15000,killed:false,units:0}),
-   done:()=>{radio('varenne','Vous ne comprenez pas… Sans l\'Horloge, le réseau perd son avance. Vous allez ruiner tout le monde, et d\'abord vous.','Capsule de l\'Échéancier');qGo(17);}},
- 17:{who:'salome',at:'prime',label:'Décider du sort de l\'Horloge Mère avec Salomé (Station Halo)',short:'L\'Heure Mère',
-   run:()=>{const ch=[{label:'Briser l\'Horloge Mère',sub:'Tous les systèmes retrouvent presque le même rythme',fn:()=>questEnd('briser')},
-       {label:'Ralentir Néon Prime',sub:'Salomé vivra à ton rythme, le reste du réseau garde ses vitesses',fn:()=>questEnd('salome')},
-       {label:'Confier l\'Horloge à Aval',sub:'Ceux qui ont payé le décalage décident de son sort',fn:()=>questEnd('rendre')},
-       {label:'Garder l\'Horloge pour toi',sub:'Tu deviens le nouveau Comptoir des Heures',ghost:true,fn:()=>questEnd('tenir')}];
-     dialogue([{who:'salome',text:`(Elle a ${age()} ans. Elle s'assoit avec précaution.) Tu as pris une journée, je crois. Pour moi, c'était une vie entière. Une belle, tu sais. Je ne t'en veux pas.`},
-       {who:'salome',text:`La contre-clé ouvre l'Horloge. Avec elle, tu peux tout arrêter, ou garder la main. Le Comptoir faisait fortune avec. Toi, qu'est-ce que tu en fais ?`}],ch,A3);}},
-};
-// ---- fins
-function endDec(end){decNpc();P.q.done=true;P.q.ending=end;P.missions=P.missions.filter(m=>m.type!=='quest'&&!m.qs);bump('quest');gainXp(240);const d=dd();let ep;
-  if(end==='briser'){for(const s of SYS)d.k[s.id]=0.08;P.credits+=6000;
-    ep=[{who:'salome',text:`Le portail s'est tu. Plus de toux, plus de saut d'années. Demain, quand tu partiras livrer, je serai là au retour. À peine plus vieille.`},
-      {who:'vantal',text:`(Courrier du Sablier.) Les forceuses dorment. Aval vivra désormais à la même vitesse que tout le monde. Ses enfants auront le temps de vous connaître.`}];}
-  else if(end==='salome'){d.k.prime=0.01;
-    ep=[{who:'salome',text:`Néon Prime a ralenti. Les horloges du quai avancent à ton pas. On dirait que la station retient son souffle quand tu pars.`},
-      {who:'salome',text:`Le reste du réseau file toujours. Aval vieillira encore entre deux visites. C'est égoïste, peut-être. Mais j'avais envie de te voir encore un peu.`}];}
-  else if(end==='rendre'){d.k.aval=0.02;P.credits+=4000;const a=decAval();
-    ep=[{who:'yse',text:`Nous avons voté. Aval ralentit. Pour la première fois, mes enfants grandiront assez lentement pour te connaître.`},
-      {who:'salome',text:`Tu as donné la clé à ceux qui avaient payé le prix. Ada aurait fait pareil, je crois. Moi aussi.`}];}
-  else{P.credits+=50000;addFrep('guild',8);
-    ep=[{who:'varenne',text:`(Depuis sa cellule.) Félicitations. Vous voilà Comptoir des Heures. Vous verrez : on s'habitue vite à vendre la vie des autres.`},
-      {who:'salome',text:`50 000 cr. Et le droit de régler les horloges du réseau. Je te connais mal, finalement. (Elle détourne les yeux.)`}];}
-  sfx.cash();logE(`Le Décalage : fin « ${CAMP_END[end]} »`);checkAch();
-  dialogue(ep,[{label:'Fin de la campagne · la partie continue',fn:()=>{if(state==='docked')renderDock();}}],'Épilogue');}
-// ---- bascule d'une campagne à l'autre
+  mado:{name:'Mado Ferrière',role:'Officier traitant du Cadastre',st:null,pal:{bg:'#14151b',skin:'#e0b896',hair:'#2a1a14',acc:'#86c8ff',style:1,extra:'ear'}},
+  roy:{name:'Directeur Anselme Roy',role:'Chef du Cadastre',st:null,pal:{bg:'#0b1c2e',skin:'#e9c8a8',hair:'#c9c6c0',acc:'#e9c38a',style:3,extra:'visor'}},
+  iris:{name:'Iris Vantal',role:'Horlogère · Atelier Vantal',st:null,pal:{bg:'#171108',skin:'#d9b08c',hair:'#e8e2d8',acc:'#86c8ff',style:2,extra:'goggles'}},
+  nour:{name:'Nour',role:'Ligue d\'Aval',st:null,pal:{bg:'#2a0a06',skin:'#8a5236',hair:'#2b1a12',acc:'#ff6a3d',style:1,extra:'mark'}},
+  holm:{name:'Capitaine Dray Holm',role:'Officier de la marine d\'Ostre · prisonnier',st:null,pal:{bg:'#101a14',skin:'#c89a70',hair:'#3a3a3a',acc:'#7dffb0',style:0,extra:'scar'}}});
+const E=()=>espS(),F=()=>P.q.flags||(P.q.flags={});
+const dc=()=>E().dc||'livrer';
+const lumenWho=()=>dc()==='vendre'?'kael':'sera';
+const T1={P:'Prologue · La convocation',C:DOSS.C,S:DOSS.S,A:DOSS.A,L:DOSS.L,V:DOSS.V,F:'Acte final · Le Pas'};
+const actOf3=s=>T1[String(s)[0]]||'Hors des cartes';
+const pasN=()=>Object.keys(PAS).filter(k=>E().pas&&E().pas[k]).length;
+function give(k){const e=E();e.pas=e.pas||{};if(e.pas[k])return;e.pas[k]=1;sfx.ok();toast(`Composant du Pas obtenu : ${PAS[k][0]} (${pasN()}/5)`,'good');logE(`Composant du Pas : ${PAS[k][0]}`);gainXp(80);}
+// ---------- fil des dossiers ----------
+function espOpenThreads(){const e=E();e.thr={C:'C1',S:'S1',A:'A1',L:'L1',V:'V1'};e.unlocked=true;e.lab=true;discover('sablier','coordonnées du Cadastre');qGo('C1');}
+function espNext(t,nx){const e=E();if(nx){e.thr[t]=nx;qGo(nx);return;}e.thr[t]=null;e.done[t]=1;toast(`${T1[t]} bouclé`,'good');
+  const open=Object.keys(e.thr).filter(k=>e.thr[k]);if(open.length)qGo(e.thr[open[0]]);else qGo('F0');}
+window.espNext=espNext;
+// ---------- étapes ----------
+const QS3={
+ P1:{who:'mado',at:'prime',label:'Répondre à la convocation du Cadastre (Station Halo)',short:'La convocation',
+   run:()=>dialogue([{who:'mado',text:`Mado Ferrière, Cadastre. Officiellement, nous tenons les cartes du réseau. Officieusement, nous surveillons ceux qui en sortent. Toi, tu es allé jusqu'à Lumen.`},
+     {who:'mado',text:{livrer:`Tu as ouvert Lumen au réseau. Le Conseil t'en est reconnaissant. Moi, je me demande comment un simple coursier trouve un système scellé depuis quarante ans.`,garder:`Tu as brûlé la clé de Lumen. Le Conseil l'ignore. Moi non. Et je trouve ça très intéressant.`,vendre:`Tu as vendu la clé de Lumen à Kael. Le Consortium en a fait une mine. Ça ne me dérange pas : j'aime les gens qui savent négocier.`,frat:`Tu as confié Lumen à la Fraternité du Vide. Des hors-la-loi. Le Conseil te déteste, et c'est précisément pour ça que tu m'intéresses.`}[dc()]},
+     {who:'mado',text:`Une épreuve, d'abord. Un contact t'attend dans le système. Rejoins le point de rendez-vous, arrête-toi et attends-le, sans te faire voir des drones de surveillance.`}],
+     [{label:'Accepter l\'épreuve',fn:()=>qGo('P2')}],actOf3('P1'))},
+ P2:{who:'mado',at:'prime',label:'Rendez-vous secret avec le contact du Cadastre (Néon Prime)',short:'Le rendez-vous',op:{kind:'rdv',sys:'prime',stars:1},
+   run:()=>{const e=E();e.lab=true;e.proto.grap=Math.max(1,e.proto.grap||0);trustAdd('mado',5,'épreuve réussie');
+     dialogue([{who:'mado',text:`Propre. Le contact t'a remis une puce : les coordonnées d'une épave, au large du Port Abysse. Thalassa a été attaquée cette nuit. Le Conseil accuse la Confédération d'Ostre.`},
+       {who:'mado',text:`Il y a un survivant dans une capsule, un officier d'Ostre. Ramène-le vivant. Prends ce grappin magnétique, c'est un prototype de la maison. Le bureau du Cadastre, ici, en vend d'autres.`}],
+       [{label:'Partir pour Thalassa',sub:'Prototype reçu : Grappin magnétique',fn:()=>qGo('P3')}],actOf3('P2'));}},
+ P3:{who:'holm',at:'thal',label:'Extraire le survivant d\'Ostre au large du Port Abysse (Thalassa)',short:'Le survivant',op:{kind:'extraction',sys:'thal',stars:1},
+   run:()=>{CHARS.holm.st='thal';E().holmMet=1;dialogue([{who:'holm',text:`Capitaine Dray Holm, marine d'Ostre. (Il tousse.) Merci pour la capsule. Écoutez-moi bien : Ostre n'a pas attaqué Thalassa. Ma frégate est arrivée après l'attaque, et on nous a tiré dessus.`},
+     {who:'holm',text:`Les vaisseaux qui ont bombardé le port portaient nos couleurs. Aucun n'était à nous. Je ne sais pas qui vous êtes, mais je vous demande de me croire.`}],
+     [{label:'Le croire',sub:'Holm s\'en souviendra',fn:()=>{trustAdd('holm',15,'tu l\'as cru');qGo('P4');}},{label:'Le livrer au Cadastre sans discuter',sub:'Le Directeur appréciera',ghost:true,fn:()=>{trustAdd('holm',-10,'tu l\'as livré');trustAdd('roy',6,'prisonnier livré');qGo('P4');}}],actOf3('P3'));}},
+ P4:{who:'roy',at:'prime',label:'Être reçu par le Directeur Roy (Station Halo)',short:'Le Directeur',
+   run:()=>dialogue([{who:'roy',text:`Anselme Roy. Je dirige le Cadastre. Vous avez sauvé un officier ennemi : c'est généreux, et c'est utile. Nous sommes en guerre. Ostre frappe nos ports, et le Conseil hésite.`},
+     {who:'roy',text:`Il nous faut le Pas : un moteur qui saute sans portail. Iris Vantal en a dessiné le cœur, mais il lui manque quatre autres composants, éparpillés dans le réseau. Celui qui les réunit change la guerre.`},
+     {who:'roy',text:`Cinq dossiers, cinq composants : Corbeau, Sablier, Aval, Lumen, Voile. Traitez-les dans l'ordre que vous voulez. Le bureau vous vend nos prototypes, et nos contrats paient selon le danger. Gagnez vos galons : certaines zones ne s'ouvrent qu'aux pilotes confirmés.`}],
+     [{label:'Je suis votre agent',fn:()=>{trustAdd('roy',6,'tu t\'engages');espOpenThreads();}},{label:'Je veux être payé d\'avance',sub:'+3 000 cr',ghost:true,fn:()=>{P.credits+=3000;sfx.cash();trustAdd('roy',-6,'mercenaire');espOpenThreads();}}],actOf3('P4'))},
+ // ----- Dossier Corbeau : qui a attaqué Thalassa ? -----
+ C1:{who:'mado',at:'prime',lvl:2,label:'Filer le courrier gris du Directeur (Néon Prime)',short:'Le courrier gris',op:{kind:'filature',sys:'prime',stars:1,ship:'kestra'},
+   run:()=>dialogue([{who:'mado',text:`Tu l'as suivi jusqu'au bout ? Il a rejoint un cargo sans immatriculation… repeint aux couleurs d'Ostre. Ici, au cœur de Néon Prime.`},
+     {who:'mado',text:`Je ne dis rien. Je constate. Ce cargo part pour Ombra. À qui veux-tu rapporter ce que tu as vu ?`}],
+     [{label:'Au Directeur Roy',sub:'C\'est la procédure',fn:()=>{trustAdd('roy',8,'rapport transmis');trustAdd('mado',-6,'tu es passé par-dessus elle');espNext('C','C2');}},
+      {label:'Ça reste entre nous',sub:'Mado appréciera',fn:()=>{trustAdd('mado',10,'tu lui fais confiance');espNext('C','C2');}}],actOf3('C1'))},
+ C2:{who:'brann',at:'ombra',lvl:3,label:'Poser un mouchard sur le cargo « d\'Ostre » (Ombra)',short:'Le mouchard',op:{kind:'mouchard',sys:'ombra',stars:2,ship:'titan'},
+   run:()=>dialogue([{who:'brann',text:`Le Cadastre, maintenant ? Ada aurait ri. Bon, ton enregistrement : je l'ai nettoyé.`},
+     {who:'brann',text:`Des ordres de tir sur Thalassa. Signés d'un code du Cadastre, pas d'Ostre. Celui qui a attaqué le port, c'est ton propre service.`}],
+     [{label:'Garder une copie',sub:'Une preuve à sortir au bon moment',fn:()=>{E().ev.ordres=1;logE('Preuve : ordres de tir du Cadastre');espNext('C','C3');}}],actOf3('C2'))},
+ C3:{who:'holm',at:'thal',lvl:4,label:'Confronter Dray Holm à l\'enregistrement (Port Abysse)',short:'Holm',
+   run:()=>{const t=trust('holm');dialogue([{who:'holm',text:t>=30?`Je vous l'avais dit. Ces ordres… je reconnais le style. Le vaisseau amiral du Cadastre, le Méridien, croise souvent sous de faux pavillons.`:`Pourquoi je vous aiderais ? (Il lit quand même.) … Le Méridien. Le vaisseau amiral du Cadastre. Voilà votre agresseur.`},
+     {who:'holm',text:`Prenez ceci. La boussole de ma frégate : elle trouve les étoiles sans portail. C'est un des composants que votre Directeur cherche. Gardez-la loin de lui.`}],
+     [{label:'Je te sortirai de là',sub:'Promesse à Holm · Boussole d\'Ostre',fn:()=>{give('bous');trustAdd('holm',10,'promesse');E().ev.holm=1;espNext('C',null);}},{label:'Prendre la boussole',sub:'Boussole d\'Ostre',ghost:true,fn:()=>{give('bous');trustAdd('holm',-5);espNext('C',null);}}],actOf3('C3'));}},
+ // ----- Dossier Sablier : Iris et le cœur du Pas -----
+ S1:{who:'iris',at:'sablier',lvl:3,label:'Rencontrer Iris Vantal à la Halte du Sablier',short:'Iris Vantal',
+   run:()=>dialogue([{who:'iris',text:`Le Cadastre m'envoie un coursier ? Bien. Les militaires font fondre mes prototypes. Le Pas, c'est de l'horlogerie : on ne le force pas.`},
+     {who:'iris',text:`Mes plans disparaissent. Quelqu'un les copie dans une cache de Vesper. Va les reprendre sans te faire voir. Et passe à l'atelier : ici, je peux pousser tes prototypes plus loin qu'au bureau de Halo.`}],
+     [{label:'J\'y vais',fn:()=>{trustAdd('iris',5);espNext('S','S2');}}],actOf3('S1'))},
+ S2:{who:'iris',at:'sablier',lvl:4,label:'Infiltrer la cache de Vesper et reprendre les plans d\'Iris',short:'La cache de Vesper',op:{kind:'infiltration',sys:'vesper',stars:2},
+   run:()=>{E().parts+=2;dialogue([{who:'iris',text:`Mes plans. Et deux pièces de prototype en prime : ils avaient commencé à copier.`},
+     {who:'iris',text:`Les copies partent vers un laboratoire clandestin près de Corvus. Il faut le faire sauter. Tu as des charges ? Le bureau en vend, et je peux les améliorer.`}],
+     [{label:'Faire sauter le laboratoire',sub:'+2 pièces de prototype',fn:()=>{trustAdd('iris',8,'plans rendus');espNext('S','S3');}}],actOf3('S2'));}},
+ S3:{who:'iris',at:'sablier',lvl:5,label:'Saboter le laboratoire clandestin (Corvus)',short:'Le laboratoire',op:{kind:'sabotage',sys:'corvus',stars:3,ship:'mastodonte'},
+   run:()=>dialogue([{who:'iris',text:`C'est fini ? (Elle pose ses loupes.) Je dois te dire quelque chose. Ces copies, ce n'est pas un vol. J'ai vendu mes plans moi-même. Au Directeur Roy.`},
+     {who:'iris',text:`Il voulait deux Pas : un pour le Conseil, un pour lui. Voici le cœur, le seul qui marche vraiment. Garde-le. Et dis-moi : tu vas parler à Mado ?`}],
+     [{label:'Garder son secret',sub:'Cœur du Pas · Iris te le rendra',fn:()=>{give('coeur');trustAdd('iris',15,'secret gardé');E().ev.irisRoy=1;espNext('S',null);}},
+      {label:'Le rapporter à Mado',sub:'Cœur du Pas',ghost:true,fn:()=>{give('coeur');trustAdd('iris',-15,'secret révélé');trustAdd('mado',8,'tu l\'informes');E().ev.irisRoy=1;espNext('S',null);}}],actOf3('S3'))},
+ // ----- Dossier Aval : la Ligue -----
+ A1:{who:'lys',at:'ombra_1',lvl:4,label:'Rendez-vous secret avec un contact de la Ligue (Ombra)',short:'Le contact de la Ligue',op:{kind:'rdv',sys:'ombra',stars:2},
+   run:()=>dialogue([{who:'lys',text:dc()==='frat'?`Le pilote qui nous a donné Lumen. La Fraternité ne l'oublie pas. Le contact, c'était nous : la Ligue d'Aval passe par nos réseaux.`:`Le contact, c'était nous. La Fraternité fait passer les messages de la Ligue d'Aval, contre un prix raisonnable.`},
+     {who:'lys',text:`Aval est sous blocus du Cadastre depuis un an. La Ligue veut te parler, mais il faudra passer leurs patrouilles. Voici le chemin.`}],
+     [{label:'Rejoindre Aval',fn:()=>{discover('aval','chemin de la Fraternité');espNext('A','A2');}}],actOf3('A1'))},
+ A2:{who:'nour',at:'aval',lvl:5,label:'Passer le blocus du Cadastre autour de la Cité d\'Aval',short:'Le blocus d\'Aval',op:{kind:'infiltration',sys:'aval',stars:3},
+   run:()=>{CHARS.nour.st='aval';E().nourMet=1;dialogue([{who:'nour',text:`Un agent du Cadastre qui passe le blocus du Cadastre. Tu as le sens de l'humour. Je suis Nour. Ici, on construit des vaisseaux pour le Conseil, sous la menace.`},
+     {who:'nour',text:`Viens voir nos chantiers, et tu comprendras ce que tu sers. Ou repars, et dis-leur ce que tu veux.`}],
+     [{label:'Voir les chantiers',fn:()=>{trustAdd('nour',12,'tu es venu');espNext('A','A3');}},{label:'Je suis là pour le Cadastre',ghost:true,fn:()=>{trustAdd('nour',-5);trustAdd('roy',4);espNext('A','A3');}}],actOf3('A2'));}},
+ A3:{who:'nour',at:'aval',lvl:6,label:'Saboter le chantier secret du Cadastre (Aval)',short:'Le chantier',op:{kind:'sabotage',sys:'aval',stars:3,ship:'leviathan'},
+   run:()=>{E().aval=2;dialogue([{who:'nour',text:`Tu as vu ce qui a brûlé ? Des frégates peintes aux couleurs d'Ostre, construites ici par nos ouvriers. C'est avec elles que le Cadastre a bombardé Thalassa.`},
+     {who:'nour',text:`Nos forgerons ont sauvé ça des flammes : le régulateur que le Cadastre nous faisait usiner pour le Pas. Il est à toi. Alors, coursier : de quel côté es-tu ?`}],
+     [{label:'Rejoindre la Ligue en secret',sub:'Régulateur d\'Aval · Nour comptera sur toi',fn:()=>{give('reg');trustAdd('nour',20,'tu rejoins la Ligue');F().ligue=1;espNext('A',null);}},
+      {label:'Rester neutre pour l\'instant',sub:'Régulateur d\'Aval',fn:()=>{give('reg');trustAdd('nour',5);espNext('A',null);}},
+      {label:'Prévenir Mado',sub:'Régulateur d\'Aval',ghost:true,fn:()=>{give('reg');trustAdd('mado',8,'tu l\'informes');trustAdd('nour',-12,'tu as parlé');espNext('A',null);}}],actOf3('A3'));}},
+ // ----- Dossier Lumen : la matrice -----
+ L1:{who:lumenWho(),at:'lumen',lvl:6,label:'Retourner à Lumen chercher la Matrice',short:'Retour à Lumen',
+   run:()=>{const w=lumenWho();dialogue(w==='kael'?[{who:'kael',text:`Le coursier qui m'a vendu Lumen. Le Cadastre vous envoie ? La Matrice du vieux portail est dans ma mine. Elle part demain pour Corvus, à bord d'un de mes cargos.`},{who:'kael',text:`Je ne vous la donnerai pas. Mais si elle disparaissait en route… je n'aurais rien vu, contre un geste. Disons que vous me devrez un service.`}]
+       :[{who:'sera',text:`Tu reviens. ${dc()==='garder'?'Personne n\'est venu ici depuis que tu as brûlé la clé. ':''}La Matrice, le cœur de notre ancien portail, a été volée le mois dernier. Le Consortium la transporte vers Corvus.`},{who:'sera',text:`Pose un mouchard sur leur cargo pour connaître sa route, puis reprends la Matrice avant qu'elle disparaisse dans leurs coffres.`}],
+       [{label:'Suivre la Matrice',fn:()=>espNext('L','L2')}],actOf3('L1'));}},
+ L2:{who:lumenWho(),at:'lumen',lvl:6,label:'Poser un mouchard sur le cargo qui emporte la Matrice (Corvus)',short:'Le cargo de la Matrice',op:{kind:'mouchard',sys:'corvus',stars:3,ship:'atlas'},
+   run:()=>dialogue([{who:lumenWho(),text:`Leur route est claire : ils larguent la Matrice dans une capsule au-dessus de Lumen, pour la récupérer sans passer de douane. Va la chercher avant eux. Ils viendront armés.`}],
+     [{label:'Récupérer la capsule',fn:()=>espNext('L','L3')}],actOf3('L2'))},
+ L3:{who:lumenWho(),at:'lumen',lvl:7,label:'Arrimer la capsule de la Matrice au-dessus de Lumen',short:'La Matrice',op:{kind:'extraction',sys:'lumen',stars:3},
+   run:()=>dialogue([{who:lumenWho(),text:lumenWho()==='kael'?`Vous l'avez. Je n'ai rien vu, comme promis. Souvenez-vous que vous me devez un service, coursier.`:`La Matrice de Lumen. Elle a ouvert notre portail pendant cent ans. Si elle peut fermer cette guerre, prends-la.`}],
+     [{label:'Prendre la Matrice',sub:'Matrice de Lumen',fn:()=>{give('mat');if(lumenWho()==='kael')F().kaelDette=1;espNext('L',null);}}],actOf3('L3'))},
+ // ----- Dossier Voile : le marché noir des prototypes -----
+ V1:{who:'rook',at:'corvus_1',lvl:6,label:'Interroger Rook, le receleur du Camp des Fouilles (Corvus)',short:'Rook',
+   run:()=>dialogue([{who:'rook',text:`Une lentille de Pas ? J'en ai vu passer une. Elle n'est plus chez moi : un passeur l'a emportée vers le Voile, la poche de nébuleuse que personne ne cartographie.`},
+     {who:'rook',text:`Le passeur repart cette nuit. Suis-le sans te faire voir, il te mènera à son dépôt. Et ne dis à personne que l'idée vient de moi.`}],
+     [{label:'Filer le passeur',fn:()=>{espNext('V','V2');}}],actOf3('V1'))},
+ V2:{who:'rook',at:'corvus_1',lvl:6,label:'Filer le passeur de Rook (Corvus)',short:'Le passeur',op:{kind:'filature',sys:'corvus',stars:3,ship:'rasoir'},
+   run:()=>dialogue([{who:'rook',text:`Il a sauté vers le Voile, et il t'a laissé ses coordonnées sans le savoir. Son dépôt est gardé par la Fraternité. Entre, prends la lentille, ressors. Simple, non ?`}],
+     [{label:'Entrer dans le Voile',fn:()=>{discover('veil','route du passeur');espNext('V','V3');}}],actOf3('V2'))},
+ V3:{who:'rook',at:'corvus_1',lvl:7,label:'Infiltrer le dépôt de la Fraternité dans le Voile',short:'Le dépôt du Voile',op:{kind:'infiltration',sys:'veil',stars:4},
+   run:()=>dialogue([{who:'rook',text:`La Lentille du Voile. (Il siffle.) Le Directeur Roy en offrait une fortune. Garde-la, ce sera ma bonne action de l'année.`}],
+     [{label:'Prendre la lentille',sub:'Lentille du Voile',fn:()=>{give('len');espNext('V',null);}}],actOf3('V3'))},
+ // ----- Acte final -----
+ F0:{who:'iris',at:'sablier',lvl:8,label:'Réunir les 5 composants du Pas et les apporter à Iris (Halte du Sablier)',short:'Assembler le Pas',
+   cond:()=>pasN()>=5,condTxt:()=>`Il me manque des composants : tu en as ${pasN()} sur 5 (${Object.keys(PAS).filter(k=>!(E().pas||{})[k]).map(k=>PAS[k][0]).join(', ')}).`,
+   run:()=>{E().pasOn=true;dialogue([{who:'iris',text:`Les cinq. La boussole, le cœur, le régulateur, la matrice, la lentille. (Elle travaille longtemps, sans un mot.) Voilà. Le Pas est monté sur ton vaisseau.`},
+     {who:'iris',text:`Tu peux sauter vers n'importe quel système que tu connais, sans portail. Ça boit du carburant, et il faut le laisser refroidir entre deux sauts. Va voir Mado : Roy sait déjà que tu l'as.`}],
+     [{label:'Rejoindre Mado',sub:'Le Pas est installé : bouton « Pas » en vol',fn:()=>{trustAdd('iris',5);qGo('F1');}}],actOf3('F0'));}},
+ F1:{who:'mado',at:'prime',lvl:8,label:'Retrouver Mado à Station Halo : tout se joue maintenant',short:'L\'heure du choix',
+   run:()=>{const m=trust('mado'),ch=[];
+     const pages=m>=55?[{who:'mado',text:`Tu as tout vu : les ordres, les frégates, les plans vendus. Je vais te dire ce que personne ne sait. Le Corbeau, l'informateur de la Ligue au Cadastre, c'est moi.`},{who:'mado',text:`Roy a fermé les portails autour de ses cibles. Seul le Pas peut l'atteindre. Le faire tomber devant le Conseil, avec un témoin, ou aider la Ligue à le briser : je te suis, quel que soit ton choix.`}]
+       :[{who:'mado',text:`Le Directeur prépare quelque chose avec le Méridien. Il me demande de te surveiller. (Elle détourne les yeux.) Je ne sais pas encore ce que je vais faire.`},{who:'mado',text:`Il a fermé des portails. Avec le Pas, tu peux passer. Si tu veux le faire tomber, il te faut un témoin devant le Conseil. Si tu préfères la Ligue… je n'ai rien entendu.`}];
+     if(m>=55)F().madoAlly=1;
+     ch.push({label:'Faire tomber Roy devant le Conseil',sub:'Sortir Dray Holm, puis abattre le Méridien',fn:()=>{F().side='agence';logE('Choix : faire tomber Roy');qGo('FA1');}});
+     const okL=trust('nour')>=35||F().ligue;ch.push({label:'Rejoindre la Ligue d\'Aval',sub:okL?'Défendre Aval contre le Méridien':'Nour ne te fait pas assez confiance (35 requis)',dis:!okL,fn:()=>{F().side='rebelles';logE('Choix : rejoindre la Ligue');qGo('FB1');}});
+     dialogue(pages,ch,actOf3('F1'));}},
+ FA1:{who:'holm',at:'prime',lvl:8,label:'Extraire Dray Holm du Port Abysse et l\'amener au Conseil (Station Halo)',short:'Le témoin',op:{kind:'extraction',sys:'thal',stars:4},
+   run:()=>dialogue([{who:'holm',text:trust('holm')>=40?`Vous aviez promis, et vous êtes venu. Je témoignerai. Le Méridien, les fausses couleurs, tout.`:`Je ne vous aime pas beaucoup. Mais je déteste encore plus ceux qui ont mis mon pays dans cette guerre. Je témoignerai.`},
+     {who:'mado',text:F().madoAlly?`Le Conseil siège demain. Roy s'est replié à Lumen et a verrouillé ses portails. Prends le Pas et abats le Méridien.`:`… Roy s'est replié à Lumen, portails verrouillés. Et ma ligne de commandement vient de tomber. Je ne sais pas qui a parlé.`}],
+     [{label:'Sauter vers Lumen avec le Pas',fn:()=>{if(!F().madoAlly&&trust('mado')<35){F().madoTraitre=1;radio('mado','Pardon. Roy m\'a fait une meilleure offre. Le Méridien t\'attend.','Mado Ferrière');}E().lock='lumen';qGo('FA2');}}],actOf3('FA1'))},
+ FA2:{label:'Abattre le Méridien à Lumen (portails verrouillés : utilise le Pas)',mission:()=>({type:'bounty',zsys:'lumen',diff:5,esc:F().madoTraitre?3:F().madoAlly?1:2,target:'Directeur Roy · le Méridien',to:'prime',reward:25000,killed:false,units:0}),
+   done:()=>{E().lock=null;qGo('FA3');}},
+ FA3:{who:'holm',at:'prime',label:'Témoigner devant le Conseil des Portails (Station Halo)',short:'Le Conseil',run:()=>questEnd('agence')},
+ FB1:{who:'nour',at:'aval',lvl:8,label:'Rejoindre Nour à la Cité d\'Aval',short:'La Ligue',
+   run:()=>dialogue([{who:'nour',text:trust('iris')>=50?`Iris nous a prévenus : le Méridien arrive, et Roy a verrouillé les portails d'Aval pour nous enfermer avec lui. Heureusement, tu as le Pas.`:`Roy a verrouillé les portails d'Aval pour nous enfermer avec son Méridien. Quelqu'un lui a donné notre position.`},
+     {who:'nour',text:`On tient la Cité. Toi, tu abats le vaisseau amiral. Si tu dois partir te réparer, reviens avec le Pas.`}],
+     [{label:'Défendre Aval',fn:()=>{if(trust('iris')<35){F().irisTraitre=1;radio('iris','Je suis désolée. J\'ai dit à Roy où vous étiez. Il m\'a promis mon atelier.','Iris Vantal');}E().lock='aval';qGo('FB2');}}],actOf3('FB1'))},
+ FB2:{label:'Abattre le Méridien au-dessus de la Cité d\'Aval (portails verrouillés : utilise le Pas)',mission:()=>({type:'bounty',zsys:'aval',diff:5,esc:F().irisTraitre?3:F().madoAlly?1:2,target:'Directeur Roy · le Méridien',to:'aval',reward:22000,killed:false,units:0}),
+   done:()=>{E().lock=null;qGo('FB3');}},
+ FB3:{who:'nour',at:'aval',label:'Rejoindre Nour sur les toits de la Cité d\'Aval',short:'Aval libre',run:()=>questEnd('rebelles')}};
+// les étapes d'opération : la mission vit en vol, le rapport se fait à l'escale
+for(const s in QS3)if(QS3[s].op){const o=QS3[s].op;QS3[s].cond=()=>!!E().opOK[s];QS3[s].condTxt=()=>`L'opération n'est pas terminée. ${OPHELP[o.kind]}`;}
+// L1-L3 : l'interlocuteur dépend de la fin du Dernier Colis
+for(const s of ['L1','L2','L3'])Object.defineProperty(QS3[s],'who',{get:lumenWho,enumerable:true,configurable:true});
+// ---------- fins ----------
+function endEsp(end){P.q.done=true;P.q.ending=end;P.missions=P.missions.filter(m=>m.type!=='quest'&&!m.qs);bump('quest');gainXp(300);const f=F();let ep;
+  if(end==='agence'){P.credits+=15000;addFrep('guild',15);
+    ep=[{who:'holm',text:`Le Conseil a entendu. Les ordres, les frégates d'Aval, le Méridien sous fausses couleurs. Ostre accepte une trêve. Je rentre chez moi.`},
+      f.madoTraitre?{who:'roy',text:`(Menottes aux poignets.) Mado vous a vendu, et vous avez gagné quand même. Le Cadastre survivra. Il survit toujours.`}:{who:'mado',text:`Roy est en cellule, le Cadastre a un directeur provisoire. C'est moi. J'aurai besoin d'un agent qui sait aller hors des cartes.`},
+      {who:'nour',text:`(Message de la Ligue.) Le blocus est levé. Ce n'est pas la liberté, mais c'est un début. Merci, agent.`}];}
+  else{P.credits+=12000;addFrep('free',15);addFrep('guild',-10);E().aval=2;
+    ep=[{who:'nour',text:`Le Méridien est tombé dans le soleil d'Aval. La Cité est libre. Plus aucun portail ne pourra nous enfermer : tu as le Pas, et nous avons nos chantiers.`},
+      f.irisTraitre?{who:'iris',text:`(Message.) Roy est mort, mon atelier aussi. J'ai trahi tout le monde, et tout le monde a gagné sans moi. Je l'ai mérité.`}:{who:'iris',text:`(Message.) Prends soin du Pas. C'est de l'horlogerie, pas une arme. Enfin, pas seulement.`},
+      f.madoAlly?{who:'mado',text:`Le Cadastre me cherche. Le Corbeau a fini son travail. On se reverra, hors des cartes.`}:{who:'roy',text:`(Dernière transmission du Méridien.) Vous croyez libérer quelqu'un ? Vous venez de déclarer la guerre au réseau entier.`}];}
+  sfx.cash();logE(`Hors des cartes : fin « ${CAMP_END[end]} »`);checkAch();
+  dialogue(ep,[{label:'Fin de la campagne · les contrats continuent',fn:()=>{if(state==='docked')renderDock();}}],'Épilogue');}
+// ---------- carte « Dossiers » à l'escale ----------
+function dossCard(){if(P.camp!=='esp'||!P.q||P.q.done)return '';const e=E();if(!e.thr||!Object.keys(e.thr).length)return '';
+  const row=t=>{const s=e.thr[t],done=e.done[t];const cur=String(P.q.s)[0]===t;const q=s&&QS[s];const item=Object.keys(PAS).find(k=>PAS[k][1]===t);
+    return `<div class="dsr${cur?' cur':''}${done?' ok':''}"><span><b>${T1[t]}</b><small>${done?'Bouclé · '+esc(PAS[item][0]):q?esc(q.short||qLabel(q)):''}${!done&&q&&q.lvl&&pilotLvl()<q.lvl?` · <em class="warn">niveau ${q.lvl} requis</em>`:''}</small></span>${done?'<i>✓</i>':cur?'<span class="tag" style="background:var(--yel);color:#120d02">Suivi</span>':`<button class="btn sm alt" data-act="esp-thr" data-k="${t}">Suivre</button>`}</div>`;};
+  const slots=Object.keys(PAS).map(k=>`<span class="pas${(e.pas||{})[k]?' on':''}" title="${esc(PAS[k][0])}"><i>${(e.pas||{})[k]?'◆':'◇'}</i><small>${esc(PAS[k][0].split(' ')[0])}</small></span>`).join('');
+  const tr=Object.keys(TRUSTN).filter(k=>k!=='holm'||CHARS.holm.st).filter(k=>k!=='nour'||CHARS.nour.st).map(k=>`<span class="tru"><b>${esc(TRUSTN[k].replace('le Directeur ',''))}</b><i style="width:${trust(k)}%"></i><small>${trustTxt(trust(k))}</small></span>`).join('');
+  return `<h4>Dossiers du Cadastre</h4><div class="ctr story dossiers"><div class="pasrow"><b>Composants du Pas ${pasN()}/5</b>${slots}</div>${Object.keys(DOSS).filter(t=>t in e.thr||e.done[t]).map(row).join('')}<div class="trust"><b>Confiance</b>${tr}</div></div>`;}
+{const _hr=hubRight;hubRight=function(){const h=_hr(),d=dossCard();if(!d)return h;const i=h.startsWith('<h4>Quête principale</h4>')?h.indexOf('<h4>',8):0;return i>0?h.slice(0,i)+d+h.slice(i):d+h;};}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="esp-thr"]');if(!b)return;e.stopPropagation();const s=E().thr[b.dataset.k];if(s){qGo(s);renderDock();}},true);
+window.avalStage=()=>P&&P.camp==='esp'?(E().aval||1):2;
+// ---------- le Pas : saut sans portail ----------
+let pasCd=0;
+window.pasSheet=function(){if(!E().pasOn||state!=='fly')return;if(flightClock<pasCd){toast(`Le Pas refroidit : ${Math.ceil(pasCd-flightClock)} s`,'bad');return;}
+  const L=SYS.filter(s=>s.id!==P.sys&&known(s.id));const cost=40;
+  showSheet(`<header><span class="tag t-quest">Le Pas</span><h2>Sauter sans portail</h2></header><p class="muted">Saut direct vers un système connu · ${cost} de carburant (réservoir ${Math.round(P.fuel)}) · refroidissement 90 s.</p>
+   <div class="lab-list">${L.map(s=>`<div class="lab-n"><span><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></span><button class="btn sm" data-act="esp-pas" data-k="${s.id}" ${P.fuel<cost?'disabled':''}>Sauter</button></div>`).join('')}</div>
+   <footer><span></span><button class="btn ghost" data-act="close">Annuler</button></footer>`);};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="esp-pas"]');if(!b||b.disabled)return;e.stopPropagation();closeSheet();const d=b.dataset.k;if(state!=='fly'||P.fuel<40)return;
+  P.fuel-=40;pasCd=flightClock+90;if(window.onJump)onJump(P.sys,d);jump={t:0,dest:d,from:P.sys,switched:false,pas:true};state='jump';sfx.jump();hideComms();
+  tunnelMat.uniforms.a.value.setHex(S[P.sys].col);tunnelMat.uniforms.b.value.setHex(S[d].col);tunnel.visible=true;const f=$('#flash');f.className='';void f.offsetWidth;f.className='warp';},true);
+const _uj=updJump;updJump=function(dt){if(jump&&jump.pas&&jump.t+dt>1.05&&!jump.switched){jump.t+=dt;jump.switched=true;enemies.slice().forEach(removeEnemy);clearBullets();loadSystem(jump.dest);
+    const p=new V3(rnd(-1,1),rnd(-0.1,0.1),rnd(-1,1)).normalize().multiplyScalar(620);ship.position.copy(p);lookFrom(ship,p,new V3(0,0,0));camQ.copy(ship.quaternion);P.speed=maxSpd()*0.5;
+    _f.set(0,0,-1).applyQuaternion(ship.quaternion);vel.copy(_f).multiplyScalar(P.speed);spawnT=rnd(4,8);toast('Le Pas : arrivée à '+S[jump.dest].name,'good');save();if(window.onArrive)onArrive(jump.dest);return;}
+  return _uj(dt);};
+// portails verrouillés par Roy pendant l'acte final
+const _sj=startJump;startJump=function(p){const lk=P.camp==='esp'&&E().lock;if(lk&&p.dest===lk){_n.copy(ship.position).normalize().negate();ship.position.copy(p.pos).addScaledVector(_n,30);vel.set(0,0,0);P.speed*=0.2;
+    if(noFuelCd<=0){toast(`Portail vers ${S[lk].name} verrouillé par le Cadastre · utilise le Pas`,'bad');noFuelCd=3;}return;}return _sj(p);};
+// ---------- bascule d'une campagne à l'autre ----------
 const QS1=Object.assign({},QS),_act1=actOf;let cur='dlc';
-function sync(){const c=(P&&P.camp)||'dlc';if(c===cur)return;cur=c;for(const k of Object.keys(QS))delete QS[k];Object.assign(QS,c==='dec'?QS2:QS1);actOf=c==='dec'?actOf2:_act1;
-  for(const k in DEC_ST)CHARS[k].st=c==='dec'?DEC_ST[k]:null;if(c==='dec')decNpc();}
+function sync(){if(P&&P.camp==='dec'){P.camp='esp';P.q={s:0,done:false,flags:{}};P.dec=null;espS().dc='livrer';setTimeout(()=>{toast('Le Décalage est remplacé par « Hors des cartes »','good');qGo('P1');},800);}
+  const c=(P&&P.camp)||'dlc';if(c!==cur){cur=c;for(const k of Object.keys(QS))delete QS[k];Object.assign(QS,c==='esp'?QS3:QS1);actOf=c==='esp'?actOf3:_act1;}
+  const esp=c==='esp';CHARS.mado.st=esp?'prime':null;CHARS.roy.st=esp&&(P.q&&(P.q.done||!['P1','P2','P3'].includes(P.q.s)))?'prime':null;CHARS.marrow.role=esp?'Armatrice · crédit vaisseaux':'Armatrice · ta créancière';CHARS.iris.st=esp?'sablier':null;
+  CHARS.holm.st=esp&&E().holmMet?'thal':null;CHARS.nour.st=esp&&E().nourMet?'aval':null;CHARS.kael.st=esp&&dc()==='vendre'?'lumen':'prime';
+  if(esp&&P.q&&!P.q.done&&P.q.s&&!QS[P.q.s]&&started)qGo('P1',true);}
 window.campSync=sync;
 const _ft=fxTick;window.fxTick=fxTick=function(dt,run){sync();_ft(dt,run);};
-const _rd=renderDock;renderDock=function(...a){sync();if(P&&P.camp==='dec')decNpc();return _rd.apply(this,a);};
-// ---- conditions de quête (millésimes, années écoulées)
-const _qa=questArrive;questArrive=function(m){sync();if(P.camp==='dec')decNpc();const q=qStep();if(q&&q.cond&&!q.cond()){talk(q.who,q.condTxt(),[{label:'Compris'}],actOf(P.q.s));return;}return _qa(m);};
-const _qe=questEnd;questEnd=function(end,b){if(P.camp==='dec')return endDec(end);return _qe(end,b);};
-// ---- grand décalage : le premier saut depuis Néon Prime fait tousser le portail
-const _oj=onJump;onJump=window.onJump=function(a,b){if(_oj)_oj(a,b);if(P.camp!=='dec')return;const f=QF2();
-  if(!f.shift&&a==='prime'){f.shift=1;dd().clk.prime+=9;setTimeout(()=>{radio('salome','… le portail… quelque chose ne va pas… (la voix de ta sœur se déforme, comme étirée)','Station Halo');},900);}};
-// ---- nouvelle partie
-const _ng=newGameIntro;newGameIntro=function(){let c='dlc';try{c=sessionStorage.getItem('cq_camp')||'dlc';sessionStorage.removeItem('cq_camp');}catch(_){}
-  P.camp=c;sync();if(c!=='dec')return _ng();
-  P.q={s:0,done:false,flags:{}};P.credits=5000;P.debt={amt:0,inst:0,next:1e12,missed:0};P.dec=null;decS();logE('Le Décalage : début à Station Halo');
-  dialogue([{who:'salome',text:`Une course de vingt minutes, promis. Trois Cristaux de données pour Port Givre, à Kestrel : un saut, une livraison, un saut. On se partage l'avance.`},
-    {who:'salome',text:`J'ai mis 5 000 cr de côté pour ton vaisseau. Prends un vieux coucou au garage, achète les cristaux au marché, et reviens avant que mon café refroidisse.`}],
-    [{label:'Prendre la course',fn:()=>{qGo(1,true);openGarage();if(P.garage)toast('Choisis ton premier vaisseau au garage','good');}}],'Le Décalage · Prologue');};
-// prologue rejoué depuis l'escale
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act="qx-intro"]');if(!b||P.camp!=='dec')return;e.stopImmediatePropagation();
-  dialogue([{who:'salome',text:`Trois Cristaux de données pour Iko, à Port Givre, dans le système Kestrel. Un saut, une livraison, un saut. Vingt minutes.`}],
-    [{label:'Prendre la course',fn:()=>{qGo(1);renderDock();}}],'Le Décalage');},true);
+const _rd=renderDock;renderDock=function(...a){sync();return _rd.apply(this,a);};
+const _qa=questArrive;questArrive=function(m){sync();const q=qStep();if(q&&q.cond&&!q.cond()){talk(q.who,q.condTxt(),[{label:'Compris'}],actOf(P.q.s));return;}return _qa(m);};
+const _qe=questEnd;questEnd=function(end,b){if(P.camp==='esp')return endEsp(end);return _qe(end,b);};
+// ---------- nouvelle partie ----------
+function applyDC(end,isNew){espS().dc=end;
+  if(end==='livrer'){S.lumen.hidden=false;S.lumen.desc='Colonie rouverte au réseau. Marchés tout neufs, anciennes traditions.';}
+  else if(end==='garder'){S.lumen.desc='Une colonie qui reste hors des cartes. Tu en connais le chemin.';if(!P.disc.includes('lumen'))P.disc.push('lumen');}
+  else if(end==='vendre'){S.lumen.hidden=false;S.lumen.produces=['ore','water'];S.lumen.desc='Colonie minière du Consortium.';}
+  else{S.lumen.desc='Refuge de la Fraternité du Vide.';if(!P.disc.includes('lumen'))P.disc.push('lumen');if(isNew)addFrep('free',10);}
+  if(typeof syncDisc==='function')syncDisc();}
+window.applyDC=applyDC;
+const _ng=newGameIntro;newGameIntro=function(){let c='dlc',end='livrer';try{c=sessionStorage.getItem('cq_camp')||'dlc';end=sessionStorage.getItem('cq_dc')||'livrer';sessionStorage.removeItem('cq_camp');sessionStorage.removeItem('cq_dc');}catch(_){}
+  if(c==='dec')c='esp';P.camp=c;sync();if(c!=='esp')return _ng();
+  P.q={s:0,done:false,flags:{}};P.credits=5000;P.debt={amt:0,inst:0,next:1e12,missed:0};P.esp=null;espS();applyDC(end,true);logE(`Hors des cartes : début à Station Halo (Dernier Colis : ${DC_END[end][0]})`);
+  dialogue([{who:'mado',text:`(Message chiffré.) Pilote. Nous savons ce que tu as fait à Lumen : ${({livrer:'tu as ouvert Lumen au réseau',garder:'tu as brûlé la clé',vendre:'tu as vendu la clé à Kael',frat:'tu as confié Lumen à la Fraternité'})[end]}. Nous savons aussi que tu as tout perdu depuis, ou presque.`},
+    {who:'mado',text:`5 000 cr sur ton compte, de quoi t'offrir un petit vaisseau au garage de Halo. Ensuite, viens me voir au Cadastre. Mado Ferrière.`}],
+    [{label:'Choisir un vaisseau',fn:()=>{qGo('P1',true);openGarage();if(P.garage)toast('Choisis ton premier vaisseau au garage','good');}}],'Hors des cartes · Prologue');};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="qx-intro"]');if(!b||P.camp!=='esp')return;e.stopImmediatePropagation();qGo('P1');renderDock();},true);
+// la fin du Dernier Colis choisie s'applique aussi au chargement d'une partie
+{const _sg=startGame;startGame=function(c){_sg(c);try{if(c&&P&&P.camp==='esp'&&P.esp&&P.esp.dc){cur='?';sync();applyDC(P.esp.dc,false);}}catch(e){console.warn(e);}};}
 })();
-/* ===== p45 · chaque campagne garde son histoire : tutoriel, quêtes secondaires, personnages ===== */
+/* ===== p45 · chaque campagne garde son histoire : tutoriel raconté par Mado dans « Hors des cartes » ===== */
 (function(){
-// ---- tutoriel : Salomé remplace Ada dans Le Décalage
-const TUT_SAL=[
-  {dock:true,text:`Avant les cristaux, fais-toi la main sur une course facile. Onglet Missions, fiche « Tutoriel » : accepte-la, ça paiera le carburant.`},
-  {dock:true,text:`C'est chargé. Le bouton « Décoller », en bas à droite. Et reviens vite, d'accord ?`},
+const TUT_MADO=[
+  {dock:true,text:`Le Cadastre aime voir comment un pilote travaille. Onglet Missions, fiche « Tutoriel » : accepte-la, ça paiera ton carburant.`},
+  {dock:true,text:`C'est chargé. Le bouton « Décoller », en bas à droite. On t'observe, ne le prends pas mal.`},
   {text:`Les commandes : ${TK.thr}. Passe dans les anneaux lumineux, ils donnent un élan gratuit. ${TK.boost} pour le boost.`},
   {text:`Le marqueur « Objectif » te mène au portail : fonce au centre, le saut se fait tout seul. ${TK.auto} pour laisser le vaisseau voler seul.`},
   {text:`De l'autre côté, cherche la station. Ralentis sous 30, aligne-toi sur la baie lumineuse et utilise ${TK.dock}.`},
   {dock:true,text:`Accosté. À droite de l'écran d'escale, il y a ta livraison : « Livrer », et on encaisse.`},
-  {dock:true,text:`Le Marché est ouvert : achète là où une marchandise abonde, revends là où elle manque. Et garde un œil sur l'horloge du réseau, en haut de l'écran.`}];
-const _ts=tutSay;tutSay=function(t,short){if(P.camp!=='dec')return _ts(t,short);const L=TUT_SAL[t];if(!L||window.__NOTUT)return;tutWait=0;
-  if(L.dock&&state==='docked'&&!short){queueSheet(()=>dialogue([{who:'salome',text:L.text}],[{label:'Compris'}],'Salomé · Station Halo'));}
-  else radio('salome',short?TUT_REM[t]:L.text,'Salomé · Station Halo');};
-const _ht=hubTodo;hubTodo=function(){const r=_ht();return P.camp==='dec'?r.map(h=>h.replace('<b>Message d\'Ada</b>','<b>Conseil de Salomé</b>')):r;};
-// ---- quêtes secondaires : retirer Ada du Décalage
-const SW=[["Ada Solenn m'avait commandé le premier, il y a dix ans.","Une coursière m'avait commandé le premier, il y a dix ans."],
-  ["une vieille balise d'Ada","une vieille balise de navigation"],["la balise morte d'Ada","la vieille balise morte"],
-  ["Ada Solenn, la coursière légendaire","une coursière oubliée"]];
-function walk(o,fn,seen){if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);for(const k of Object.keys(o)){const v=o[k];if(typeof v==='string')o[k]=fn(v);else if(v&&typeof v==='object')walk(v,fn,seen);}}
-let sqCamp='dlc';function sqSync(){const c=(P&&P.camp)||'dlc';if(c===sqCamp||typeof SQ==='undefined')return;
-  walk(SQ,s=>{for(const [a,b] of SW)s=c==='dec'?s.split(a).join(b):s.split(b).join(a);return s;},new WeakSet());sqCamp=c;}
-const _ft=fxTick;window.fxTick=fxTick=function(dt,run){sqSync();_ft(dt,run);};
-const _rd=renderDock;renderDock=function(...a){sqSync();return _rd.apply(this,a);};
+  {dock:true,text:`Le Marché est ouvert : achète là où une marchandise abonde, revends là où elle manque. Chaque niveau de pilote t'ouvre de nouveaux vaisseaux, de nouvelles zones et de meilleurs contrats.`}];
+const _ts=tutSay;tutSay=function(t,short){if(P.camp!=='esp')return _ts(t,short);const L=TUT_MADO[t];if(!L||window.__NOTUT)return;tutWait=0;
+  if(L.dock&&state==='docked'&&!short){queueSheet(()=>dialogue([{who:'mado',text:L.text}],[{label:'Compris'}],'Mado Ferrière · Cadastre'));}
+  else radio('mado',short?TUT_REM[t]:L.text,'Mado Ferrière · Cadastre');};
+const _ht=hubTodo;hubTodo=function(){const r=_ht();return P.camp==='esp'?r.map(h=>h.replace('<b>Message d\'Ada</b>',(P.q&&(P.q.done||/^FB/.test(String(P.q.s))))?'<b>Conseil de pilote</b>':'<b>Conseil de Mado</b>')):r;};
+})();
+/* ===== p47 · NIVEAU DE PILOTE : accréditations, menace des zones, achats réservés (campagne « Hors des cartes ») =====
+   Le niveau décide où l'on peut aller (accréditation du Cadastre par système), ce que l'on peut acheter
+   (améliorations, modules, prototypes, vaisseaux) et la dureté des zones (pirates plus solides là où la menace est haute). */
+const ACC={prime:1,kest:1,thal:1,ombra:2,vesper:3,sablier:3,corvus:4,aval:5,veil:6,lumen:6};
+const THREAT={prime:1,kest:1,thal:2,ombra:3,vesper:3,sablier:2,corvus:4,aval:4,veil:5,lumen:5};
+const accOf=sid=>ACC[sid]||1, thrOf=sid=>THREAT[sid]||1;
+const advArm=sid=>[0,1,2.5,4,6,8][thrOf(sid)], advHull=sid=>[0,80,110,150,210,280][thrOf(sid)];
+function accLock(sid){return P&&P.camp==='esp'&&pilotLvl()<accOf(sid)?`Accréditation du Cadastre insuffisante : niveau de pilote ${accOf(sid)} requis pour ${S[sid].name}`:'';}
+(function(){
+// ---- portails : refus sans accréditation
+const _sj=startJump;startJump=function(p){const w=accLock(p.dest);if(w){_n.copy(ship.position).normalize().negate();ship.position.copy(p.pos).addScaledVector(_n,30);vel.set(0,0,0);P.speed*=0.2;if(noFuelCd<=0){toast(w,'bad');sfx.alert();noFuelCd=3;}return;}return _sj(p);};
+// le Pas ne contourne pas l'accréditation
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="esp-pas"]');if(!b)return;const w=accLock(b.dataset.k);if(w){e.stopImmediatePropagation();toast(w,'bad');}},true);
+// marqueurs de portail : niveau requis affiché
+function markLocks(){if(P.camp!=='esp')return;try{const L=pilotLvl();for(const m of markers){if(m.kind!=='portal'||!m.dest)continue;const lk=accOf(m.dest),l=m.el.querySelector('.lab'),a=l&&l.querySelector('.acc');
+    if(L<lk){if(l&&!a)l.insertAdjacentHTML('beforeend',`<span class="acc">niv. ${lk}</span>`);m.el.classList.add('locked');}else{if(a)a.remove();m.el.classList.remove('locked');}}}catch(_){}}
+const _ls=loadSystem;loadSystem=function(sid){_ls(sid);markLocks();};setInterval(markLocks,2000);
+// ---- menace : à l'arrivée, conseil d'équipement ; pirates plus solides dans les zones dures
+const _oa=window.onArrive;window.onArrive=onArrive=function(sid){if(_oa)_oa(sid);if(P.camp!=='esp')return;const t=thrOf(sid),a=advArm(sid),h=advHull(sid),ok=armRating()>=a&&maxHull()>=h;
+  setTimeout(()=>toast(`Menace ${'★'.repeat(t)}${'☆'.repeat(5-t)} à ${S[sid].name}${ok?'':` · conseillé : armement ${a}, coque ${h}${t>=3?' · les pirates y chasseront les vaisseaux trop légers':''}`}`,ok?'':'bad'),900);};
+// sous-équipé : écart entre ton vaisseau et ce que la zone demande (0 à 2)
+const under=sid=>{const a=advArm(sid),h=advHull(sid),ar=armRating(),hu=maxHull();let g=0;if(a>0&&ar<a)g+=Math.min(1,(a-ar)/a);if(hu<h)g+=Math.min(1,(h-hu)/h);return g;};window.espUnder=under;
+const _sp=spawnPirate;spawnPirate=function(kind){_sp(kind);if(P.camp!=='esp')return;const e=enemies[enemies.length-1];if(!e||e.scaled)return;const t=thrOf(P.sys),u=t>=3?under(P.sys):0,k=(1+0.22*(t-1))*(1+0.2*u);e.scaled=1;e.hp=Math.round(e.hp*k);e.hpMax=Math.round(e.hpMax*k);e.dmg=Math.round(e.dmg*(1+0.15*(t-1))*(1+0.25*u));};
+// les zones dures attirent plus de pirates, encore plus si le vaisseau n'est pas à la hauteur
+const _am=ambushMul;window.ambushMul=ambushMul=function(){const b=_am();if(!P||P.camp!=='esp')return b;const t=thrOf(P.sys);return b*(1+0.15*(t-1))*(t>=3?1+0.75*under(P.sys):1);};
+// ---- achats réservés : améliorations d'atelier, modules
+const upLvl=lv=>[1,3,6,9][lv]||9;
+const modLvl=d=>d.price<2500?1:d.price<6000?2:d.price<12000?4:d.price<22000?6:d.price<40000?9:12;
+window.modLvl=modLvl;
+document.addEventListener('click',e=>{if(P.camp!=='esp')return;const b=e.target.closest('[data-act="up"],[data-act="x-mbuy"]');if(!b)return;let need=0;
+  if(b.dataset.act==='up'){const lv=P.up[b.dataset.k]||0;need=upLvl(lv);}else{const d=MODS[b.dataset.k];if(d)need=modLvl(d);}
+  if(need&&pilotLvl()<need){e.stopImmediatePropagation();e.preventDefault();toast(`Niveau de pilote ${need} requis pour cet achat`,'bad');}},true);
+const _rd=renderDock;renderDock=function(...a){const r=_rd.apply(this,a);if(P.camp==='esp')try{const L=pilotLvl();
+  document.querySelectorAll('#dock [data-act="up"]').forEach(b=>{const need=upLvl(P.up[b.dataset.k]||0);if(L<need&&!b.disabled){b.disabled=true;b.textContent=`Niveau de pilote ${need}`;}});
+  document.querySelectorAll('#dock [data-act="x-mbuy"]').forEach(b=>{const d=MODS[b.dataset.k];const need=d?modLvl(d):0;if(L<need&&!b.disabled){b.disabled=true;b.textContent=`Niveau de pilote ${need}`;}});
+  document.querySelectorAll('#dock [data-act="x-msel"]').forEach(b=>{const k=(b.dataset.k||'').split(':');if(k[0]!=='buy')return;const d=MODS[k[1]];if(d&&L<modLvl(d))b.classList.add('lvlock');});}catch(_){}return r;};
+// ---- licence du pilote : ce que débloque chaque niveau
+function unlocksAt(L){const u=[];for(const s of SYS)if(ACC[s.id]===L&&s.id!=='prime')u.push(`accès à ${s.name}`);
+  for(const k in PROTO_LVL)if(PROTO_LVL[k]===L)u.push(`prototype ${PROTO[k].short}`);
+  RLVL.forEach((v,i)=>{if(v===L&&i>0)u.push(`vaisseaux ${RAR[i].toLowerCase()}s`);});
+  [1,3,6,9].forEach((v,i)=>{if(v===L&&i>0)u.push(`améliorations d'atelier niveau ${i+1}`);});
+  if([2,4,6,9,12].includes(L))u.push(`modules jusqu'à ${fmt([0,0,6000,0,12000,0,22000,0,0,40000,0,0,99999][L])} cr`);
+  for(const s in QS)if(QS[s].lvl===L&&P.camp==='esp')u.push(`mission « ${QS[s].short||qLabel(QS[s])} »`);
+  return u;}
+window.unlocksAt=unlocksAt;
+const _lb=lvlBadge;lvlBadge=function(){const h=_lb();if(P.camp!=='esp')return h;const L=pilotLvl();const nx=[];for(let k=L+1;k<=Math.min(20,L+3);k++){const u=unlocksAt(k);if(u.length)nx.push(`<li><b>Niveau ${k}</b> · ${esc(u.join(', '))}</li>`);}
+  return h+(nx.length?`<ul class="licence">${nx.join('')}</ul>`:'');};
 })();
 /* RPG-JS-END */
 }

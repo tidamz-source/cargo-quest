@@ -125,7 +125,7 @@ const ACH=[
   {id:'savior',name:'Ange gardien',desc:'Aider 5 vaisseaux en détresse',c:()=>st('helped')>=5},
   {id:'freed',name:'Briseur de chaînes',desc:'Libérer une cargaison humaine',c:()=>st('freed')>=1},
   {id:'crew',name:'Équipage au complet',desc:'Avoir 3 membres d\'équipage',c:()=>(P.crew||[]).length>=3},
-  {id:'debt',name:'Libre',desc:'Rembourser Ilse Marrow',c:()=>P.camp!=='dec'&&P.debt&&P.debt.amt<=0},
+  {id:'debt',name:'Libre',desc:'Rembourser Ilse Marrow',c:()=>P.camp!=='esp'&&P.debt&&P.debt.amt<=0},
   {id:'mech',name:'Client fidèle',desc:'Atteindre le niveau 3 chez un mécano',c:()=>Object.values(P.mech||{}).some(m=>m.xp>=4)},
   {id:'plan',name:'Archéologue',desc:'Faire déchiffrer un plan',c:()=>(P.plans||[]).length>=1},
   {id:'rare3',name:'Collectionneur',desc:'Posséder 3 pièces rares',c:()=>allItems().filter(x=>x.rare).length>=3},
@@ -134,8 +134,9 @@ const ACH=[
   {id:'epic',name:'Haut de gamme',desc:'Piloter un vaisseau épique',c:()=>SH().r>=3},
   {id:'legend',name:'Légende',desc:'Piloter un vaisseau légendaire',c:()=>SH().r>=4},
   {id:'contract',name:'Contrat honoré',desc:'Livrer 5 contrats exigeants',c:()=>st('contracts')>=5},
-  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.camp!=='dec'&&P.q&&P.q.done},
-  {id:'decal',name:'Le Décalage',desc:'Terminer la campagne de Salomé',c:()=>P.camp==='dec'&&P.q&&P.q.done},
+  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.camp!=='esp'&&P.q&&P.q.done},
+  {id:'horscartes',name:'Agent du Cadastre',desc:'Terminer la campagne Hors des cartes',c:()=>P.camp==='esp'&&P.q&&P.q.done},
+  {id:'pas',name:'Le Pas',desc:'Réunir les cinq composants du Pas',c:()=>P.esp&&P.esp.pasOn},
 ];
 function checkAch(){for(const a of ACH)if(!P.ach.includes(a.id)&&a.c()){P.ach.push(a.id);logE(`Succès : ${a.name}`);toast(`Succès débloqué : ${a.name}`,'good');sfx.ok();}}
 

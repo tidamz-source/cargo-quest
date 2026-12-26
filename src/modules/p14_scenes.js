@@ -34,7 +34,7 @@ function targetScene(m,e){const lines=TGT_LINES[m.qs];if(!lines)return;const big
       if(s.t<3.8){const side=_sc2.set(1,0,0).applyQuaternion(e.root.quaternion);camAt(_sc3.copy(p).addScaledVector(side,big?34:14).add(new V3(0,big?9:4,0)).addScaledVector(new V3(0,0,-1).applyQuaternion(e.root.quaternion),big?30:12),p,big?52:48,s.shot!==1?1:0.08);s.shot=1;}
       else{const len=PS.body.userData.len||7;camAt(_sc3.set(len*0.9,len*0.45,len*1.7).applyQuaternion(ship.quaternion).add(ship.position),p,big?30:38,s.shot!==2?1:0.06);s.shot=2;}},
     end(){e.root.position.copy(to);lookFrom(e.root,to,ship.position);for(const q of esc)q.x.root.position.copy(to).add(_sc2.copy(q.o).applyQuaternion(e.root.quaternion));}});}
-const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(P.camp==='dec'||!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(P.camp==='esp'||!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
 // ---- scène : première arrivée au Voile
 function veilScene(){const x=stations.find(s=>s.st.main)||stations[0];if(!x)return;const c=x.st.pos;
   playScene({id:'veil',dur:9,lines:[[0.4,'lys','Bienvenue au Voile. Ici, personne ne t\'a vu entrer.'],[4.4,'lys','Coupe ton transpondeur et suis les balises. Les curieux ne ressortent pas.']],cap:'LE VOILE',
@@ -48,7 +48,7 @@ function endScene2(end){const x=stations.find(s=>s.st.main)||stations[0];const c
   playScene({id:'end',dur:10,lines:L.concat([[8.6,'ada','Fin de la quête. La partie continue.']]),cap:'ÉPILOGUE',
     tick(s){const a=s.t*0.12+2,R=95+s.t*4;camAt(_sc1.set(c.x+Math.cos(a)*R,c.y+14+s.t*2,c.z+Math.sin(a)*R),_sc2.copy(c),48,s.shot?0.05:1);s.shot=1;}});}
 const _qEnd=questEnd;questEnd=function(end,buyer){_qEnd(end,buyer);scnPending={fn:()=>endScene2(end),when:()=>!sheetOpen&&(state==='docked'||state==='fly')};};
-const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(P.camp!=='dec'&&sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(P.camp!=='esp'&&sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
 // ---- boucle
 const _fxCamS=fxCam;window.fxCam=fxCam=function(dt){_fxCamS(dt);if(SCN){SCN.t+=dt;if(SCN.tick)SCN.tick(SCN,dt);scnLines(SCN);if(SCN&&SCN.t>=SCN.dur)endScene();}
   else if(scnPending&&scnPending.when()){const f=scnPending.fn;scnPending=null;f();}};
