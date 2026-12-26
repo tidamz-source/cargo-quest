@@ -219,7 +219,7 @@ const hex=(z,tw,t,w,s,bw,b)=>[[tw,t,z],[w,s,z],[bw,b,z],[-bw,b,z],[-w,s,z],[-tw,
 
 /* ---------- affectation et construction dans le jeu ---------- */
 const STMAP={prime:'halo',vesper:'vesper',thal:'abysse',ombra:'forge',kest:'givre',corvus:'corvus',veil:'voile',lumen:'lumen',
-  prime_1:'relais',thal_1:'relais',thal_2:'relais',vesper_1:'relaisSerre',kest_1:'banquise',ombra_1:'puits',corvus_1:'camp',prime_2:'vega',sablier:'camp',aval:'forge',sablier_1:'relaisSerre',aval_1:'vega'};
+  prime_1:'relais',thal_1:'relais',thal_2:'relais',vesper_1:'relaisSerre',kest_1:'banquise',ombra_1:'puits',corvus_1:'camp',prime_2:'vega',sablier_1:'relaisSerre',aval_1:'vega'};
 for(const k in STN){const d=STN[k],c=STC[d.f];Object.assign(d,{c1:c[0],c2:c[1],glow:c[2],glow2:d.glow2||0xffa040,len:90,trim:d.f==='guild'?0x8d939c:0x3a3e45,deep:0x1c1e22,metal:0x8a9099});d.id=d.id||'st_'+k;}
 // stations relevées sur les planches
 (function(){const D=STN['relais'];if(!D)return;D.baked=1;D.paint=function(){};D.c1=0xa39f98;D.c2=0x8b6e3f;D.eng=CQ2_RELAIS.engines;D.cz=30;D.len=88;D.build=function(K){CQM.build(K,'relais',CQ2_RELAIS,{"hull":[1,1],"plate":[1,0.93],"mid":[1,0.8],"low":[1,0.64],"acc":[2,1],"accD":[2,0.78],"gr":8751502,"grL":11711927,"dish":14474456,"sol":4015961,"solL":5398650,"inn":6120814,"inD":2765111,"box":11569749,"boxG":9147548,"leaf":6266467,"leafD":4160076,"waterG":["t",11134662,0.42],"_st":1});;const A=K.root.userData.anims=[];if(K.anim.cranes.length)A.push((dt,t)=>{for(const c of K.anim.cranes)c({t,gear:0,crane:0});})};})();
@@ -232,6 +232,14 @@ for(const k in STN){const d=STN[k],c=STC[d.f];Object.assign(d,{c1:c[0],c2:c[1],g
 (function(){const D=STN['forge'];if(!D)return;D.baked=1;D.paint=function(){};D.c1=0x48494b;D.c2=0x917334;D.eng=CQ2_FORGE.engines;D.cz=14;D.len=96;D.build=function(K){CQM.build(K,'forge',CQ2_FORGE,{"hull":[1,1],"plate":[1,1.14],"mid":[1,0.84],"low":[1,0.78],"acc":[2,1],"accD":[2,0.8],"haz":2829616,"inn":6967624,"inD":3024934,"cop":10117968,"rad":7037020,"gr":5659231,"grL":9080982,"shp":11118499,"shR":10838348,"hot":["e",16747061],"hotL":["e",16761434],"glowS":["t",16752752,0.32],"waterK":["t",15780016,0.22],"_st":1});;const A=K.root.userData.anims=[];if(K.anim.cranes.length)A.push((dt,t)=>{for(const c of K.anim.cranes)c({t,gear:0,crane:0});})};})();
 (function(){const D=STN['halo'];if(!D)return;D.baked=1;D.paint=function(){};D.c1=0xa19e97;D.c2=0x8d703e;D.eng=CQ2_HALO.engines;D.cz=10;D.len=96;D.build=function(K){CQM.build(K,'halo',CQ2_HALO,{"hull":[1,1],"plate":[1,0.93],"mid":[1,0.82],"low":[1,0.8],"acc":[2,1],"accD":[2,0.8],"gr":8225158,"grL":10856618,"inn":8096400,"inD":3753034,"cit":4146764,"win":["e",16767336],"cy":["e",8578290],"mag":13918126,"cran":12159562,"waterH":["t",9430770,0.4],"_st":1});;const A=K.root.userData.anims=[];if(K.anim.cranes.length)A.push((dt,t)=>{for(const c of K.anim.cranes)c({t,gear:0,crane:0});})};})();
 const _bsfK2=buildStationFor;
+/* NEWST-START *//* ===== stations du Sablier et d'Aval ===== */
+(function(){const S0={"hull":[1,1],"plate":[1,1.08],"mid":[1,0.84],"low":[1,0.7],"acc":[2,1],"accD":[2,0.75],"inD":0x24262b,"glassT":["t",0xcfe6ee,0.26],"sand":0xd8b47a,"sandL":["e",0xffd89a],"winL":["e",0xffd08a],"rust":0x8a4a2c,"tarp":0x6b6a4c,"sol":0x2c3d5c,"_st":1};
+ const def=(k,o,pick)=>{STN[k]=Object.assign({id:'st_'+k,main:true,B:{xm:40,z0:-48,z1:42,y0:-36,y1:42},paint(){},baked:1,glow2:0xffa040,trim:0x5d6168,deep:0x1c1e22,metal:0x8a9099,eng:[],
+   build(K){const [id,data]=pick();CQM.build(K,id,data,S0);const A=K.root.userData.anims=[];if(K.anim.cranes.length)A.push((dt,t)=>{for(const c of K.anim.cranes)c({t,gear:0,crane:0});});}},o);};
+ def('sablier',{c1:0xb9ad94,c2:0x9a7a42,glow:0x86c8ff,len:96,cz:13},()=>['sablier',CQ2_SABLIER]);
+ def('aval',{c1:0x8c5a44,c2:0xd59a3a,glow:0xffb070,len:96,cz:10},()=>{const y=(typeof decOn==='function'&&decOn()&&window.decAval)?decAval().y:999,g=y<25?0:y<80?1:2;return ['aval'+g,CQ2_AVAL[g]];});
+ STMAP.sablier='sablier';STMAP.aval='aval';})();
+/* NEWST-END */
 buildStationFor=function(st,col){const key=STMAP[st.id];if(!key||!STN[key])return _bsfK2(st,col);const D=STN[key];let lod;
   try{lod=SHIPKIT.make(D,{c1:D.c1,c2:D.c2,noInk:true,loD:700});}catch(e){console.warn('station',st.id,e);return _bsfK2(st,col);}
   const anims=[];for(const lv of lod.levels){const r=lv.object;anims.push(...(r.userData.anims||[]));}
