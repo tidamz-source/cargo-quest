@@ -5,7 +5,7 @@ const own=()=>started&&SH().k2==='kestrel',ready=()=>started&&state==='docked';
 const snap=()=>({id:P.shipId,paid:P.shipPaid,wear:P.wear,defect:P.defect,livery:P.livery,mods:P.mods,hull:P.hull,crew:[]});
 function fit(){P.hull=Math.min(P.hull,maxHull());P.fuel=Math.min(P.fuel,maxFuel());setPlayerShip(P.shipId);placeDocked();yardSel=null;PVW.key='';sfx.cash();arm(null);save();renderDock(true);draw();}
 // début de partie : le Kestrel remplace l'achat au garage d'occasion
-const first1=()=>{P.garage=null;PV_LIV=null;delete P.prevShip;dockTab='missions';ESC.force=true;talk('marrow',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');};
+const first1=()=>{P.garage=null;PV_LIV=null;delete P.prevShip;dockTab='missions';ESC.force=true;(P.camp==='dec'?talk.bind(null,'salome',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Les cristaux sont au Marché : trois, et file à Kestrel.`):talk.bind(null,'marrow',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`))([{label:'En route',fn:()=>renderDock(true)}],P.camp==='dec'?'Salomé · Station Halo':'Créancière');};
 const _og=openGarage;openGarage=function(){const k=own()&&P.shipPaid===1;_og();if(k){first1();renderDock(true);}};
 function give(id){const gar=!!P.garage;if(P.shipId===id){arm(null);toast('Tu pilotes déjà ce Kestrel');return;}const why=shipFitNew(id);if(why){arm(null);toast(why+' : livre d\'abord, puis redemande-le','bad');return;}
   const old=SH().name,first=SH().k2!=='kestrel'||!P.prevShip,ps=first?snap():P.prevShip;if(!first)P.stash=P.stash.concat(P.mods);

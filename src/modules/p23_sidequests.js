@@ -124,7 +124,7 @@ const _htSQ=hubTodo;hubTodo=function(){const it=_htSQ();
 PIL_GROUPS[0][2].splice(1,0,'quests');
 function sqHint(id){const q=SQ[id];return q.trig==='rumor'?'Une rumeur de bar en parle peut-être…':q.trig==='signal'?`Un signal se capte parfois en vol dans ${S[q.sys].name}`:`Quelqu'un attend à ${stName(q.at)} (${S[stSys(q.at)].name})`;}
 function questsHTML(){let h='<h3>Quête principale</h3>';
-  if(P.q){const q=qStep();h+=`<article class="card quest"><div><span class="tag t-quest">Le Dernier Colis${P.q.done?' · terminée':' · '+esc(actOf(P.q.s))}</span> <b>${P.q.done?'Fin : '+esc(P.q.ending||''):q?esc(qLabel(q)):'Lire le message d\'Ada'}</b></div></article>`;}
+  if(P.q){const q=qStep();h+=`<article class="card quest"><div><span class="tag t-quest">${esc(CAMPN())}${P.q.done?' · terminée':' · '+esc(actOf(P.q.s))}</span> <b>${P.q.done?'Fin : '+esc(CAMP_END[P.q.ending]||P.q.ending||''):q?esc(qLabel(q)):'Lire le message d\'Ada'}</b></div></article>`;}
   h+='<h3>Quêtes secondaires</h3>';
   for(const id of SQK){const q=SQ[id],s=sqS(id),m=sqMission(id),lk=s.st==='locked'&&!sqVisible(id);
     const status=s.st==='done'?`<span class="tag" style="background:#7dffb0">Terminée</span>`:s.st==='active'?`<span class="tag" style="background:var(--acc2)">En cours · étape ${s.step+1}/${q.steps.length}</span>`:`<span class="tag t-req">${lk?'À découvrir':'Disponible'}</span>`;

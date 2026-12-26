@@ -413,6 +413,8 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -947,7 +949,7 @@ body.vet #speed .hint{display:none}
 <div id="menu" class="overlay hidden"><nav class="mmenu">
   <div class="mlogo">Cargo <b>Quest</b></div>
   <button class="mbtn" id="mContinue"><span>Continuer</span><small id="mSave"></small></button>
-  <button class="mbtn" id="mNew"><span>Nouvelle partie</span><small>Un vaisseau d'occasion, 5 000 cr et une dette</small></button>
+  <button class="mbtn" id="mNew"><span>Nouvelle partie</span><small>Le Dernier Colis ou Le Décalage</small></button>
   <div class="mconfirm hidden" id="mConfirm"><p>Ta sauvegarde actuelle sera effacée.</p><div><button class="btn" id="mYes">Effacer et commencer</button><button class="btn ghost" id="mNo">Annuler</button></div></div>
   <button class="mbtn" id="mSettings"><span>Réglages</span><small>Graphismes, son, pirates, manette</small></button>
   <button class="mbtn" id="mControls"><span>Commandes</span><small>Clavier, tactile, manette</small></button>
@@ -3010,7 +3012,8 @@ const ACH=[
   {id:'epic',name:'Haut de gamme',desc:'Piloter un vaisseau épique',c:()=>SH().r>=3},
   {id:'legend',name:'Légende',desc:'Piloter un vaisseau légendaire',c:()=>SH().r>=4},
   {id:'contract',name:'Contrat honoré',desc:'Livrer 5 contrats exigeants',c:()=>st('contracts')>=5},
-  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.q&&P.q.done},
+  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.camp!=='dec'&&P.q&&P.q.done},
+  {id:'decal',name:'Le Décalage',desc:'Terminer la campagne de Salomé',c:()=>P.camp==='dec'&&P.q&&P.q.done},
 ];
 function checkAch(){for(const a of ACH)if(!P.ach.includes(a.id)&&a.c()){P.ach.push(a.id);logE(`Succès : ${a.name}`);toast(`Succès débloqué : ${a.name}`,'good');sfx.ok();}}
 
@@ -3373,7 +3376,7 @@ function onJump(a,b){const k=linkKey(a,b);P.routes[k]=(P.routes[k]||0)+1;P.lastL
   const u=P.routes[k];if(u===5||u===10||u===20)toast(u>=10?'Route familière : les pirates commencent à connaître ton passage':'Route familière : saut moins cher sur cette liaison');}
 function onArrive(sid){if(!P.stats.vis.includes(sid))P.stats.vis.push(sid);checkAch();
   const u=P.lastLink?P.routes[P.lastLink]||0:0;if(u>=12&&Math.random()<0.4)radio({name:'Fréquence inconnue',pal:{bg:'#14151b',skin:'#7a5338',hair:'#0d0d10',acc:'#ff4d5e',style:0,extra:'visor'}},'On connaît ta route par cœur, coursier. On t\'attendait.','Brouillé');
-  const q=P.q;if(q&&!q.done){
+  const q=P.q;if(q&&!q.done&&P.camp!=='dec'){
     if(q.s>=5&&q.s<=6&&sid==='corvus'&&!q.r3){q.r3=1;radio({name:'Voix inconnue',pal:CHARS.sera.pal},'Ada ? … Non. Tu n\'es pas elle. Mais tu portes son colis.','Fréquence ancienne');}
     if(q.s===16&&sid==='corvus'&&!q.r6){q.r6=1;radio('teo','Tu y es, petit. Le Vigilance garde le portail mort. Une fois tombé, le portail s\'allumera pour toi.','Message enregistré');}
     if(q.s===17&&sid==='lumen'&&!q.r7){q.r7=1;radio('sera','Vaisseau inconnu, ici Havre de Lumen. Approche lentement. Nous n\'avons pas vu de visiteur depuis dix ans.','Lumen');}
@@ -3500,12 +3503,12 @@ missionsTab=function(){let top='';
   const cap=P.missions.filter(m=>m.secret==='captive'&&m.knock);if(cap.length)top+=`<div class="banner">Des bruits viennent des conteneurs scellés.<button class="btn sm" data-act="x-open" data-id="${cap[0].id}">Ouvrir</button></div>`;
   return top+contactsHTML()+_missionsTab();};
 readyCard=function(m){if(m.type==='quest'){const w=(qStep()||{}).who||'brann';
-    return `<article class="card quest"><div>${gIcon('quest')}<span class="tag t-quest">Le Dernier Colis · ${esc(actOf(P.q.s))}</span> <b>${esc(m.label)}</b>${m.need?`<p class="sub">${Object.entries(m.need).map(([g,n])=>`${esc(G[g].name)} : ${Math.min(P.cargo[g]||0,n)}/${n}`).join(' · ')}</p>`:''}${m.lvl&&pilotLvl()<m.lvl?`<p class="sub warn">Niveau de pilote ${m.lvl} requis (toi : ${pilotLvl()})</p>`:''}</div><div class="right"><button class="btn" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div></article>`;}
+    return `<article class="card quest"><div>${gIcon('quest')}<span class="tag t-quest">${esc(CAMPN())} · ${esc(actOf(P.q.s))}</span> <b>${esc(m.label)}</b>${m.need?`<p class="sub">${Object.entries(m.need).map(([g,n])=>`${esc(G[g].name)} : ${Math.min(P.cargo[g]||0,n)}/${n}`).join(' · ')}</p>`:''}${m.lvl&&pilotLvl()<m.lvl?`<p class="sub warn">Niveau de pilote ${m.lvl} requis (toi : ${pilotLvl()})</p>`:''}</div><div class="right"><button class="btn" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div></article>`;}
   const bd=breakdown(m);
   return `<article class="card"><div>${mIcon(m)}<span class="tag t-${m.type}">${mTitle(m)}</span> <b>${esc(mDesc(m))}</b><p class="sub">${m.left<0?`<span class="warn">En retard de ${ftime(-m.left).replace('−','')}</span>`:'Arrivé dans les temps'}${bd.lines.length>1?' · détail au paiement':''}</p></div>
    <div class="right"><span class="rew">+${fmt(bd.total)} cr</span><button class="btn" data-act="deliver" data-id="${m.id}">Livrer</button></div></article>`;};
 activeCard=function(m){const st=steps(m),isT=tracked()===m;
-  if(m.type==='quest')return `<article class="card quest ${isT?'trk-on':''}"><div>${gIcon('quest')}<span class="tag t-quest">Le Dernier Colis · ${esc(actOf(P.q.s))}</span> <b>${esc(m.label)}</b>${m.lvl&&pilotLvl()<m.lvl?`<p class="sub warn">Niveau de pilote ${m.lvl} requis (toi : ${pilotLvl()})</p>`:''}${m.need?`<p class="sub">${Object.entries(m.need).map(([g,n])=>`${esc(G[g].name)} : ${Math.min(P.cargo[g]||0,n)}/${n}`).join(' · ')}</p>`:''}<p class="sub">Prochaine étape : <b>${esc(st[0].label)}</b> · la quête principale n'apparaît pas dans le suivi en vol</p></div></article>`;
+  if(m.type==='quest')return `<article class="card quest ${isT?'trk-on':''}"><div>${gIcon('quest')}<span class="tag t-quest">${esc(CAMPN())} · ${esc(actOf(P.q.s))}</span> <b>${esc(m.label)}</b>${m.lvl&&pilotLvl()<m.lvl?`<p class="sub warn">Niveau de pilote ${m.lvl} requis (toi : ${pilotLvl()})</p>`:''}${m.need?`<p class="sub">${Object.entries(m.need).map(([g,n])=>`${esc(G[g].name)} : ${Math.min(P.cargo[g]||0,n)}/${n}`).join(' · ')}</p>`:''}<p class="sub">Prochaine étape : <b>${esc(st[0].label)}</b> · la quête principale n'apparaît pas dans le suivi en vol</p></div></article>`;
   const sub=[m.left<0?`<span class="warn">En retard de ${ftime(-m.left).replace('−','')}</span>`:`Reste ${ftime(m.left)}`];
   if(m.type==='pax'&&!m.freed)sub.push(`Satisfaction ${Math.round(m.sat)} %`);if(m.fragile)sub.push(`État ${Math.round(m.cond)} %`);
   if(m.type==='order')sub.push(`En soute : ${Math.min(P.cargo[m.good]||0,m.qty)}/${m.qty}`);if(m.req)sub.push(reqText(m));if(m.hot)sub.push('<span class="warn">Contrebande à bord</span>');if(m.opened)sub.push('Colis ouverts');
@@ -3531,7 +3534,7 @@ function pilotTab(){const sub=[['profil','Profil'],['crew','Équipage'],['debt',
     <p class="muted">La discrétion monte quand tu livres des colis sans les ouvrir. Haute, elle ouvre les colis confidentiels. Basse, les clients paient moins. Au-delà de 50 % d'usure, le vaisseau perd de la vitesse : fais une révision à l'atelier.</p><h3>Traits · forgés par tes actes</h3><div class="contacts">${tr}</div>`;}
   else if(pilTab==='crew'){h+=`<p class="muted">Couchettes : ${P.crew.length}/${crewMax()} (${esc(SH().cat)}). Des passagers, rescapés ou personnes libérées proposent parfois de rester à bord. Chacun a ses convictions : son moral change selon tes choix, et sous 15 il quitte le bord.</p>`;
     h+=P.crew.length?P.crew.map(c=>`<article class="card"><div class="dlg">${portrait(c.pal)}<div class="who"><b>${esc(c.name)}</b><small>${esc(ROLES[c.role].name)} · ${esc(c.origin)}</small><p class="sub" style="margin:4px 0">${esc(ROLES[c.role].fx)}</p><p class="sub" style="margin:0">Aime : ${ROLES[c.role].likes.map(likeTxt).join(', ')} · Déteste : ${ROLES[c.role].hates.map(likeTxt).join(', ')}</p><div class="meter" style="max-width:220px"><i style="width:${c.morale}%;background:${c.morale<35?'var(--bad)':'var(--good)'}"></i></div><small class="muted">Moral ${Math.round(c.morale)} %</small></div></div><div class="right"><button class="btn sm ghost" data-act="x-fire" data-k="${c.id}">Débarquer</button></div></article>`).join(''):'<p class="muted">Personne à bord pour l\'instant.</p>';}
-  else if(pilTab==='debt'){if(!P.debt)h+='<p class="muted">Aucune dette.</p>';else if(P.debt.amt<=0)h+=`<p>Dette remboursée.${P.debt.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes.':''}</p>`;
+  else if(pilTab==='debt'){if(!P.debt||P.camp==='dec')h+='<p class="muted">Aucune dette.</p>';else if(P.debt.amt<=0)h+=`<p>Dette remboursée.${P.debt.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes.':''}</p>`;
     else{const d=P.debt,n=Math.min(d.inst,d.amt);h+=`<article class="card"><div class="dlg">${portrait('marrow')}<div class="who"><b>Ilse Marrow</b><small>Armatrice · ta créancière</small><p class="sub" style="margin:6px 0">Reste dû : <b style="color:var(--yel)">${fmt(d.amt)} cr</b> · échéance de ${fmt(n)} cr ${debtDue()?'<span class="warn">due maintenant</span>':'dans '+ftime(d.next-flightClock)+' de vol'} · échéances manquées : ${d.missed}</p>
       <p class="sub" style="margin:0">Une échéance manquée ajoute 8 % d'intérêts. Deux, et ses recouvreurs t'attendent en vol. Trois, et elle se sert sur ton compte à Station Halo.</p></div></div></article>
       <div class="bb" style="justify-content:flex-start">${debtDue()?`<button class="btn" data-act="x-debt">Régler l'échéance</button>`:''}${[500,2000].map(v=>`<button class="btn alt" data-act="x-pay" data-n="${v}" ${P.credits<Math.min(v,d.amt)?'disabled':''}>Rembourser ${fmt(Math.min(v,d.amt))} cr</button>`).join('')}<button class="btn alt" data-act="x-pay" data-n="${d.amt}" ${P.credits<d.amt?'disabled':''}>Tout rembourser · ${fmt(d.amt)} cr</button></div>`;}}
@@ -3615,9 +3618,9 @@ function act2(e){const b=e.target.closest('[data-act]');if(!b||b.disabled)return
   else if(a==='x-planto'){P.plan=path(P.sys,k);mapPlan=false;drawMap();toast('Itinéraire tracé : suis les portails en surbrillance','good');}
   else if(a==='x-pin'){P.pins[k]=!P.pins[k];drawMap();}}
 function talkTo(k){if(questHere(k)){const m=P.missions.find(x=>x.type==='quest');questArrive(m);return;}
-  const L={marrow:()=>debtActive()?debtScene():talk('marrow',P.debt&&P.debt.partner?'Associé. Les affaires tournent, et tu touches ta part.':'Nous sommes quittes, coursier. Ça me manquerait presque.',[{label:'Au revoir'}]),
+  const L={marrow:()=>debtActive()?debtScene():talk('marrow',P.camp==='dec'?'Ilse Marrow, armatrice. Le jour où tu voudras un vaisseau à crédit, tu sais où me trouver.':P.debt&&P.debt.partner?'Associé. Les affaires tournent, et tu touches ta part.':'Nous sommes quittes, coursier. Ça me manquerait presque.',[{label:'Au revoir'}]),
     kael:()=>talk('kael','Le Consortium s\'intéresse à tout ce qui n\'apparaît pas sur les cartes. Si tu trouves quelque chose… tu sais où me trouver.',[{label:'Noté'}]),
-    brann:()=>talk('brann',P.q&&P.q.frag?'Alors, ce colis ? Ada aurait été fière de te voir aller au bout. Tu as besoin de pièces ? Regarde l\'atelier.':'Le vaisseau d\'Ada… Ça fait longtemps. Passe à l\'atelier si tu veux du sur-mesure.',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
+    brann:()=>talk('brann',P.camp==='dec'?'Encore toi ? Pour moi, ta dernière visite remonte à des années. Passe à l\'atelier si tu veux du sur-mesure.':P.q&&P.q.frag?'Alors, ce colis ? Ada aurait été fière de te voir aller au bout. Tu as besoin de pièces ? Regarde l\'atelier.':'Le vaisseau d\'Ada… Ça fait longtemps. Passe à l\'atelier si tu veux du sur-mesure.',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
     ivo:()=>talk('ivo','Le froid conserve tout, même les moteurs. Apporte-moi les pièces, je te fais un réservoir qui ne gèle jamais.',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
     maelle:()=>talk('maelle','Un laser, c\'est de la joaillerie. Un double fond aussi, d\'ailleurs. Tu as les pièces ?',[{label:'Ouvrir l\'atelier',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Plus tard',ghost:true}]),
     nima:()=>talk('nima','Les archives ne mentent pas, elles attendent. Apporte-moi des fragments de plans : trois par plan, et je te les rends lisibles.',[{label:'Les archives',fn:()=>{dockTab='shop';renderDock(true);}},{label:'Merci',ghost:true}]),
@@ -3764,7 +3767,8 @@ function garageTab(){const o=P.garage[garageSel],d=SC[o.id];
    <div class="bb" style="justify-content:flex-start"><button class="btn" data-act="x-gbuy" ${P.credits<o.price?'disabled':''}>Acheter · ${fmt(o.price)} cr</button></div></div></div></div>`;}
 function buyUsed(){const o=P.garage[garageSel];if(P.credits<o.price)return;P.credits-=o.price;P.shipId=o.id;P.shipPaid=o.price;P.wear=o.wear;P.defect=o.defect;P.livery=o.liv;P.garage=null;P.mods=[];
   P.hull=maxHull();P.fuel=maxFuel();setPlayerShip(o.id);placeDocked();PVW.key='';PV_LIV=null;dockTab='missions';sfx.cash();logE(`Premier vaisseau : ${SC[o.id].name} d'occasion (${DEFECTS[o.defect].name})`);
-  talk('marrow',`Un ${SC[o.id].name}. Il tiendra… peut-être. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');}
+  if(P.camp==='dec')talk('salome',`Un ${SC[o.id].name}. Il a de la bouteille, mais il volera. Les Cristaux de données sont au Marché : prends-en trois, et file à Kestrel.`,[{label:'En route',fn:()=>renderDock(true)}],'Salomé · Station Halo');
+  else talk('marrow',`Un ${SC[o.id].name}. Il tiendra… peut-être. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');}
 
 /* ---------- chantier : 30 vaisseaux, reprise et vente relais ---------- */
 let yardRar=null;
@@ -4463,7 +4467,7 @@ function targetScene(m,e){const lines=TGT_LINES[m.qs];if(!lines)return;const big
       if(s.t<3.8){const side=_sc2.set(1,0,0).applyQuaternion(e.root.quaternion);camAt(_sc3.copy(p).addScaledVector(side,big?34:14).add(new V3(0,big?9:4,0)).addScaledVector(new V3(0,0,-1).applyQuaternion(e.root.quaternion),big?30:12),p,big?52:48,s.shot!==1?1:0.08);s.shot=1;}
       else{const len=PS.body.userData.len||7;camAt(_sc3.set(len*0.9,len*0.45,len*1.7).applyQuaternion(ship.quaternion).add(ship.position),p,big?30:38,s.shot!==2?1:0.06);s.shot=2;}},
     end(){e.root.position.copy(to);lookFrom(e.root,to,ship.position);for(const q of esc)q.x.root.position.copy(to).add(_sc2.copy(q.o).applyQuaternion(e.root.quaternion));}});}
-const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+const _spT=spawnTarget;spawnTarget=function(m){_spT(m);if(P.camp==='dec'||!m.qs||!TGT_LINES[m.qs]||(P.q&&P.q.flags&&P.q.flags['scn_tgt'+m.qs]))return;const e=enemies.find(x=>x.bounty===m.id);if(e)scnPending={fn:()=>targetScene(m,e),when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
 // ---- scène : première arrivée au Voile
 function veilScene(){const x=stations.find(s=>s.st.main)||stations[0];if(!x)return;const c=x.st.pos;
   playScene({id:'veil',dur:9,lines:[[0.4,'lys','Bienvenue au Voile. Ici, personne ne t\'a vu entrer.'],[4.4,'lys','Coupe ton transpondeur et suis les balises. Les curieux ne ressortent pas.']],cap:'LE VOILE',
@@ -4477,7 +4481,7 @@ function endScene2(end){const x=stations.find(s=>s.st.main)||stations[0];const c
   playScene({id:'end',dur:10,lines:L.concat([[8.6,'ada','Fin de la quête. La partie continue.']]),cap:'ÉPILOGUE',
     tick(s){const a=s.t*0.12+2,R=95+s.t*4;camAt(_sc1.set(c.x+Math.cos(a)*R,c.y+14+s.t*2,c.z+Math.sin(a)*R),_sc2.copy(c),48,s.shot?0.05:1);s.shot=1;}});}
 const _qEnd=questEnd;questEnd=function(end,buyer){_qEnd(end,buyer);scnPending={fn:()=>endScene2(end),when:()=>!sheetOpen&&(state==='docked'||state==='fly')};};
-const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
+const _oaS=window.onArrive;window.onArrive=onArrive=function(sid){_oaS(sid);if(P.camp!=='dec'&&sid==='veil'&&!(P.q&&P.q.flags&&P.q.flags.scn_veil))scnPending={fn:veilScene,when:()=>state==='fly'&&!sheetOpen&&!mapOpen};};
 // ---- boucle
 const _fxCamS=fxCam;window.fxCam=fxCam=function(dt){_fxCamS(dt);if(SCN){SCN.t+=dt;if(SCN.tick)SCN.tick(SCN,dt);scnLines(SCN);if(SCN&&SCN.t>=SCN.dur)endScene();}
   else if(scnPending&&scnPending.when()){const f=scnPending.fn;scnPending=null;f();}};
@@ -4587,7 +4591,7 @@ function ensureMs(){if(!P.mspec)P.mspec={next:flightClock+600,done:0,offer:null}
 function debtTick(){if(!P.debt)return;ensureMs();if(debtActive())P.debt.inst=flightClock<3600?400:700;}
 setInterval(debtTick,2000);
 function payDebtAll(){const d=P.debt,c=Math.round(d.amt*0.85);if(P.credits<c)return;P.credits-=c;logE(`Dette soldée d'un coup avec remise : ${fmt(c)} cr au lieu de ${fmt(d.amt)}`);d.amt=0;sfx.cash();queueSheet(debtFreed);checkAch();renderDock();}
-function debtTabHTML(){const d=P.debt;if(!d)return '<p class="muted">Aucune dette.</p>';ensureMs();
+function debtTabHTML(){const d=P.debt;if(!d||P.camp==='dec')return '<p class="muted">Aucune dette.</p>';ensureMs();
   const spec=`<h3>Missions spéciales de Marrow</h3><p class="muted">${P.mspec.done?`${P.mspec.done} mission${P.mspec.done>1?'s':''} accomplie${P.mspec.done>1?'s':''} pour elle.`:'Elle te contactera quand elle aura un travail.'} ${P.mspec.done>=3?'Elle te fait confiance : la prochaine échéance manquée ne coûtera pas d\'intérêts.':'Au bout de trois, elle te fera une fleur sur les intérêts.'}</p>`;
   if(d.amt<=0)return `<p>Dette remboursée.${d.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes, et ses missions spéciales te paient en crédits.':''}</p>`+(d.partner?spec:'');
   const n=Math.min(d.inst,d.amt),mx=Math.max(100,Math.min(P.credits,d.amt)),v=Math.min(mx,Math.max(100,Math.round(mx/2/100)*100)),all=Math.round(d.amt*0.85);
@@ -5059,7 +5063,7 @@ function hubShip(){
 function contractScore(m){let s=m.reward/Math.max(60,m.time||300);if(canAccept(m))s-=1e6;if(m.tut)s+=1e5;if(m.story)s+=5e4;if(m.client)s+=1e3;if(m.premium)s+=500;return s;}
 function hubTodo(){const it=[];
   if(tutText())it.push(`<div class="todo tut">${ic('star','#f2b632')}<span><b>Guide</b>${esc(tutText())}</span><button class="btn sm ghost" data-act="tutskip">Passer</button></div>`);
-  for(const m of readyHere()){if(m.type==='quest'){const w=(qStep()||{}).who||'brann';it.push(`<div class="todo q">${ic('chat','#ff7ae5')}<span><b>${esc(m.label)}</b>Le Dernier Colis · ${esc(actOf(P.q.s))}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div>`);continue;}
+  for(const m of readyHere()){if(m.type==='quest'){const w=(qStep()||{}).who||'brann';it.push(`<div class="todo q">${ic('chat','#ff7ae5')}<span><b>${esc(m.label)}</b>${esc(CAMPN())} · ${esc(actOf(P.q.s))}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Parler à ${esc(CHARS[w].name)}</button></div>`);continue;}
     const bd=breakdown(m);it.push(`<div class="todo ok">${ic('box','#7dffb0')}<span><b>À livrer : ${esc(shortDesc(m))}</b>${m.left<0?'En retard, prime réduite':'Arrivé dans les temps'}</span><button class="btn sm" data-act="deliver" data-id="${m.id}">Livrer · +${fmt(bd.total)}</button></div>`);}
   if(debtActive()&&debtDue())it.push(`<div class="todo debt">${ic('clock','#ff7ae5')}<span><b>Échéance de Marrow · ${fmt(Math.min(P.debt.inst,P.debt.amt))} cr</b>Elle attend son dû</span><button class="btn sm" data-act="x-debt">Voir Marrow</button></div>`);
   const cap=P.missions.filter(m=>m.secret==='captive'&&m.knock);if(cap.length)it.push(`<div class="todo bad">${ic('warn','#ff4d5e')}<span><b>Des bruits dans les conteneurs</b>Quelque chose frappe de l'intérieur</span><button class="btn sm" data-act="x-open" data-id="${cap[0].id}">Ouvrir</button></div>`);
@@ -5282,7 +5286,7 @@ const _htSQ=hubTodo;hubTodo=function(){const it=_htSQ();
 PIL_GROUPS[0][2].splice(1,0,'quests');
 function sqHint(id){const q=SQ[id];return q.trig==='rumor'?'Une rumeur de bar en parle peut-être…':q.trig==='signal'?`Un signal se capte parfois en vol dans ${S[q.sys].name}`:`Quelqu'un attend à ${stName(q.at)} (${S[stSys(q.at)].name})`;}
 function questsHTML(){let h='<h3>Quête principale</h3>';
-  if(P.q){const q=qStep();h+=`<article class="card quest"><div><span class="tag t-quest">Le Dernier Colis${P.q.done?' · terminée':' · '+esc(actOf(P.q.s))}</span> <b>${P.q.done?'Fin : '+esc(P.q.ending||''):q?esc(qLabel(q)):'Lire le message d\'Ada'}</b></div></article>`;}
+  if(P.q){const q=qStep();h+=`<article class="card quest"><div><span class="tag t-quest">${esc(CAMPN())}${P.q.done?' · terminée':' · '+esc(actOf(P.q.s))}</span> <b>${P.q.done?'Fin : '+esc(CAMP_END[P.q.ending]||P.q.ending||''):q?esc(qLabel(q)):'Lire le message d\'Ada'}</b></div></article>`;}
   h+='<h3>Quêtes secondaires</h3>';
   for(const id of SQK){const q=SQ[id],s=sqS(id),m=sqMission(id),lk=s.st==='locked'&&!sqVisible(id);
     const status=s.st==='done'?`<span class="tag" style="background:#7dffb0">Terminée</span>`:s.st==='active'?`<span class="tag" style="background:var(--acc2)">En cours · étape ${s.step+1}/${q.steps.length}</span>`:`<span class="tag t-req">${lk?'À découvrir':'Disponible'}</span>`;
@@ -7663,7 +7667,7 @@ const own=()=>started&&SH().k2==='kestrel',ready=()=>started&&state==='docked';
 const snap=()=>({id:P.shipId,paid:P.shipPaid,wear:P.wear,defect:P.defect,livery:P.livery,mods:P.mods,hull:P.hull,crew:[]});
 function fit(){P.hull=Math.min(P.hull,maxHull());P.fuel=Math.min(P.fuel,maxFuel());setPlayerShip(P.shipId);placeDocked();yardSel=null;PVW.key='';sfx.cash();arm(null);save();renderDock(true);draw();}
 // début de partie : le Kestrel remplace l'achat au garage d'occasion
-const first1=()=>{P.garage=null;PV_LIV=null;delete P.prevShip;dockTab='missions';ESC.force=true;talk('marrow',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');};
+const first1=()=>{P.garage=null;PV_LIV=null;delete P.prevShip;dockTab='missions';ESC.force=true;(P.camp==='dec'?talk.bind(null,'salome',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Les cristaux sont au Marché : trois, et file à Kestrel.`):talk.bind(null,'marrow',`Un ${SH().name}, tout neuf ? Je ne veux pas savoir d'où il sort. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`))([{label:'En route',fn:()=>renderDock(true)}],P.camp==='dec'?'Salomé · Station Halo':'Créancière');};
 const _og=openGarage;openGarage=function(){const k=own()&&P.shipPaid===1;_og();if(k){first1();renderDock(true);}};
 function give(id){const gar=!!P.garage;if(P.shipId===id){arm(null);toast('Tu pilotes déjà ce Kestrel');return;}const why=shipFitNew(id);if(why){arm(null);toast(why+' : livre d\'abord, puis redemande-le','bad');return;}
   const old=SH().name,first=SH().k2!=='kestrel'||!P.prevShip,ps=first?snap():P.prevShip;if(!first)P.stash=P.stash.concat(P.mods);
@@ -7961,6 +7965,31 @@ const _ng=newGameIntro;newGameIntro=function(){let c='dlc';try{c=sessionStorage.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="qx-intro"]');if(!b||P.camp!=='dec')return;e.stopImmediatePropagation();
   dialogue([{who:'salome',text:`Trois Cristaux de données pour Iko, à Port Givre, dans le système Kestrel. Un saut, une livraison, un saut. Vingt minutes.`}],
     [{label:'Prendre la course',fn:()=>{qGo(1);renderDock();}}],'Le Décalage');},true);
+})();
+/* ===== p45 · chaque campagne garde son histoire : tutoriel, quêtes secondaires, personnages ===== */
+(function(){
+// ---- tutoriel : Salomé remplace Ada dans Le Décalage
+const TUT_SAL=[
+  {dock:true,text:`Avant les cristaux, fais-toi la main sur une course facile. Onglet Missions, fiche « Tutoriel » : accepte-la, ça paiera le carburant.`},
+  {dock:true,text:`C'est chargé. Le bouton « Décoller », en bas à droite. Et reviens vite, d'accord ?`},
+  {text:`Les commandes : ${TK.thr}. Passe dans les anneaux lumineux, ils donnent un élan gratuit. ${TK.boost} pour le boost.`},
+  {text:`Le marqueur « Objectif » te mène au portail : fonce au centre, le saut se fait tout seul. ${TK.auto} pour laisser le vaisseau voler seul.`},
+  {text:`De l'autre côté, cherche la station. Ralentis sous 30, aligne-toi sur la baie lumineuse et utilise ${TK.dock}.`},
+  {dock:true,text:`Accosté. À droite de l'écran d'escale, il y a ta livraison : « Livrer », et on encaisse.`},
+  {dock:true,text:`Le Marché est ouvert : achète là où une marchandise abonde, revends là où elle manque. Et garde un œil sur l'horloge du réseau, en haut de l'écran.`}];
+const _ts=tutSay;tutSay=function(t,short){if(P.camp!=='dec')return _ts(t,short);const L=TUT_SAL[t];if(!L||window.__NOTUT)return;tutWait=0;
+  if(L.dock&&state==='docked'&&!short){queueSheet(()=>dialogue([{who:'salome',text:L.text}],[{label:'Compris'}],'Salomé · Station Halo'));}
+  else radio('salome',short?TUT_REM[t]:L.text,'Salomé · Station Halo');};
+const _ht=hubTodo;hubTodo=function(){const r=_ht();return P.camp==='dec'?r.map(h=>h.replace('<b>Message d\'Ada</b>','<b>Conseil de Salomé</b>')):r;};
+// ---- quêtes secondaires : retirer Ada du Décalage
+const SW=[["Ada Solenn m'avait commandé le premier, il y a dix ans.","Une coursière m'avait commandé le premier, il y a dix ans."],
+  ["une vieille balise d'Ada","une vieille balise de navigation"],["la balise morte d'Ada","la vieille balise morte"],
+  ["Ada Solenn, la coursière légendaire","une coursière oubliée"]];
+function walk(o,fn,seen){if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);for(const k of Object.keys(o)){const v=o[k];if(typeof v==='string')o[k]=fn(v);else if(v&&typeof v==='object')walk(v,fn,seen);}}
+let sqCamp='dlc';function sqSync(){const c=(P&&P.camp)||'dlc';if(c===sqCamp||typeof SQ==='undefined')return;
+  walk(SQ,s=>{for(const [a,b] of SW)s=c==='dec'?s.split(a).join(b):s.split(b).join(a);return s;},new WeakSet());sqCamp=c;}
+const _ft=fxTick;window.fxTick=fxTick=function(dt,run){sqSync();_ft(dt,run);};
+const _rd=renderDock;renderDock=function(...a){sqSync();return _rd.apply(this,a);};
 })();
 /* RPG-JS-END */
 }

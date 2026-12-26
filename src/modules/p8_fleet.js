@@ -48,7 +48,8 @@ function garageTab(){const o=P.garage[garageSel],d=SC[o.id];
    <div class="bb" style="justify-content:flex-start"><button class="btn" data-act="x-gbuy" ${P.credits<o.price?'disabled':''}>Acheter · ${fmt(o.price)} cr</button></div></div></div></div>`;}
 function buyUsed(){const o=P.garage[garageSel];if(P.credits<o.price)return;P.credits-=o.price;P.shipId=o.id;P.shipPaid=o.price;P.wear=o.wear;P.defect=o.defect;P.livery=o.liv;P.garage=null;P.mods=[];
   P.hull=maxHull();P.fuel=maxFuel();setPlayerShip(o.id);placeDocked();PVW.key='';PV_LIV=null;dockTab='missions';sfx.cash();logE(`Premier vaisseau : ${SC[o.id].name} d'occasion (${DEFECTS[o.defect].name})`);
-  talk('marrow',`Un ${SC[o.id].name}. Il tiendra… peut-être. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');}
+  if(P.camp==='dec')talk('salome',`Un ${SC[o.id].name}. Il a de la bouteille, mais il volera. Les Cristaux de données sont au Marché : prends-en trois, et file à Kestrel.`,[{label:'En route',fn:()=>renderDock(true)}],'Salomé · Station Halo');
+  else talk('marrow',`Un ${SC[o.id].name}. Il tiendra… peut-être. Va voir Brann à la Forge Rouille, et n'oublie pas mon échéance.`,[{label:'En route',fn:()=>renderDock(true)}],'Créancière');}
 
 /* ---------- chantier : 30 vaisseaux, reprise et vente relais ---------- */
 let yardRar=null;

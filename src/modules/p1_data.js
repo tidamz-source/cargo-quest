@@ -134,7 +134,8 @@ const ACH=[
   {id:'epic',name:'Haut de gamme',desc:'Piloter un vaisseau épique',c:()=>SH().r>=3},
   {id:'legend',name:'Légende',desc:'Piloter un vaisseau légendaire',c:()=>SH().r>=4},
   {id:'contract',name:'Contrat honoré',desc:'Livrer 5 contrats exigeants',c:()=>st('contracts')>=5},
-  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.q&&P.q.done},
+  {id:'quest',name:'Le Dernier Colis',desc:'Terminer la quête de ta mentore',c:()=>P.camp!=='dec'&&P.q&&P.q.done},
+  {id:'decal',name:'Le Décalage',desc:'Terminer la campagne de Salomé',c:()=>P.camp==='dec'&&P.q&&P.q.done},
 ];
 function checkAch(){for(const a of ACH)if(!P.ach.includes(a.id)&&a.c()){P.ach.push(a.id);logE(`Succès : ${a.name}`);toast(`Succès débloqué : ${a.name}`,'good');sfx.ok();}}
 

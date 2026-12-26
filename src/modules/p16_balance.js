@@ -45,7 +45,7 @@ function ensureMs(){if(!P.mspec)P.mspec={next:flightClock+600,done:0,offer:null}
 function debtTick(){if(!P.debt)return;ensureMs();if(debtActive())P.debt.inst=flightClock<3600?400:700;}
 setInterval(debtTick,2000);
 function payDebtAll(){const d=P.debt,c=Math.round(d.amt*0.85);if(P.credits<c)return;P.credits-=c;logE(`Dette soldée d'un coup avec remise : ${fmt(c)} cr au lieu de ${fmt(d.amt)}`);d.amt=0;sfx.cash();queueSheet(debtFreed);checkAch();renderDock();}
-function debtTabHTML(){const d=P.debt;if(!d)return '<p class="muted">Aucune dette.</p>';ensureMs();
+function debtTabHTML(){const d=P.debt;if(!d||P.camp==='dec')return '<p class="muted">Aucune dette.</p>';ensureMs();
   const spec=`<h3>Missions spéciales de Marrow</h3><p class="muted">${P.mspec.done?`${P.mspec.done} mission${P.mspec.done>1?'s':''} accomplie${P.mspec.done>1?'s':''} pour elle.`:'Elle te contactera quand elle aura un travail.'} ${P.mspec.done>=3?'Elle te fait confiance : la prochaine échéance manquée ne coûtera pas d\'intérêts.':'Au bout de trois, elle te fera une fleur sur les intérêts.'}</p>`;
   if(d.amt<=0)return `<p>Dette remboursée.${d.partner?' Tu es l\'associé d\'Ilse Marrow : +5 % sur toutes les primes, et ses missions spéciales te paient en crédits.':''}</p>`+(d.partner?spec:'');
   const n=Math.min(d.inst,d.amt),mx=Math.max(100,Math.min(P.credits,d.amt)),v=Math.min(mx,Math.max(100,Math.round(mx/2/100)*100)),all=Math.round(d.amt*0.85);
