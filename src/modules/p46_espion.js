@@ -113,10 +113,10 @@ function opTick(dt){if(!espOn()||!world){if(opHud)opHud.classList.add('hidden');
   if(state!=='fly'){hud(null);return;}
   let shown=null;
   for(const it of L){if(it.op.sys!==P.sys)continue;const miss=opReq(it.op);let r=OPR[it.key];
-    if(miss.length){if(r)rtClear(it.key);if(!shown||trackedOp()===it)shown={it,miss};continue;}
-    if(!r)r=opInit(it);if(r.phase==='fail'){r.failT+=dt;if(r.failT>9&&!enemies.length){rtClear(it.key);toast('Opération réinitialisée : tu peux retenter','good');}if(!shown||trackedOp()===it)shown={it,r};continue;}
+    if(miss.length){if(r)rtClear(it.key);if(trackedOp()===it)shown={it,miss};continue;}
+    if(!r)r=opInit(it);if(r.phase==='fail'){r.failT+=dt;if(r.failT>9&&!enemies.length){rtClear(it.key);toast('Opération réinitialisée : tu peux retenter','good');}if(trackedOp()===it)shown={it,r};continue;}
     if(r.phase==='ok'){continue;}
-    r.t+=dt;step(r,dt);if(!shown||trackedOp()===it)shown={it,r};}
+    r.t+=dt;step(r,dt);if(trackedOp()===it)shown={it,r};}
   hud(shown);abDraw();
   if(camoMats&&!abOn('camo'))camoFx(false);}
 function moveOrbit(r,dt){if(!r.pat)return;for(const s of r.pat){s.a+=s.w*dt;s.g.position.set(r.c.x+Math.cos(s.a)*s.R,r.c.y+s.y,r.c.z+Math.sin(s.a)*s.R);const nx=new V3(r.c.x+Math.cos(s.a+0.1*Math.sign(s.w))*s.R,r.c.y+s.y,r.c.z+Math.sin(s.a+0.1*Math.sign(s.w))*s.R);lookFrom(s.g,s.g.position,nx);
@@ -216,7 +216,7 @@ function canResearch(n){const E=espS();if(E.res[n.id])return 'acquis';if(n.plv&&
 function labCard(){if(!espOn()||!espS().lab)return '';const here=P.sys==='prime'||P.sys==='sablier';if(!here)return '';const E=espS();
   return `<h4>${P.sys==='sablier'?'Atelier Vantal':'Bureau du Cadastre'}</h4><div class="ctr story labcard"><span class="ct"><b>Prototypes et recherche</b><em>${E.intel} renseignements · ${E.parts} pièce${E.parts>1?'s':''}</em></span>
    <span class="cs">${Object.keys(PROTO).map(k=>`${PROTO[k].short} ${pLv(k)?['','I','II','III'][pLv(k)]:'—'}`).join(' · ')}</span><span class="cs"><button class="btn sm" data-act="esp-lab">Ouvrir l'atelier</button></span></div>`;}
-{const _hr=hubRight;hubRight=function(){return _hr()+labCard();};}
+
 function labSheet(){const E=espS();const pro=Object.entries(PROTO).map(([k,p])=>{const L=pLv(k);
     return `<div class="lab-p"><span><b>${p.ic} ${esc(p.name)}</b><small>${esc(p.desc)}</small><small>${L?`Niveau ${['','I','II','III'][L]} : ${esc(p.lv[L])}`:'Non installé'}</small></span>${L?'':pilotLvl()<PROTO_LVL[k]?`<button class="btn sm" disabled>Niveau de pilote ${PROTO_LVL[k]}</button>`:`<button class="btn sm" data-act="esp-buy" data-k="${k}" ${P.credits<p.buy||P.sys!=='prime'?'disabled':''}>${P.sys==='prime'?`Acheter · ${fmt(p.buy)} cr`:'Au bureau de Halo'}</button>`}</div>`;}).join('');
   const tree=RTREE.map(n=>{const w=canResearch(n),own=E.res[n.id];return `<div class="lab-n${own?' own':''}"><span><b>${esc(n.name)}</b><small>${esc(n.desc)}</small><small>${n.cost.intel} rens. · ${fmt(n.cost.cr)} cr${n.cost.parts?` · ${n.cost.parts} pièce${n.cost.parts>1?'s':''}`:''}${n.where==='sablier'?' · Atelier Vantal':''}</small></span>${own?'<span class="tag" style="background:var(--good);color:#0b0d13">Acquis</span>':`<button class="btn sm" data-act="esp-res" data-k="${n.id}" ${w?'disabled':''} title="${esc(w)}">${w?esc(w):'Rechercher'}</button>`}</div>`;}).join('');
@@ -236,16 +236,18 @@ function protoNeeds(){if(!espOn())return [];const ks=new Set(),q=P.q&&!P.q.done&
   return [...ks].filter(k=>pLv(k)<1);}
 function protoWhere(k){const p=PROTO[k],lv=PROTO_LVL[k];
   if(!espS().lab)return `${p.name} : le Cadastre te le fournira bientôt`;
-  return `${p.name} · ${fmt(p.buy)} cr${pilotLvl()<lv?` · niveau de pilote ${lv} requis (tu es ${pilotLvl()})`:''} · Atelier du Cadastre, Station Halo (Néon Prime)`;}
+  return `${p.name} · ${fmt(p.buy)} cr${pilotLvl()<lv?` · niveau de pilote ${lv} requis (tu es ${pilotLvl()})`:''} · onglet Cadastre, Station Halo (Néon Prime)`;}
 window.protoNeeds=protoNeeds;window.protoWhere=protoWhere;
 {const _ht=hubTodo;hubTodo=function(){const r=_ht(),need=protoNeeds();if(!need.length)return r;
   const rows=need.map(k=>{const p=PROTO[k],at=P.sys==='prime'&&espS().lab,ok=pilotLvl()>=PROTO_LVL[k]&&P.credits>=p.buy;
-    return `<div class="todo">${ic('wrench','#ffb02e')}<span><b>Équipement requis pour ta mission</b>${esc(protoWhere(k))}</span>${at?`<button class="btn sm ${ok?'':'alt'}" data-act="esp-lab">${ok?'Acheter':'Voir'}</button>`:''}</div>`;});
+    return `<div class="todo">${ic('wrench','#ffb02e')}<span><b>Équipement requis pour ta mission</b>${esc(protoWhere(k))}</span>${at?`<button class="btn sm ${ok?'':'alt'}" data-act="tab" data-k="cadastre">${ok?'Acheter':'Voir'}</button>`:''}</div>`;});
   if(Array.isArray(r)){r.unshift(...rows);return r;}
   return typeof r==='string'&&r.includes('<h4>À traiter</h4>')?r.replace('<h4>À traiter</h4>','<h4>À traiter</h4>'+rows.join('')):`<h4>À traiter</h4>${rows.join('')}`+(r||'');};}
 // l'atelier remonte juste sous la quête, avec un nom clair
-{const _hr=hubRight;hubRight=function(){let h=_hr();const lc=labCard();if(!lc||!h.includes(lc))return h;h=h.replace(lc,'');
-  const c=lc.replace('<h4>Bureau du Cadastre</h4>','<h4>Atelier du Cadastre</h4>'),i=h.indexOf('<h4>Contrats');return i<0?h+c:h.slice(0,i)+c+h.slice(i);};}
+window.labTabOn=()=>espOn()&&!!espS().lab&&(P.sys==='prime'||P.sys==='sablier');
+window.labTabHTML=()=>{let cap='';const ss=showSheet;showSheet=h=>{cap=h;};window.__labCap=1;try{_labS();}finally{showSheet=ss;window.__labCap=0;}
+  return `<div class="labtab">${cap.replace(/<header[\s\S]*?<\/header>/,'').replace(/<button[^>]*data-act="close"[^>]*>[\s\S]*?<\/button>/g,'')}</div>`;};
+const _labS=labSheet;labSheet=function(){if(!window.__labCap&&state==='docked'&&window.labTabOn&&labTabOn()){dockTab='cadastre';closeSheet();renderDock();return;}return _labS.apply(this,arguments);};
 // Mado prévient dès qu'une étape demande un prototype absent
 {const _qg=qGo;qGo=function(s,si){_qg(s,si);if(!espOn())return;const q=QS[P.q.s];if(!q||!q.op)return;const k=PROTO_FOR[q.op.kind];
   if(k&&pLv(k)<1)setTimeout(()=>radio('mado',`Pour cette opération, il te faut un ${PROTO[k].name}. ${espS().lab?`Il t'attend à l'atelier du Cadastre, Station Halo : ${fmt(PROTO[k].buy)} cr${pilotLvl()<PROTO_LVL[k]?`, dès le niveau de pilote ${PROTO_LVL[k]}`:''}.`:'On te l\'équipe sous peu.'}`,'esp'),1800);};}

@@ -169,7 +169,7 @@ renderDock=function(reset){uxInit();
   const hangarOn=['shop','custom','yard'].includes(dockTab);
   if(dockTab==='market')uxS().unl.market=true;if(hangarOn)uxS().unl.hangar=true;
   const u=uxS();if(dockTab==='market')delete u.fresh.market;if(hangarOn)delete u.fresh.hangar;
-  const main=P.garage?[['garage','Garage','home']]:[['escale','Escale','home'],['missions','Missions','list'],['market','Marché','chart'],['hangar','Hangar','hex']].concat(P.co?[['company','Compagnie','star']]:[]);
+  const main=P.garage?[['garage','Garage','home']]:[['escale','Escale','home'],['missions','Missions','list'],['market','Marché','chart'],['hangar','Hangar','hex']].concat(window.labTabOn&&labTabOn()?[['cadastre','Cadastre','wrench']]:[]).concat(P.co?[['company','Compagnie','star']]:[]);
   const navBtn=([k,l,i])=>{const on=k==='hangar'?hangarOn:dockTab===k,lockK=UXK[k]?k:null,lk=lockK&&!uxUnlocked(lockK),fresh=lockK&&u.fresh[lockK];
     const tk=k==='hangar'?'shop':k;
     return lk?`<button class="tab lock" disabled title="${esc(UNLOCK_HOW[lockK])}">${ic('lock')}<span>${l}</span><small>${esc(UNLOCK_HOW[lockK])}</small></button>`
@@ -177,10 +177,10 @@ renderDock=function(reset){uxInit();
   const hub=dockTab==='escale';
   const f=sysF(P.sys),due=debtActive()&&debtDue();
   let content='';
-  if(!hub){content=dockTab==='company'?companyTab():dockTab==='garage'?garageTab():dockTab==='missions'?missionsTab():dockTab==='market'?marketTab():dockTab==='yard'?yardTab():dockTab==='pilot'?pilotTab():dockTab==='custom'?customTab():shopTab();
+  if(!hub){content=dockTab==='company'?companyTab():dockTab==='garage'?garageTab():dockTab==='missions'?missionsTab():dockTab==='market'?marketTab():dockTab==='yard'?yardTab():dockTab==='pilot'?pilotTab():dockTab==='custom'?customTab():dockTab==='cadastre'&&window.labTabHTML?labTabHTML():shopTab();
 }
   const hsub=dockTab==='company'&&P.co?coSubtabs():hangarOn?`<div class="subtabs hsub">${HANGAR_SUB().map(([k,l])=>`<button class="${dockTab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('')}</div>`:'';
-  const title=dockTab==='company'?'Compagnie':dockTab==='pilot'?'Pilote':hangarOn?'Hangar':dockTab==='missions'?'Missions':dockTab==='market'?'Marché':dockTab==='garage'?'Garage':'';
+  const title=dockTab==='company'?'Compagnie':dockTab==='pilot'?'Pilote':hangarOn?'Hangar':dockTab==='missions'?'Missions':dockTab==='market'?'Marché':dockTab==='garage'?'Garage':dockTab==='cadastre'?'Atelier du Cadastre':'';
   $('#dock').classList.add('esc');$('#dock').classList.toggle('hub',hub);
   const box=$('#dockbox');box.className='escbox';
   box.innerHTML=`
