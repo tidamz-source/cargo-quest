@@ -500,3 +500,6 @@ body.vet #speed .hint{display:none}
 #lockRet b{top:30px;left:-40px}
 /* le bouton d'action passe au-dessus du bandeau de jauges */
 
+/* fiches du hangar / chantier : le panneau défile quand son contenu dépasse */
+.dbody>.split.fit>.pvbox{overflow-y:auto!important;overscroll-behavior:contain}
+.dbody>.split.fit>.pvbox>.pvinfo,.dbody>.split.fit>.pvbox>.pvside{overflow:visible!important;max-height:none!important}
