@@ -1,0 +1,11 @@
+// node essai.mjs sortie largeur hauteur vue1,vue2… : captures de la visionneuse
+import fs from 'fs';import path from 'path';import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('/home/claude/.npm-global/lib/node_modules/playwright');
+const [,,out,W,H,vues,extra]=process.argv,three='/root/.cache/modelisation-3d/node_modules/three';fs.mkdirSync(out,{recursive:true});
+const args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'];let b;try{b=await chromium.launch({args});}catch{b=await chromium.launch({args,executablePath:'/usr/bin/google-chrome'});}
+const p=await b.newPage({viewport:{width:+W,height:+H},hasTouch:+W<600});p.on('pageerror',e=>console.log('ERREUR page :',e.message));p.on('console',q=>{if(['error','warning'].includes(q.type())&&!/ERR_|favicon|GPU stall/.test(q.text()))console.log(q.type(),q.text().slice(0,600));});
+const T={'.html':'text/html','.jpg':'image/jpeg','.json':'application/json','.glb':'model/gltf-binary','.js':'text/javascript'};
+await p.route('**/*',r=>{const u=new URL(r.request().url()),i=u.href.indexOf('/three@');if(i>0)return r.fulfill({path:three+'/'+u.href.slice(i+1).split('/').slice(1).join('/'),contentType:'text/javascript'});if(u.host==='m'){const f='site'+(u.pathname==='/'?'/index.html':u.pathname);return fs.existsSync(f)?r.fulfill({path:f,contentType:T[path.extname(f)]}):r.fulfill({status:404,body:''});}return r.abort();});
+await p.addInitScript(()=>{window.__test=1;});await p.goto('http://m/');await p.waitForFunction(()=>window.__pret,null,{timeout:180000});
+for(const v of (vues||'').split(',').filter(Boolean)){const t=Date.now(),o=extra&&JSON.parse(extra)[v]||{},d=await p.evaluate(([v,o])=>window.__vue(o.p?null:v,innerWidth,innerHeight,o),[v,o]);fs.writeFileSync(`${out}/${v.replace(/[^a-z0-9]/gi,'_')}.jpg`,Buffer.from(d.split(',')[1],'base64'));console.log(v,Date.now()-t,'ms');}
+if(process.env.PAGE){await p.evaluate(()=>window.__vue("Vue d'ensemble",0,0));if(process.env.PAGE==='pan')await p.click('#bR');await p.waitForTimeout(900);await p.screenshot({path:`${out}/page.png`});}
+console.log(JSON.stringify(await p.evaluate(()=>({t:__k.R.info.render.triangles,g:__k.R.info.memory}))));await b.close();
