@@ -6,6 +6,7 @@
    Ajouter un hangar : déposer ses données et compléter HG_MODELES avec la clé de thème (voir HGT dans p22). */
 (function(){
 const HG_MODELES={ice:typeof HG_GIVRE!=='undefined'?HG_GIVRE:null};
+HG.surMesure=HG_MODELES;// le grand hangar (p47b) laisse la place à ces thèmes
 const ENVERGURE=21;
 const bas=()=>typeof gfxLevel!=='undefined'&&gfxLevel==='low';
 const octets=b=>{const s=atob(b),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer;};

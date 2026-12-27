@@ -61,11 +61,11 @@ const ET=Array.from({length:240},()=>({v:0,p:new V3(),d:new V3()}));let ie=0;
 function etincelle(o,n,k){const e=ET[ie++%ET.length];e.p.copy(o);e.d.set(Math.random()-.5,Math.random()*.75+.05,Math.random()-.5).normalize().addScaledVector(n,.75).multiplyScalar(k*(.9+Math.random()*2.3));e.v=e.m=.25+Math.random()*.6;e.l=k*(.0055+Math.random()*.006);}
 
 /* ---------- postes de travail relevés sur la coque réelle ---------- */
-const N=8,grp=new THREE.Group(),DR=[];grp.visible=false;scene.add(grp);
+const N=8,grp=new THREE.Group(),DR=[];grp.userData.quai=1;grp.visible=false;scene.add(grp);
 let postes=[],prof=null,ech=1,sol=0,boost=0,hull0=0,arrive=false,corps=null;
 const TAU=Math.PI*2,mod=(a,b)=>((a%b)+b)%b;
 // calcul étalé : 4 ms par image au plus, les drones entrent quand c'est prêt
-function* releve(){const c=HG.shipC.clone(),ms=[];ech=HG.ext*.108;sol=HG.pos.y+.72*HG.s;PS.body.updateWorldMatrix(true,true);
+function* releve(){const c=HG.shipC.clone(),ms=[];ech=HG.ext*.108;sol=HG.pos.y+(HG.hs||.72)*HG.s;PS.body.updateWorldMatrix(true,true);
  PS.body.traverse(o=>{const m=o.material;if(!o.isMesh||!o.visible||!m||Array.isArray(m)||m.transparent||m.isMeshBasicMaterial||m.isShaderMaterial||!o.geometry.attributes.position)return;ms.push(o);});
  // points de la coque : silhouette vue de dessus et contrôle des distances
  prof=new Float32Array(24).fill(HG.ext*.12);let haut=-1e9,bas=1e9;const pc=[];for(const o of ms){const p=o.geometry.attributes.position,st=Math.max(1,Math.floor(p.count/2500));for(let i=0;i<p.count;i+=st){a1.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);const x=a1.x-c.x,z=a1.z-c.z,k=Math.floor(mod(Math.atan2(z,x),TAU)/TAU*24)%24,d=Math.hypot(x,z);pc.push(a1.x,a1.y,a1.z);if(d>prof[k])prof[k]=d;if(a1.y>haut)haut=a1.y;if(a1.y<bas)bas=a1.y;}}
@@ -131,7 +131,7 @@ function anime(dt){dr.setFromMatrixColumn(camera.matrixWorld,0);ht.setFromMatrix
     const l=d.marques[d.marques.length-1];if(!l||l.p.distanceTo(d.W)>.035*z){d.marques.push({p:d.W.clone(),t:0});if(d.marques.length>14)d.marques.shift();}else l.t=0;}}
   // le métal soudé rougeoie puis refroidit
   for(const q of d.marques){q.t+=dt;const h=Math.exp(-q.t/1.5);if(h>.03)halo(q.p,.06*z,[1.5*h,.5*h*h,.12*h*h*h,.9],.03*z);}d.marques=d.marques.filter(q=>q.t<6);}
- for(const s of ET){if(s.v<=0)continue;s.v-=dt;s.d.y-=5.5*ech*dt;s.d.multiplyScalar(1-.8*dt);s.p.addScaledVector(s.d,dt);if(s.p.y<sol&&s.d.y<0&&Math.hypot(s.p.x-c.x,s.p.z-c.z)<7.6*HG.s){s.p.y=sol;s.d.y*=-.35;s.d.x*=.6;s.d.z*=.6;}const t=s.v/s.m,k=Math.min(1,t*2.4)*2.2;P0.copy(s.p).addScaledVector(s.d,-.03);trait(P0,s.p,s.l*.3,s.l,[k,.3*k*t,.05*k*t*t,.35],[1.15*k,(.25+.7*t)*k,(.05+.75*t*t)*k,1]);}
+ for(const s of ET){if(s.v<=0)continue;s.v-=dt;s.d.y-=5.5*ech*dt;s.d.multiplyScalar(1-.8*dt);s.p.addScaledVector(s.d,dt);if(s.p.y<sol&&s.d.y<0&&Math.hypot(s.p.x-c.x,s.p.z-c.z)<(HG.hr||7.6)*HG.s){s.p.y=sol;s.d.y*=-.35;s.d.x*=.6;s.d.z*=.6;}const t=s.v/s.m,k=Math.min(1,t*2.4)*2.2;P0.copy(s.p).addScaledVector(s.d,-.03);trait(P0,s.p,s.l*.3,s.l,[k,.3*k*t,.05*k*t*t,.35],[1.15*k,(.25+.7*t)*k,(.05+.75*t*t)*k,1]);}
  const g=FX.m.geometry;g.setDrawRange(0,FX.n*6);for(const a of['position','col','uw'])g.attributes[a].needsUpdate=true;}
 
 /* ---------- branchements ---------- */

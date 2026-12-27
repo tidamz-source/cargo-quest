@@ -57,7 +57,7 @@ function poser(r,dt){const t=(RB.t+r.ph)%8;VOL(t,_a);const av=r.av,so=r.sou;if(a
 /* ---------- relevé de la coque : enveloppe de vol (rayon sûr par direction) et cases occupées ---------- */
 const NA=36,NE=18,_p=new V3(),_q3=new V3(),_n=new V3(),_m3=new THREE.Matrix3();
 const dirAE=(a,e,o)=>o.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
-function releve(){const k=RB.k=clamp(HG.ext*.108,.72,1.9),C=RB.C.copy(HG.shipC),s=HG.s;RB.sol=HG.pos.y+.72*s;RB.plaf=HG.pos.y+14*s;
+function releve(){const k=RB.k=clamp(HG.ext*.108,.72,1.9),C=RB.C.copy(HG.shipC),s=HG.s;RB.sol=HG.pos.y+(HG.hs||.72)*s;RB.plaf=HG.pos.y+(HG.hp||14)*s;
   const H=new Float32Array(NA*NE),vx=RB.vox=new Set(),q=RB.vq=.22*k,mes=RB.mes=[];ship.updateMatrixWorld(true);
   const pt=(x,y,z)=>{vx.add(Math.round(x/q)+','+Math.round(y/q)+','+Math.round(z/q));const dx=x-C.x,dy=y-C.y,dz=z-C.z,r=Math.hypot(dx,dy,dz);if(r<1e-4)return;const a=((Math.atan2(dx,dz)/6.28318+1)%1)*NA,e=(Math.asin(clamp(dy/r,-1,1))/Math.PI+.5)*NE,i=Math.min(NE-1,e|0)*NA+(a|0)%NA;if(r>H[i])H[i]=r;};
   const a=new V3(),b=new V3(),c=new V3(),pas=HG.ext*.045;let n=0;
@@ -100,7 +100,7 @@ function etTick(dt){const k=RB.k;let vis=false;ET.L.forEach((s,i)=>{const j=i*6;
 
 /* ---------- mise en place et mouvement ---------- */
 function installe(){const n0=RB_OU[P.at]||0;RB.n=gfxLevel==='low'?Math.min(2,n0):n0;if(!RB.n){if(RB.g)RB.g.visible=false;return;}
-  if(!RB.g){RB.g=new THREE.Group();scene.add(RB.g);etInit();}while(RB.L.length<RB.n)RB.L.push(robot());
+  if(!RB.g){RB.g=new THREE.Group();RB.g.userData.quai=1;scene.add(RB.g);etInit();}while(RB.L.length<RB.n)RB.L.push(robot());
   if(MOD&&gfxLevel!=='low'&&!MOD.A.envMap&&ENV){MOD.A.envMap=ENV;MOD.A.needsUpdate=true;}
   releve();const ca=Math.atan2(camera.position.x-RB.C.x,camera.position.z-RB.C.z);RB.L.forEach((r,i)=>{r.g.visible=i<RB.n;r.arc.visible=false;if(i>=RB.n)return;r.g.scale.setScalar(RB.k);r.but=null;r.et='attend';r.t=.15+i*.8;r.sou=0;r.av=0;r.att=0;
     // déjà autour du vaisseau, dans le champ de la caméra
