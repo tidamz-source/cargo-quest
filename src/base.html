@@ -456,6 +456,7 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -3816,9 +3817,10 @@ const rarTag=r=>`<span class="tag" style="background:${RCOL[r]};color:#000">${RA
 
 /* ---------- accès aux vaisseaux ---------- */
 function condOK(c){if(!c)return true;const any=Object.keys(FACT).some(f=>frepLvl(f)>=3);
-  return c==='free'?frepLvl('free')>=3:c==='mine'?frepLvl('mine')>=3:c==='quest'?!!(P.q&&P.q.done):c==='anyfac'?any:c==='nova'?pilotLvl()>=18&&!!(P.q&&P.q.done)&&any:true;}
+  return c==='free'?frepLvl('free')>=3:c==='mine'?frepLvl('mine')>=3:c==='quest'?(P.camp==='esp'||!!(P.q&&P.q.done)):c==='anyfac'?any:c==='nova'?pilotLvl()>=18&&(P.camp==='esp'||!!(P.q&&P.q.done))&&any:true;}
 const CONDT={free:'Fraternité du Vide : Honoré',mine:'Compagnie Orion : Honoré',quest:'Terminer « Le Dernier Colis »',anyfac:'Être Honoré par une faction',nova:'Niveau 18, « Le Dernier Colis » terminé et une faction Honoré'};
-function shipLockWhy(d){if(pilotLvl()<RLVL[d.r])return `Niveau de pilote ${RLVL[d.r]} requis`;if(d.cond&&!condOK(d.cond))return CONDT[d.cond];return '';}
+const condTxt=c=>P.camp==='esp'&&c==='nova'?'Niveau 18 et une faction Honoré':CONDT[c];
+function shipLockWhy(d){if(pilotLvl()<RLVL[d.r])return `Niveau de pilote ${RLVL[d.r]} requis`;if(d.cond&&!condOK(d.cond))return condTxt(d.cond);return '';}
 const shipValue=()=>Math.round((P.shipPaid||SH().price*0.35)*(0.8-0.3*(P.wear||0)/100));
 const modsValue=()=>P.mods.reduce((a,x)=>a+Math.round(itemVal(x)*0.6),0);
 const tradeValue=()=>shipValue()+modsValue();
@@ -3853,7 +3855,7 @@ yardTab=function(){const cur=SH(),here=P.sys,sel=SC[yardSel||cur.id],tv=tradeVal
   const own=sel.id===cur.id,lock=shipLockWhy(sel),net=shipPriceR(sel)-tv,here2=sold(sel),fit=own?'':shipFitNew(sel.id);
   const why=own?'':!here2?`Vendu à : ${sel.at.map(s=>known(s)?S[s].station:'un lieu que tu ne connais pas').join(', ')}`:lock||fit||(P.credits<net?`Il manque ${fmt(net-P.credits)} cr`:'');
   const det=`<div class="pvinfo"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${radarSVG(shipStats(sel),own?null:effStats(),RCOL[sel.r])}<div style="flex:1;min-width:180px">${rarTag(sel.r)} <b>${esc(sel.name)}</b> <span class="muted">· ${esc(sel.cat)} · grille ${slotsOf(sel.id)} cases · ${sel.tank} de carburant · niveau ${RLVL[sel.r]}</span>
-    ${sel.perk?`<p class="sub" style="color:var(--yel)">${esc(sel.perk)}</p>`:''}${statTable(shipStats(sel),own?null:effStats())}${handling(sel)}${sel.cond?`<p class="sub">Condition : ${esc(CONDT[sel.cond])} ${condOK(sel.cond)?'<span class="okc">✓</span>':'<span class="warn">✗</span>'}</p>`:''}</div></div>
+    ${sel.perk?`<p class="sub" style="color:var(--yel)">${esc(sel.perk)}</p>`:''}${statTable(shipStats(sel),own?null:effStats())}${handling(sel)}${sel.cond&&!(P.camp==='esp'&&sel.cond==='quest')?`<p class="sub">Condition : ${esc(condTxt(sel.cond))} ${condOK(sel.cond)?'<span class="okc">✓</span>':'<span class="warn">✗</span>'}</p>`:''}</div></div>
     ${own?'<span class="muted">C\'est ton vaisseau. Le gris du radar montre tes stats actuelles avec tes modules actifs quand tu regardes un autre modèle.</span>':`<p class="sub">Vente relais : reprise de ton ${esc(cur.name)} ${fmt(shipValue())} cr + modules installés ${fmt(modsValue())} cr = <b>${fmt(tv)} cr</b>. Les modules de l'entrepôt sont conservés.</p>
     <div class="bb" style="justify-content:flex-start"><button class="btn" data-act="x-buyship" data-k="${sel.id}" ${why?'disabled':''}>${net>=0?`Échanger · ${fmt(net)} cr à payer`:`Échanger · +${fmt(-net)} cr`}</button><small class="muted">Prix ${fmt(shipPriceR(sel))} cr</small></div>${why?`<small class="why">${esc(why)}</small>`:''}`}</div>`;
   return `${tabs}<div class="split"><div class="lst">${list}</div><div class="pvbox"><div class="pvslot sm" id="pvslot"><span class="pvcap">${esc(sel.name)} · ${RAR[sel.r]}</span></div>${det}</div></div>
