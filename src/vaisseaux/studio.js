@@ -1,0 +1,3 @@
+// studio : plafonnier, deux bandes latérales, contre-jour froid
+export function studio(T,R){const s=new T.Scene();s.add(new T.Mesh(new T.BoxGeometry(20,12,20),new T.MeshBasicMaterial({color:new T.Color(.3,.31,.33),side:T.BackSide})));const p=(w,h,x,y,z,k,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m);};
+p(10,7,0,5.8,0,4.2);p(2.2,9,-9.5,1.5,-3,7,0xfff0dc);p(1.6,9,9.5,1.5,3,6,0xcfe2ff);p(12,1.6,0,2.5,9.5,4,0xbfd6ff);p(9,1.6,0,1.5,-9.6,3);p(20,20,0,-5.9,0,.55);const g=new T.PMREMGenerator(R),t=g.fromScene(s,.03).texture;g.dispose();return t;}

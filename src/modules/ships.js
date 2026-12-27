@@ -101,8 +101,8 @@ const FLEET=[
  ['spectre','Spectre',4,'V','scion',260,86,50,6,10,260,180,270000,['veil'],{scan:0.35,cond:'anyfac',perk:'Spectre : risque de scan −35 points'}],
  ['solenn','Solenn',4,'V','vireo',40,82,110,14,8,340,230,290000,['lumen'],{sc:[1.1,1,1.1],regen:1.5,jump:11,cond:'quest',perk:'L\'héritage d\'Ada : autoréparation et saut à 11'}],
  ['clepsydre','Clepsydre',2,'X','needle',0,88,16,2,4,105,135,74000,['corvus','sablier'],{jump:12,perk:'Nacelles en sablier : saut à 12 de carburant'}],
- ['margrave','Margrave',2,'C','bastion',0,48,130,2,4,300,210,88000,['prime','sablier'],{sc:[1.1,1.1,1.1],seal:0.5,perk:'Conteneurs scellés : la cargaison vieillit deux fois moins vite'}],
- ['margrave2','Margrave',3,'C','bastion',0,52,170,3,5,380,240,152000,['sablier','aval'],{sc:[1.15,1.1,1.15],seal:0.25,perk:'Conteneurs scellés : la cargaison vieillit quatre fois moins vite'}],
+ ['margrave','Margrave',2,'C','bastion',0,48,130,2,4,300,210,88000,['prime','sablier'],{sc:[1.1,1.1,1.1],scan:0.1,perk:'Conteneurs scellés : risque de scan −10 points'}],
+ ['margrave2','Margrave',3,'C','bastion',0,52,170,3,5,380,240,152000,['sablier','aval'],{sc:[1.15,1.1,1.15],scan:0.2,perk:'Conteneurs scellés : risque de scan −20 points'}],
  ['aube','Aube',3,'P','bourdon',0,62,30,14,3,200,190,168000,['aval'],{sc:[1.1,1.1,1.1],paxK:1.3,perk:'Anneau habité : primes de passagers +30 %'}],
  ['nova','Nova Prime',4,'V','manta',310,95,160,20,10,450,260,340000,['lumen','veil'],{sc:[1.15,1.1,1.15],dmg:0.7,regen:1,jump:10,cond:'nova',perk:'Le vaisseau ultime : dégâts −30 %, autoréparation, saut à 10'}],
 ];

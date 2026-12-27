@@ -82,7 +82,7 @@ function opInit(it){const op=it.op,r={key:it.key,it,op,objs:[],mks:[],sus:0,t:0,
   if(op.kind==='filature'){const pts=[c.clone()];let p0=c.clone();for(let i=0;i<3;i++){let d;for(let k=0;k<12;k++){d=p0.clone().add(new V3(rnd(-1,1),rnd(-0.12,0.12),rnd(-1,1)).normalize().multiplyScalar(rnd(320,480)));if(d.length()<820&&d.length()>240)break;}pts.push(d);p0=d;}
     r.path=pts;r.leg=0;r.tg=rtAdd(r,shipMesh(op.ship||'caboteur',1));r.tg.position.copy(c);r.look=0;r.lost=0;r.check=rnd(10,16);}
   else if(op.kind==='infiltration'){r.pat=orbit(r,op.n+1,op.R*detK()*1.25,op.R*2.3);r.dl=0;r.core=rtAdd(r,podMesh(col));r.core.position.copy(c);r.core.scale.setScalar(1.6);}
-  else if(op.kind==='extraction'){r.pod=rtAdd(r,podMesh(0x8fe36b));r.pod.position.copy(c);r.hooked=false;}
+  else if(op.kind==='extraction'){r.pod=rtAdd(r,capsuleMesh());r.pod.position.copy(c);r.hooked=false;}
   else if(op.kind==='mouchard'){r.tg=rtAdd(r,shipMesh(op.ship||'atlas',1.1));r.tg.position.copy(c);r.vel=new V3(rnd(-1,1),0,rnd(-1,1)).normalize().multiplyScalar(8+op.stars*2);
     r.pat=orbit(r,Math.max(0,op.n-1),op.R*1.3,op.R*1.9);r.tring=rtAdd(r,ringMesh(op.R*0.8*detK(),0xf2b632));r.bugged=false;r.li=0;}
   else if(op.kind==='sabotage'){r.tg=rtAdd(r,shipMesh(op.ship||'mastodonte',2.2));r.tg.position.copy(c);r.pat=orbit(r,op.n,op.R*detK()*1.45,op.R*2.4);r.armed=false;r.fuse=0;}
