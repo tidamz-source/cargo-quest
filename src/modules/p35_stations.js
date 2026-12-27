@@ -240,6 +240,7 @@ const _bsfK2=buildStationFor;
  def('aval',{c1:0x8c5a44,c2:0xd59a3a,glow:0xffb070,len:96,cz:10},()=>{const g=window.avalStage?Math.max(0,Math.min(2,avalStage())):2;return ['aval'+g,CQ2_AVAL[g]];});
  STMAP.sablier='sablier';STMAP.aval='aval';})();
 /* NEWST-END */
+/* VOILE-START */(function(){const D0=STN.voile;if(!D0)return;STN.voile=Object.assign({},D0,{id:'st_voile2',f:'veil',main:true,paint(){},baked:1,B:{xm:42,z0:-50,z1:42,y0:-30,y1:52},c1:0x6a6278,c2:0xa83c8a,glow:0xff4fd8,glow2:0xffb35c,eng:[],len:112,cz:0,build(K){if(window.CQ2_VOILE)CQM.build(K,'voile',window.CQ2_VOILE,window.VOILE_S);else D0.build(K);}});})();/* VOILE-END */
 buildStationFor=function(st,col){const key=STMAP[st.id];if(!key||!STN[key])return _bsfK2(st,col);const D=STN[key];let lod;
   try{lod=SHIPKIT.make(D,{c1:D.c1,c2:D.c2,noInk:true,loD:700});}catch(e){console.warn('station',st.id,e);return _bsfK2(st,col);}
   const anims=[];for(const lv of lod.levels){const r=lv.object;anims.push(...(r.userData.anims||[]));}
