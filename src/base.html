@@ -452,6 +452,9 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -7880,7 +7883,7 @@ window.OPK=OPK;
 const OPHELP={filature:'Suis la cible sans t\'approcher à moins de 90 u, et sans la perdre au-delà de 420 u. Quand elle vérifie ses arrières, recule ou passe en camouflage.',
   infiltration:'Atteins le point central sans être repéré par les patrouilles (cercles violets), reste dessus pendant le téléchargement, puis ressors de la zone.',
   extraction:'Rejoins la capsule, ralentis et arrime-la au grappin, puis quitte la zone ou saute vers un autre système. Des intercepteurs arrivent dès l\'arrimage.',
-  mouchard:'Approche la cible à portée de ton lanceur sans être repéré, tire le mouchard, puis reste à moins de 450 u pendant l\'écoute.',
+  mouchard:'La cible voit devant elle (cône orange) et tout autour d\'elle de très près (cercle jaune) : arrive par l\'arrière, dans son angle mort, à portée de ton lanceur, tire le mouchard, puis écoute à moins de 650 u : reste dans son sillage, ou au large, au-delà des escorteurs qui tournent autour d\'elle.',
   sabotage:'Pose la charge sur la cible (à moins de 40 u), puis éloigne-toi au-delà de 240 u avant l\'explosion. Les gardes réagissent ensuite.',
   rdv:'Rejoins le point de rendez-vous, arrête-toi et attends le contact sans te faire voir des drones de surveillance.'};
 function opReq(op){const r=[],s=op.stars||1,pk=PROTO_FOR[op.kind];
@@ -7926,15 +7929,16 @@ function opInit(it){const op=it.op,r={key:it.key,it,op,objs:[],mks:[],sus:0,t:0,
   else if(op.kind==='infiltration'){r.pat=orbit(r,op.n+1,op.R*detK()*1.25,op.R*2.3);r.dl=0;r.core=rtAdd(r,podMesh(col));r.core.position.copy(c);r.core.scale.setScalar(1.6);}
   else if(op.kind==='extraction'){r.pod=rtAdd(r,capsuleMesh());r.pod.position.copy(c);r.hooked=false;}
   else if(op.kind==='mouchard'){r.tg=rtAdd(r,shipMesh(op.ship||'atlas',1.1));r.tg.position.copy(c);r.vel=new V3(rnd(-1,1),0,rnd(-1,1)).normalize().multiplyScalar(8+op.stars*2);
-    r.pat=orbit(r,Math.max(0,op.n-1),op.R*1.3,op.R*1.9);r.tring=rtAdd(r,ringMesh(op.R*0.8*detK(),0xf2b632));r.bugged=false;r.li=0;}
+    r.pat=orbit(r,Math.max(0,op.n-1),op.R*2.15,op.R*2.7);r.tring=rtAdd(r,ringMesh(op.R*0.35*detK(),0xf2b632));r.bugged=false;r.li=0;
+      {const R=op.R*0.9*detK()/1.1,g=new THREE.CircleGeometry(R,28,Math.PI/2-1.05,2.1);g.rotateX(-Math.PI/2);const fan=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xff9a3d,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));fan.position.y=-0.5;r.tg.add(fan);r.fan=fan;}}
   else if(op.kind==='sabotage'){r.tg=rtAdd(r,shipMesh(op.ship||'mastodonte',2.2));r.tg.position.copy(c);r.pat=orbit(r,op.n,op.R*detK()*1.45,op.R*2.4);r.armed=false;r.fuse=0;}
   else if(op.kind==='rdv'){r.pat=orbit(r,op.n,op.R*detK()*1.3,op.R*2.2,'moineau',0.7);r.w=0;r.beacon=rtAdd(r,ringMesh(40,0xff7ae5));r.beacon.position.copy(c);}
   OPR[it.key]=r;return r;}
-function sensors(r){const L=[];if(r.pat)for(const s of r.pat)L.push([s.g.position,r.op.R*detK()]);
-  if(r.op.kind==='mouchard'&&r.tg)L.push([r.tg.position,r.op.R*0.8*detK()]);
+function sensors(r){const L=[],mo=r.op.kind==='mouchard';if(r.pat)for(const s of r.pat)L.push([s.g.position,r.op.R*detK()*(mo?0.75:1)]);
+  if(mo&&r.tg){const to=ship.position.clone().sub(r.tg.position),fw=r.vel.clone().normalize(),front=to.lengthSq()>1&&fw.angleTo(to)<1.05;L.push([r.tg.position,r.op.R*(front?0.9:0.35)*detK()]);}
   if(r.op.kind==='filature'&&r.tg&&r.look>0)L.push([r.tg.position,210*detK()]);return L;}
 function opDetect(r,dt){if(abOn('camo')){r.sus=Math.max(0,r.sus-25*dt);return;}let rate=0;
-  for(const [p,R] of sensors(r)){const d=p.distanceTo(ship.position);if(d<R)rate+=30+(1-d/R)*170;}
+  for(const [p,R] of sensors(r)){const d=p.distanceTo(ship.position);if(d<R)rate+=20+(1-d/R)*110;}
   if(rate>0)r.sus=Math.min(100,r.sus+rate*dt*(abOn('jam')?PROTO.jam.k[pLv('jam')]:1));else r.sus=Math.max(0,r.sus-(hasR('ghost2')?36:18)*dt);
   if(r.sus>=100)opFail(r,'Tu as été repéré !');}
 function opFail(r,why){if(r.phase==='fail'||r.phase==='ok')return;r.phase='fail';r.failT=0;sfx.alert();toast(`Opération compromise · ${why}`,'bad');const k=r.it.story!=null?'q'+r.it.story:'c'+(r.it.m&&r.it.m.id);const E=espS();E.fails[k]=(E.fails[k]||0)+1;
@@ -7976,9 +7980,9 @@ function step(r,dt){const op=r.op,sp=ship.position,dc=sp.distanceTo(r.c);moveOrb
   if(op.kind==='extraction'){if(r.hooked){const back=new V3(0,0,1).applyQuaternion(ship.quaternion).multiplyScalar(PS.body&&PS.body.userData.len?PS.body.userData.len*0.7+4:10);r.pod.position.lerp(sp.clone().add(back),Math.min(1,dt*6));
       if(pLv('grap')<3)P.speed=Math.min(P.speed,maxSpd()*0.8);if(dc>900)opWin(r);}
     else{r.pod.rotation.y+=dt*0.6;r.pod.userData.l.visible=Math.sin(T*5)>0;}return;}
-  if(op.kind==='mouchard'){const tg=r.tg;tg.position.addScaledVector(r.vel,dt);lookFrom(tg,tg.position,tg.position.clone().add(r.vel));r.tring.position.copy(tg.position);r.tring.visible=true;r.zm.pos.copy(tg.position);
+  if(op.kind==='mouchard'){const tg=r.tg;r.vel.applyAxisAngle(UP,0.04*dt);tg.position.addScaledVector(r.vel,dt);lookFrom(tg,tg.position,tg.position.clone().add(r.vel));r.tring.position.copy(tg.position);r.tring.visible=true;r.zm.pos.copy(tg.position);
     r.c.copy(tg.position);opDetect(r,dt);const d=tg.position.distanceTo(sp);r.dist=d;
-    if(r.bugged){if(d<450){r.li+=dt;if(r.li>=op.listen)opWin(r);}else{r.li=Math.max(0,r.li-dt*2);}}return;}
+    if(r.bugged){if(d<650){r.li+=dt;if(r.li>=op.listen)opWin(r);}else{r.li=Math.max(0,r.li-dt*2);}}return;}
   if(op.kind==='sabotage'){opDetect(r,dt);if(r.armed){r.fuse-=dt;if(r.fuse<=0){r.armed=false;burst(r.tg.position,0xff7a1a,90,60,6);burst(r.tg.position,0xffd08a,50,40,4);sfx.boom();shake=1.2;
         const d=r.tg.position.distanceTo(sp);if(d<240){const dmg=Math.round(maxHull()*0.45*(1-d/240)*(pLv('charge')>=3?1.3:1));P.hull=Math.max(1,P.hull-dmg);toast(`Pris dans le souffle : coque −${dmg}`,'bad');}
         r.tg.visible=false;const n=1+Math.floor(op.stars/2);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},800+i*600);opWin(r);}}return;}
@@ -8002,7 +8006,7 @@ function hud(sh){if(!opHud){opHud=document.createElement('div');opHud.id='opHud'
     if(op.kind==='filature'){lines=r.phase==='go'?'Approche la zone : la cible va démarrer':`Distance ${Math.round(r.dist||0)} u · reste entre 90 et 420 u${r.lost>0.5?` · signal perdu ${Math.ceil(8-r.lost)} s`:''}${r.look>0?' · ELLE REGARDE':''}`;}
     else if(op.kind==='infiltration')lines=r.phase==='go'?(r.dl>0?`Téléchargement ${Math.round(r.dl/op.down*100)} %`:'Atteins le point central, ralentis sous 16 u/s'):'Ressors de la zone (520 u)';
     else if(op.kind==='extraction')lines=r.hooked?`Capsule arrimée · éloigne-toi : ${Math.round(Math.max(0,900-ship.position.distanceTo(r.c)))} u`:'Rejoins la capsule et arrime-la';
-    else if(op.kind==='mouchard')lines=r.bugged?`Écoute ${Math.round(r.li/op.listen*100)} % · reste à moins de 450 u (${Math.round(r.dist||0)} u)`:`Approche à ${PROTO.bug.range[pLv('bug')]} u sans être vu`;
+    else if(op.kind==='mouchard')lines=r.bugged?`Écoute ${Math.round(r.li/op.listen*100)} % · reste dans son sillage ou au large des escorteurs, à moins de 650 u (${Math.round(r.dist||0)} u)`:`Approche par l'arrière (angle mort) à ${PROTO.bug.range[pLv('bug')]} u, hors du cône orange`;
     else if(op.kind==='sabotage')lines=r.armed?`Explosion dans ${Math.ceil(r.fuse)} s · éloigne-toi au-delà de 240 u`:'Approche la cible et pose la charge';
     else if(op.kind==='rdv')lines=r.w>0?`Contact en approche ${Math.round(r.w/op.wait*100)} %`:'Arrête-toi au point de rendez-vous';
     bar=s;}
