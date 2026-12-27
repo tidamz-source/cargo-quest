@@ -434,6 +434,14 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
+
+
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -1187,7 +1195,7 @@ function routeInfo(m,from){
   const p=path(from,stSys(m.to));return {legs:p,jumps:p.length-1,time:estTime(p)+(ST[m.to]&&!ST[m.to].main?12:0)};
 }
 const flyMs=()=>P.missions.filter(m=>m.type!=='quest'&&!m.qs);
-const tracked=()=>P.missions.find(m=>m.id===P.tracked)||flyMs()[0]||P.missions.find(m=>m.type==='quest'||m.qs!=null)||null;
+const tracked=()=>P.missions.find(m=>m.id===P.tracked)||(window.mPile?window.mPile(flyMs()):flyMs())[0]||null;
 function objective(m){
   if(m.type==='order'){const have=P.cargo[m.good]||0;if(have>=m.qty)return {sys:stSys(m.to),st:m.to,label:`Accoster à ${ST[m.to].name} et livrer`};
     const prod=nearestProducer(m.good,P.sys);return {sys:prod,st:prod,label:`Acheter ${m.qty-have} ${G[m.good].name} à ${S[prod].station}`,then:`Rapporter à ${ST[m.to].name}`};}
@@ -2572,7 +2580,7 @@ function deliver(id){
     if(nx){m.to=nx.st;P.credits+=bd.total;sfx.cash();renderDock();showSheet(`<header><span class="tag t-multi">Tournée</span><h2>Étape validée</h2></header><p class="muted">${esc(mDesc(m))}</p>
       <table class="pay">${bd.lines.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n ${v<0?'neg':''}">${v<0?'−':'+'}${fmt(Math.abs(v))} cr</td></tr>`).join('')}<tr class="tot"><td>Versé pour cette étape</td><td class="n">+${fmt(bd.total)} cr</td></tr></table>
       <p class="muted">Prochaine étape : ${esc(stName(nx.st))} (${esc(S[stSys(nx.st)].name)}).</p><footer><span></span><button class="btn" data-act="close">Continuer</button></footer>`);return;}}
-  P.credits+=bd.total;P.missions=P.missions.filter(x=>x!==m);const rg=m.type==='smug'?0:Math.max(2,Math.round(m.reward/120))*(m.left<0?0.5:1)|0;if(rg)addRep(stSys(m.to),rg);if(P.tracked===m.id)P.tracked=P.missions[0]?P.missions[0].id:null;
+  P.credits+=bd.total;P.missions=P.missions.filter(x=>x!==m);const rg=m.type==='smug'?0:Math.max(2,Math.round(m.reward/120))*(m.left<0?0.5:1)|0;if(rg)addRep(stSys(m.to),rg);if(P.tracked===m.id)P.tracked=null;
   dockMsgs=dockMsgs.filter(x=>!/à livrer ici/.test(x.text));sfx.cash();renderDock();
   showSheet(`<header><span class="tag t-${m.type}">${mTitle(m)}</span><h2>Fiche de paiement</h2></header>
    <p class="muted">${esc(mDesc(m))}</p>
@@ -2594,7 +2602,7 @@ function undock(){setTimeout(save,0);
 }
 function tow(){
   const fee=Math.min(6000,Math.round(P.credits*0.2)),lost=P.missions.filter(m=>m.type!=='order'&&!m.notimer).length;
-  P.credits-=fee;P.cargo={};P.missions=P.missions.filter(m=>m.type==='order'||m.notimer);P.tracked=P.missions[0]?P.missions[0].id:null;P.hull=Math.round(maxHull()*0.4);P.fuel=Math.max(P.fuel,30);
+  P.credits-=fee;P.cargo={};P.missions=P.missions.filter(m=>m.type==='order'||m.notimer);P.tracked=null;P.hull=Math.round(maxHull()*0.4);P.fuel=Math.max(P.fuel,30);
   enemies.slice().forEach(removeEnemy);burst(ship.position,0xff7a1a,50,30,3);sfx.boom();
   const t={bad:true,text:`Coque détruite ! Remorquage jusqu'à ${stName(P.lastStation)} : ${fmt(fee)} cr. Soute perdue${lost?', '+lost+' mission'+(lost>1?'s':'')+' échouée'+(lost>1?'s':''):''}.`};
   if(P.sys!==stSys(P.lastStation))loadSystem(stSys(P.lastStation));dock(t,P.lastStation);
@@ -2744,7 +2752,7 @@ function buyShip(id){if(id===P.shipId||shipFit(id)||shipLock(SC[id]))return;cons
 function accept(id){const b=boards[P.at];const m=b.list.find(x=>x.id===id);if(!m||canAccept(m))return;m.left=m.time;P.missions.push(m);b.list=b.list.filter(x=>x!==m);
   const t=tracked();if(!P.tracked||t===m||!P.missions.some(x=>x.id===P.tracked))P.tracked=m.id;sfx.click();closeSheet();renderDock();
   toast(P.tracked===m.id?'Mission acceptée et suivie : '+steps(m)[0].label:'Mission acceptée','good');sfx.ok();}
-function abandon(id){const m=P.missions.find(x=>x.id===id);if(!m)return;P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=P.missions[0]?P.missions[0].id:null;toast('Mission abandonnée');renderDock();}
+function abandon(id){const m=P.missions.find(x=>x.id===id);if(!m)return;P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=null;toast('Mission abandonnée');renderDock();}
 function trade(g,n){const sid=P.sys,m=market[sid][g];if(!m||evActive('greve',sid))return;let done=0;
   if(n>0){for(let i=0;i<n;i++){const p=buyP(sid,g);if(m.stock<1||P.credits<p||freeCargo()<1||shortage(sid,g))break;P.credits-=p;m.stock-=1;P.cargo[g]=(P.cargo[g]||0)+1;done++;}if(done)sfx.click();}
   else{const k=n===0?(P.cargo[g]||0):-n;for(let i=0;i<k;i++){if(!(P.cargo[g]>0))break;const p=sellP(sid,g);P.credits+=p;m.stock+=1;P.cargo[g]--;done++;}if(!P.cargo[g])delete P.cargo[g];if(done)sfx.cash();}
@@ -5162,7 +5170,9 @@ renderDock=function(reset){uxInit();
 // atelier / chantier / garage : la colonne de droite tient dans l'écran, sans défilement
 const _adrE=afterDockRender;afterDockRender=function(){const sp=$('.epan .dbody>.split');
   if(sp){const db=sp.parentElement,cs=getComputedStyle(db),pb=parseFloat(cs.paddingBottom)||0;const top=sp.offsetTop-db.offsetTop;
-    const z=parseFloat(getComputedStyle($('.epan')).zoom)||1;const h=Math.max(120,db.clientHeight-top-pb-10);sp.style.height=h+'px';sp.classList.add('fit');}
+    const z=parseFloat(getComputedStyle($('.epan')).zoom)||1;const h=db.clientHeight-top-pb-10;
+    // écran trop petit ou textes agrandis : pas de colonne figée, tout défile dans la page pour que les modules restent visibles
+    if(h<380||innerWidth<700||z>1.05){sp.style.height='auto';sp.classList.remove('fit');const ls2=sp.querySelector('.lst');if(ls2){ls2.style.overflow='visible';ls2.style.height='auto';}const pb2=sp.querySelector('.pvbox');if(pb2){pb2.style.overflow='visible';pb2.style.minHeight='auto';pb2.style.height='auto';pb2.querySelectorAll('.pvside,.pvinfo').forEach(x=>{x.style.overflow='visible';x.style.minHeight='auto';});}}else{sp.style.height=h+'px';sp.classList.add('fit');}}
   _adrE();};
 addEventListener('resize',()=>{if(state==='docked'&&$('.epan .split'))setTimeout(()=>renderDock(),120);});
 // textes agrandis : appliquer le zoom aux blocs du nouvel écran plutôt qu'au plein écran
@@ -5378,8 +5388,8 @@ const _abX=abandon;let abArm=null;abandon=function(id){const m=P.missions.find(x
   const btn=document.querySelector(`[data-act=abandon][data-id="${id}"]`);
   if(abArm!==id){abArm=id;if(btn){btn.textContent='Confirmer l\'abandon';btn.classList.add('arm');}setTimeout(()=>{if(abArm===id){abArm=null;if(btn&&btn.isConnected){btn.textContent='Abandonner';btn.classList.remove('arm');}}},3500);return;}
   abArm=null;
-  if(m.sq){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=P.missions[0]?P.missions[0].id:null;toast(`Quête mise de côté : retourne voir ${CHARS[m.sq].name} pour la reprendre`);renderDock();return;}
-  _abX(id);if(P.missions.includes(m)){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=P.missions[0]?P.missions[0].id:null;toast('Mission abandonnée');renderDock();}};
+  if(m.sq){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=null;toast(`Quête mise de côté : retourne voir ${CHARS[m.sq].name} pour la reprendre`);renderDock();return;}
+  _abX(id);if(P.missions.includes(m)){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=null;toast('Mission abandonnée');renderDock();}};
 const _adrF=afterDockRender;afterDockRender=function(){_adrF();
   document.querySelectorAll('#dockbox [data-act=abandon]').forEach(b=>{const m=P.missions.find(x=>x.id===+b.dataset.id);if(m&&(m.qs!=null||m.type==='quest')){const t=document.createElement('span');t.className='tag t-quest';t.textContent='Quête principale';b.replaceWith(t);}});};
 (()=>{const st=document.createElement('style');st.textContent='[data-act=abandon].arm{background:rgba(255,77,94,.2)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ff4d5e!important}';document.head.appendChild(st);})();
@@ -7202,7 +7212,7 @@ const CQ2_AVAL=[{"R":46.3463,"parts":{"body":{"v":"qAHmXQAALAHmXSwByghUTcoIbgxUT
    build(K){CQM.build(K,id,data,S0);}},o);};
  def('clepsydre',{name:'VX-2 Clepsydre',maker:'Atelier Vantal',cls:'Coursier de précision',c1:0xd6d2c8,c2:0x2f6f8f,glow:0x7fe3ff,len:12.4},CQ2_CLEPSYDRE);
  def('margrave',{name:'MG-6 Margrave',maker:'Atelier Vantal',cls:'Porte-conteneurs scellés',c1:0x6d6a64,c2:0xc88a2e,glow:0xffb35a,len:18.7},CQ2_MARGRAVE);
- def('aube',{name:'Aube',maker:'Chantiers d\'Aval',cls:'Paquebot à anneau',c1:0xe6ddcc,c2:0xb5482c,glow:0xffc070,len:14.4},CQ2_AUBE);
+ def('aube',{name:'AV-1 Aube',maker:'Chantiers d\'Aval',cls:'Paquebot à anneau',c1:0xe6ddcc,c2:0xb5482c,glow:0xffc070,len:14.4},CQ2_AUBE);
  Object.assign(K2MAP,{clepsydre:['clepsydre',1],margrave:['margrave',1],margrave2:['margrave',2],aube:['aube',1]});
  Object.assign(MKC,{clepsydre:[[0xd6d2c8,0x2f6f8f]],margrave:[[0x6d6a64,0xc88a2e],[0x2d3a44,0xd8d2c2]],aube:[[0xe6ddcc,0xb5482c]]});})();
 /* NEWSHIPS-END */
@@ -7612,9 +7622,9 @@ const _ac=activeCard;activeCard=function(m){let h=_ac(m);if(m.type==='quest'){co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="qx-intro"]');if(!b)return;
   dialogue([{who:'ada',text:'Si tu lis ceci, c\'est que je ne suis pas rentrée. Il reste un colis. Le seul que je n\'ai jamais livré. L\'adresse ne figure sur aucune carte.'},
     {who:'ada',text:'Ne l\'ouvre pas. Et ne le livre pas… pas encore. Commence par Brann, à la Forge Rouille, dans le système Ombra. Il saura.'}],
-    [{label:'Partir trouver Brann',fn:()=>{qGo(1);const m=qMis();if(m)P.tracked=m.id;renderDock();}}],'Le Dernier Colis');});
+    [{label:'Partir trouver Brann',fn:()=>{qGo(1);renderDock();}}],'Le Dernier Colis');});
 // le pas de quête nouvellement créé devient l'objectif suivi s'il n'y a rien d'autre
-const _qg=qGo;qGo=function(s,silent){_qg(s,silent);const m=qMis();if(m&&!flyMs().some(x=>x.id===P.tracked))P.tracked=m.id;};
+const _qg=qGo;qGo=function(s,silent){const was=P.tracked!=null&&P.missions.some(x=>x.id===P.tracked&&x.type==='quest');_qg(s,silent);const m=qMis();if(was&&m)P.tracked=m.id;else if(P.tracked!=null&&!P.missions.some(x=>x.id===P.tracked))P.tracked=null;};
 })();
 /* sauvegarde robuste : ignore les objets d'exécution (acteurs PNJ, objets 3D) qui rendaient P circulaire */
 save=function(){if(!started)return;const seen=new WeakSet();
@@ -8163,7 +8173,7 @@ function dossCard(){if(P.camp!=='esp'||!P.q||P.q.done)return '';const e=E();if(!
   const slots=Object.keys(PAS).map(k=>`<span class="pas${(e.pas||{})[k]?' on':''}" title="${esc(PAS[k][0])}"><i>${(e.pas||{})[k]?'◆':'◇'}</i><small>${esc(PAS[k][0].split(' ')[0])}</small></span>`).join('');
   const tr=Object.keys(TRUSTN).filter(k=>k!=='holm'||CHARS.holm.st).filter(k=>k!=='nour'||CHARS.nour.st).map(k=>`<span class="tru"><b>${esc(TRUSTN[k].replace('le Directeur ',''))}</b><i style="width:${trust(k)}%"></i><small>${trustTxt(trust(k))}</small></span>`).join('');
   return `<h4>Dossiers du Cadastre</h4><div class="ctr story dossiers"><div class="pasrow"><b>Composants du Pas ${pasN()}/5</b>${slots}</div>${Object.keys(DOSS).filter(t=>t in e.thr||e.done[t]).map(row).join('')}<div class="trust"><b>Confiance</b>${tr}</div></div>`;}
-{const _hr=hubRight;hubRight=function(){const h=_hr(),d=dossCard();if(!d)return h;const i=h.startsWith('<h4>Quête principale</h4>')?h.indexOf('<h4>',8):0;return i>0?h.slice(0,i)+d+h.slice(i):d+h;};}
+{const _hr=hubRight;hubRight=function(){const h=_hr(),qm=P.missions.find(m=>m.type==='quest');if(!qm||P.tracked!==qm.id)return h;const d=dossCard();if(!d)return h;const i=h.startsWith('<h4>Quête principale</h4>')?h.indexOf('<h4>',8):0;return i>0?h.slice(0,i)+d+h.slice(i):d+h;};}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="esp-thr"]');if(!b)return;e.stopPropagation();const s=E().thr[b.dataset.k];if(s){qGo(s);renderDock();}},true);
 window.avalStage=()=>P&&P.camp==='esp'?(E().aval||1):2;
 // ---------- le Pas : saut sans portail ----------
@@ -9074,6 +9084,36 @@ const _fcR=fxCam;fxCam=function(dt){_fcR(dt);const on=state==='docked'&&HG.g&&HG
   if(!on){if(RB.g&&RB.g.visible)RB.g.visible=false;RB.cle='';return;}
   const cle=P.at+'|'+PS.body.uuid+'|'+gfxLevel;if(cle!==RB.cle){RB.cle=cle;try{installe();}catch(e){console.warn('robots',e);RB.n=0;}}
   if(!RB.n)return;RB.g.visible=true;tick(Math.min(dt,.05));};
+})();
+/* ===== p54 · PILE DES MISSIONS : les livraisons passent devant, la quête principale ne se suit que sur demande =====
+   Rang 0 : à livrer ici · 1 : cargaison ou passagers à bord · 3 : à préparer (achat, fouille) · 4 : cible à abattre
+   5 : opération sous contrat · 9 : quête principale (jamais suivie par défaut). */
+(function(){
+const urg=m=>m.notimer||!m.time?1e9:m.left;
+const mRank=m=>{if(m.type==='quest'||m.qs!=null)return 9;if(m.op&&!m.killed)return 5;
+  if(readyHere().includes(m))return 0;
+  if(m.type==='order')return (P.cargo[m.good]||0)>=m.qty?1:3;
+  if(m.type==='recup')return m.stage==='deliver'?1:3;
+  if(m.type==='bounty')return m.killed?1:4;
+  return 1;};
+const mPile=a=>a.map((m,i)=>[m,i]).sort((x,y)=>mRank(x[0])-mRank(y[0])||urg(x[0])-urg(y[0])||x[1]-y[1]).map(x=>x[0]);
+window.mRank=mRank;window.mPile=mPile;
+// la pile elle-même : P.missions rangé à chaque affichage, pour que toutes les listes (En cours, vol, fiches) suivent cet ordre
+const range=()=>{if(!P||!P.missions)return;
+  // anciennes parties : la quête suivie d'office laisse la place aux livraisons en cours
+  if(!P.pileV){P.pileV=1;const qm=P.missions.find(m=>m.id===P.tracked&&m.type==='quest');if(qm&&flyMs().length)P.tracked=null;}
+  if(P.missions.length<2)return;const s=mPile(P.missions);if(s.some((m,i)=>m!==P.missions[i]))P.missions.splice(0,P.missions.length,...s);};
+const _rd=renderDock;renderDock=function(){range();return _rd.apply(this,arguments);};
+setInterval(()=>{if(typeof state!=='undefined'&&state==='fly')range();},1000);
+// escale : « À traiter », puis « À livrer », puis la quête principale (et ses dossiers si on la suit), puis le reste
+const livrer=()=>{const L=mPile(flyMs()).filter(m=>mRank(m)===1);if(!L.length)return '';
+  return `<h4>À livrer</h4>${L.map(m=>{const isT=tracked()===m,j=Math.max(0,path(P.sys,stSys(m.to)).length-1);
+    return `<div class="todo ok">${ic('box','#7dffb0')}<span><b>${esc(shortDesc(m))}</b>${esc(stName(m.to))} · ${j?`${j} saut${j>1?'s':''}`:'dans ce système'}${m.notimer||!m.time?'':` · ${m.left<0?'en retard':'reste '+ftime(m.left)}`}</span>${isT?'<span class="tag" style="background:var(--yel);color:#120d02;justify-self:end;align-self:center;white-space:nowrap">Suivie</span>':`<button class="btn sm alt" data-act="track" data-id="${m.id}">Suivre</button>`}</div>`;}).join('')}`;};
+const _hr=hubRight;hubRight=function(){const h=_hr(),parts=h.split(/(?=<h4>)/),tt=p=>(p.match(/^<h4>([^<]*)<\/h4>/)||[])[1]||'';
+  const take=n=>{const i=parts.findIndex(p=>tt(p)===n);return i<0?'':parts.splice(i,1)[0];};
+  const lead=parts.length&&!tt(parts[0])?parts.shift():'';
+  const todo=take('À traiter'),quest=take('Quête principale'),doss=take('Dossiers du Cadastre');
+  return lead+todo+livrer()+quest+doss+parts.join('');};
 })();
 /* RPG-JS-END */
 }

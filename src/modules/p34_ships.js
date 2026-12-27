@@ -916,7 +916,7 @@ const CQ2_AVAL=[{"R":46.3463,"parts":{"body":{"v":"qAHmXQAALAHmXSwByghUTcoIbgxUT
    build(K){CQM.build(K,id,data,S0);}},o);};
  def('clepsydre',{name:'VX-2 Clepsydre',maker:'Atelier Vantal',cls:'Coursier de précision',c1:0xd6d2c8,c2:0x2f6f8f,glow:0x7fe3ff,len:12.4},CQ2_CLEPSYDRE);
  def('margrave',{name:'MG-6 Margrave',maker:'Atelier Vantal',cls:'Porte-conteneurs scellés',c1:0x6d6a64,c2:0xc88a2e,glow:0xffb35a,len:18.7},CQ2_MARGRAVE);
- def('aube',{name:'Aube',maker:'Chantiers d\'Aval',cls:'Paquebot à anneau',c1:0xe6ddcc,c2:0xb5482c,glow:0xffc070,len:14.4},CQ2_AUBE);
+ def('aube',{name:'AV-1 Aube',maker:'Chantiers d\'Aval',cls:'Paquebot à anneau',c1:0xe6ddcc,c2:0xb5482c,glow:0xffc070,len:14.4},CQ2_AUBE);
  Object.assign(K2MAP,{clepsydre:['clepsydre',1],margrave:['margrave',1],margrave2:['margrave',2],aube:['aube',1]});
  Object.assign(MKC,{clepsydre:[[0xd6d2c8,0x2f6f8f]],margrave:[[0x6d6a64,0xc88a2e],[0x2d3a44,0xd8d2c2]],aube:[[0xe6ddcc,0xb5482c]]});})();
 /* NEWSHIPS-END */

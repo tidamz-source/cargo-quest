@@ -167,7 +167,7 @@ function dossCard(){if(P.camp!=='esp'||!P.q||P.q.done)return '';const e=E();if(!
   const slots=Object.keys(PAS).map(k=>`<span class="pas${(e.pas||{})[k]?' on':''}" title="${esc(PAS[k][0])}"><i>${(e.pas||{})[k]?'◆':'◇'}</i><small>${esc(PAS[k][0].split(' ')[0])}</small></span>`).join('');
   const tr=Object.keys(TRUSTN).filter(k=>k!=='holm'||CHARS.holm.st).filter(k=>k!=='nour'||CHARS.nour.st).map(k=>`<span class="tru"><b>${esc(TRUSTN[k].replace('le Directeur ',''))}</b><i style="width:${trust(k)}%"></i><small>${trustTxt(trust(k))}</small></span>`).join('');
   return `<h4>Dossiers du Cadastre</h4><div class="ctr story dossiers"><div class="pasrow"><b>Composants du Pas ${pasN()}/5</b>${slots}</div>${Object.keys(DOSS).filter(t=>t in e.thr||e.done[t]).map(row).join('')}<div class="trust"><b>Confiance</b>${tr}</div></div>`;}
-{const _hr=hubRight;hubRight=function(){const h=_hr(),d=dossCard();if(!d)return h;const i=h.startsWith('<h4>Quête principale</h4>')?h.indexOf('<h4>',8):0;return i>0?h.slice(0,i)+d+h.slice(i):d+h;};}
+{const _hr=hubRight;hubRight=function(){const h=_hr(),qm=P.missions.find(m=>m.type==='quest');if(!qm||P.tracked!==qm.id)return h;const d=dossCard();if(!d)return h;const i=h.startsWith('<h4>Quête principale</h4>')?h.indexOf('<h4>',8):0;return i>0?h.slice(0,i)+d+h.slice(i):d+h;};}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="esp-thr"]');if(!b)return;e.stopPropagation();const s=E().thr[b.dataset.k];if(s){qGo(s);renderDock();}},true);
 window.avalStage=()=>P&&P.camp==='esp'?(E().aval||1):2;
 // ---------- le Pas : saut sans portail ----------

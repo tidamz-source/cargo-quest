@@ -51,8 +51,8 @@ const _abX=abandon;let abArm=null;abandon=function(id){const m=P.missions.find(x
   const btn=document.querySelector(`[data-act=abandon][data-id="${id}"]`);
   if(abArm!==id){abArm=id;if(btn){btn.textContent='Confirmer l\'abandon';btn.classList.add('arm');}setTimeout(()=>{if(abArm===id){abArm=null;if(btn&&btn.isConnected){btn.textContent='Abandonner';btn.classList.remove('arm');}}},3500);return;}
   abArm=null;
-  if(m.sq){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=P.missions[0]?P.missions[0].id:null;toast(`Quête mise de côté : retourne voir ${CHARS[m.sq].name} pour la reprendre`);renderDock();return;}
-  _abX(id);if(P.missions.includes(m)){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=P.missions[0]?P.missions[0].id:null;toast('Mission abandonnée');renderDock();}};
+  if(m.sq){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=null;toast(`Quête mise de côté : retourne voir ${CHARS[m.sq].name} pour la reprendre`);renderDock();return;}
+  _abX(id);if(P.missions.includes(m)){P.missions=P.missions.filter(x=>x!==m);if(P.tracked===id)P.tracked=null;toast('Mission abandonnée');renderDock();}};
 const _adrF=afterDockRender;afterDockRender=function(){_adrF();
   document.querySelectorAll('#dockbox [data-act=abandon]').forEach(b=>{const m=P.missions.find(x=>x.id===+b.dataset.id);if(m&&(m.qs!=null||m.type==='quest')){const t=document.createElement('span');t.className='tag t-quest';t.textContent='Quête principale';b.replaceWith(t);}});};
 (()=>{const st=document.createElement('style');st.textContent='[data-act=abandon].arm{background:rgba(255,77,94,.2)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ff4d5e!important}';document.head.appendChild(st);})();

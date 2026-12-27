@@ -17,9 +17,9 @@ const _ac=activeCard;activeCard=function(m){let h=_ac(m);if(m.type==='quest'){co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="qx-intro"]');if(!b)return;
   dialogue([{who:'ada',text:'Si tu lis ceci, c\'est que je ne suis pas rentrée. Il reste un colis. Le seul que je n\'ai jamais livré. L\'adresse ne figure sur aucune carte.'},
     {who:'ada',text:'Ne l\'ouvre pas. Et ne le livre pas… pas encore. Commence par Brann, à la Forge Rouille, dans le système Ombra. Il saura.'}],
-    [{label:'Partir trouver Brann',fn:()=>{qGo(1);const m=qMis();if(m)P.tracked=m.id;renderDock();}}],'Le Dernier Colis');});
+    [{label:'Partir trouver Brann',fn:()=>{qGo(1);renderDock();}}],'Le Dernier Colis');});
 // le pas de quête nouvellement créé devient l'objectif suivi s'il n'y a rien d'autre
-const _qg=qGo;qGo=function(s,silent){_qg(s,silent);const m=qMis();if(m&&!flyMs().some(x=>x.id===P.tracked))P.tracked=m.id;};
+const _qg=qGo;qGo=function(s,silent){const was=P.tracked!=null&&P.missions.some(x=>x.id===P.tracked&&x.type==='quest');_qg(s,silent);const m=qMis();if(was&&m)P.tracked=m.id;else if(P.tracked!=null&&!P.missions.some(x=>x.id===P.tracked))P.tracked=null;};
 })();
 /* sauvegarde robuste : ignore les objets d'exécution (acteurs PNJ, objets 3D) qui rendaient P circulaire */
 save=function(){if(!started)return;const seen=new WeakSet();

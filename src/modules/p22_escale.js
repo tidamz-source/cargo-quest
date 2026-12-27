@@ -196,7 +196,9 @@ renderDock=function(reset){uxInit();
 // atelier / chantier / garage : la colonne de droite tient dans l'écran, sans défilement
 const _adrE=afterDockRender;afterDockRender=function(){const sp=$('.epan .dbody>.split');
   if(sp){const db=sp.parentElement,cs=getComputedStyle(db),pb=parseFloat(cs.paddingBottom)||0;const top=sp.offsetTop-db.offsetTop;
-    const z=parseFloat(getComputedStyle($('.epan')).zoom)||1;const h=Math.max(120,db.clientHeight-top-pb-10);sp.style.height=h+'px';sp.classList.add('fit');}
+    const z=parseFloat(getComputedStyle($('.epan')).zoom)||1;const h=db.clientHeight-top-pb-10;
+    // écran trop petit ou textes agrandis : pas de colonne figée, tout défile dans la page pour que les modules restent visibles
+    if(h<380||innerWidth<700||z>1.05){sp.style.height='auto';sp.classList.remove('fit');const ls2=sp.querySelector('.lst');if(ls2){ls2.style.overflow='visible';ls2.style.height='auto';}const pb2=sp.querySelector('.pvbox');if(pb2){pb2.style.overflow='visible';pb2.style.minHeight='auto';pb2.style.height='auto';pb2.querySelectorAll('.pvside,.pvinfo').forEach(x=>{x.style.overflow='visible';x.style.minHeight='auto';});}}else{sp.style.height=h+'px';sp.classList.add('fit');}}
   _adrE();};
 addEventListener('resize',()=>{if(state==='docked'&&$('.epan .split'))setTimeout(()=>renderDock(),120);});
 // textes agrandis : appliquer le zoom aux blocs du nouvel écran plutôt qu'au plein écran
