@@ -13,7 +13,10 @@ function strip(root){const rm=[];root.traverse(o=>{if(o.userData&&o.userData.out
   if(o.isMesh&&o.material&&o.material.isShaderMaterial&&o.material.side===THREE.BackSide&&!o.material.uniforms.c1)rm.push(o);});
   for(const o of rm)if(o.parent)o.parent.remove(o);return root;}
 // matériaux : conversion dès la création, pas en balayant toute la scène
-const _real=realOf;realOf=function(m,mesh,pv){const fresh=!m.userData[pv?'realPv':'real'];const r=_real(m,mesh,pv);if(fresh&&mesh&&mesh.isInstancedMesh){const h={};r.color.getHSL(h);r.color.setHSL(h.h,h.s*0.35,Math.min(h.l,0.42));}if(LOW()&&!r.userData.lowK){r.normalMap=null;r.specularMap=null;r.envMap=null;r.userData.lowK=1;r.needsUpdate=true;}return r;};
+const _real=realOf;realOf=function(m,mesh,pv){const fresh=!m.userData[pv?'realPv':'real'];const r=_real(m,mesh,pv);
+  // livrée : le matériau réaliste garde sa place (coque ou accents) et son assombrissement, pour que setColors puisse le repeindre
+  if(fresh&&m.userData.slot&&!r.userData.slot){const a=Math.max(m.color.r,m.color.g,m.color.b),b=Math.max(r.color.r,r.color.g,r.color.b);r.userData.slot=m.userData.slot;r.userData.f=(m.userData.f||1)*(a>.004?b/a:.75);}
+  if(fresh&&mesh&&mesh.isInstancedMesh){const h={};r.color.getHSL(h);r.color.setHSL(h.h,h.s*0.35,Math.min(h.l,0.42));}if(LOW()&&!r.userData.lowK){r.normalMap=null;r.specularMap=null;r.envMap=null;r.userData.lowK=1;r.needsUpdate=true;}return r;};
 const prep=(g,pv)=>{if(!g)return g;strip(g);convertTree(g,!!pv);return g;};
 const _mk=makeShipModel;makeShipModel=function(id,seed){return prep(_mk(id,seed));};
 const _bs=buildStationFor;buildStationFor=function(st,col){return prep(_bs(st,col));};
