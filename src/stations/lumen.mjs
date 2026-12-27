@@ -68,7 +68,7 @@ export default()=>{const m=new Model({s:1,u0:0,vc:0,sy:0});
     m.frameLoop(o1,o2,i2,i1,'ivoire');
     m.frameLoop(og(W+3.8,0,zf-1.2),og(W+3.8,0,zf+1),og(W+2.6,0,zf+1),og(W+2.6,0,zf-1.2),'or');
     // rideau de lumière et fond du hall
-    const cur=og(W-.2,0,zf+2.5);const T=[];for(let k=1;k<cur.length-1;k++)T.push([[0,H0,zf+2.5],cur[k],cur[k+1],'tealD']);m.push(T);m.push(T.map(([a,b,c,t])=>[a,c,b,t]));
+    m.loft([og(W-.1,0,zf+2.4),og(W-.1,0,zf+2.9)],'tealD');
     m.box([-W,H0-.6,zf],[W,H0+.2,zf+14],.1,'pierre');
     for(let k=0;k<5;k++)for(const s of[-1,1])qb([s*(W-1)-.4,H0+.2,zf+1+k*2.6],[s*(W-1)+.4,H0+.4,zf+1.8+k*2.6],'teal');
     // passerelle qui relie la porte à la terrasse
