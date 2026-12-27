@@ -482,3 +482,21 @@ body.vet #speed .hint{display:none}
 .mk .acc{display:inline-block;margin-left:6px;padding:0 5px;background:#ff4d5e;color:#fff;font:700 10px Barlow;border-radius:2px}.mk.locked .dia{opacity:.5}
 .lvlock{opacity:.55}
 @media (prefers-reduced-motion:reduce){#opHud .det i{transition:none}}
+/* verrouillage missile */
+#lockRet{position:fixed;display:none;width:0;height:0;pointer-events:none;z-index:6}
+#lockRet i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border:2px solid #ff7a1a;transform:scale(var(--s,1)) rotate(45deg);transition:transform .08s linear;opacity:.85}
+#lockRet b{position:absolute;left:34px;top:-8px;white-space:nowrap;font:600 11px/1 var(--fb,sans-serif);color:#ff7a1a;letter-spacing:.06em}
+#lockRet.ok i{border-color:#ff2b4a;box-shadow:0 0 12px #ff2b4a;transform:scale(1) rotate(45deg)}
+#lockRet.ok b{color:#ff2b4a}
+#gstrip{position:fixed;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none;z-index:4;opacity:.92}
+#gstrip .g{flex:1;min-width:0}
+#gstrip .g span{display:flex;justify-content:space-between;font:600 9.5px/1.2 var(--fb,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#a3abb6;text-shadow:0 1px 2px #000}
+#gstrip .g span b{color:#e9ecef;font-weight:600}
+#gstrip .g i{display:block;height:4px;margin-top:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+#gstrip .g i em{display:block;height:100%;border-radius:2px;transition:width .2s}
+#gstrip .g.low span{color:#ff4d5e;animation:gblink .8s steps(2) infinite}
+@keyframes gblink{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){#gstrip .g.low span{animation:none}}
+#lockRet b{top:30px;left:-40px}
+/* le bouton d'action passe au-dessus du bandeau de jauges */
+

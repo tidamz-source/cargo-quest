@@ -62,7 +62,9 @@ function camoFx(on){if(!PS.body)return;if(on){if(camoMats)return;camoMats=[];PS.
   else if(camoMats){for(const [m,t,op,dw] of camoMats){m.transparent=t;m.opacity=op;m.depthWrite=dw;m.needsUpdate=true;}camoMats=null;}}
 function detK(){let k=1;if(hasR('ghost'))k*=0.8;if(hasR('ghost2'))k*=0.85;k*=Math.max(0.5,1-MS('stealth'));return k;}
 // ---------- opérations : en vol ----------
-const OPR={};let opHud=null,abBox=null;
+const OPR={};const _ftmp=new V3();
+window.OPR_LIVE=()=>Object.values(OPR).some(r=>r&&r.op&&r.op.sys===P.sys&&r.phase!=='ok'&&r.phase!=='fail');
+window.OPR_RESET=()=>{for(const k of Object.keys(OPR))rtClear(k);};let opHud=null,abBox=null;
 function storyOp(s){const E=espS(),q=QS[s];if(!q||!q.op)return null;E.opz=E.opz||{};let o=E.opz[s];if(!o||o.kind!==q.op.kind||o.sys!==q.op.sys){o=E.opz[s]=opMake(q.op.kind,q.op.sys,q.op.stars,{ship:q.op.ship});}return o;}
 function opList(){if(!espOn())return [];const L=[],q=qStep();
   if(q&&q.op&&!espS().opOK[P.q.s])L.push({key:'q'+P.q.s,op:storyOp(P.q.s),story:P.q.s,label:qLabel(q)});
@@ -79,7 +81,7 @@ function orbit(r,n,R0,R1,model,sc){const L=[];for(let i=0;i<n;i++){const g=rtAdd
     s.ring=rtAdd(r,ringMesh(r.op.R*detK(),0xb04dff));L.push(s);}return L;}
 function opInit(it){const op=it.op,r={key:it.key,it,op,objs:[],mks:[],sus:0,t:0,phase:'go',world};const c=new V3(...op.zc);r.c=c;
   const col=OPK[op.kind].col;r.zm=rtMk(r,c.clone(),OPK[op.kind].n,col);
-  if(op.kind==='filature'){const pts=[c.clone()];let p0=c.clone();for(let i=0;i<3;i++){let d;for(let k=0;k<12;k++){d=p0.clone().add(new V3(rnd(-1,1),rnd(-0.12,0.12),rnd(-1,1)).normalize().multiplyScalar(rnd(320,480)));if(d.length()<820&&d.length()>240)break;}pts.push(d);p0=d;}
+  if(op.kind==='filature'){const pts=[c.clone()];let p0=c.clone(),h=Math.atan2(-c.z,-c.x)+rnd(-0.6,0.6);for(let i=0;i<3;i++){let d;for(let k=0;k<16;k++){const hh=h+rnd(-0.7,0.7);d=p0.clone().add(new V3(Math.cos(hh),rnd(-0.06,0.06),Math.sin(hh)).multiplyScalar(rnd(320,480)));if(d.length()<900||k===15){h=hh;break;}}pts.push(d);p0=d;}r.hd=pts[1].clone().sub(pts[0]).normalize();
     r.path=pts;r.leg=0;r.tg=rtAdd(r,shipMesh(op.ship||'caboteur',1));r.tg.position.copy(c);r.look=0;r.lost=0;r.check=rnd(10,16);}
   else if(op.kind==='infiltration'){r.pat=orbit(r,op.n+1,op.R*detK()*1.25,op.R*2.3);r.dl=0;r.core=rtAdd(r,podMesh(col));r.core.position.copy(c);r.core.scale.setScalar(1.6);}
   else if(op.kind==='extraction'){r.pod=rtAdd(r,capsuleMesh());r.pod.position.copy(c);r.hooked=false;}
@@ -96,8 +98,8 @@ function opDetect(r,dt){if(abOn('camo')){r.sus=Math.max(0,r.sus-25*dt);return;}l
   if(rate>0)r.sus=Math.min(100,r.sus+rate*dt*(abOn('jam')?PROTO.jam.k[pLv('jam')]:1));else r.sus=Math.max(0,r.sus-(hasR('ghost2')?36:18)*dt);
   if(r.sus>=100)opFail(r,'Tu as été repéré !');}
 function opFail(r,why){if(r.phase==='fail'||r.phase==='ok')return;r.phase='fail';r.failT=0;sfx.alert();toast(`Opération compromise · ${why}`,'bad');const k=r.it.story!=null?'q'+r.it.story:'c'+(r.it.m&&r.it.m.id);const E=espS();E.fails[k]=(E.fails[k]||0)+1;
-  if(r.op.kind!=='filature'&&r.op.kind!=='rdv'){const n=Math.min(4,1+Math.floor(r.op.stars/2));for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===r.op.sys)spawnPirate('fight');},400+i*700);}
-  if(r.it.story!=null&&window.espOnFail)espOnFail(r.it.story,r.op);}
+  if(r.it.story!=null&&window.espOnFail)espOnFail(r.it.story,r.op);
+  setTimeout(()=>{if(state==='fly'||state==='jump'){if(!(window.cqRestore&&cqRestore('op',`Opération échouée : ${why.replace(/ !$/,'.')}`)))r.failT=99;}},2600);}
 function opWin(r){if(r.phase==='ok')return;r.phase='ok';sfx.cash();burst(ship.position,0x8fe36b,24,14,2);const E=espS();E.stats.ops++;gainXp(30+r.op.stars*15);
   if(r.it.story!=null){E.opOK[r.it.story]=true;const q=QS[r.it.story];toast(`${OPK[r.op.kind].n} réussie · fais ton rapport à ${stName(q&&q.at)}`,'good');logE(`Opération réussie : ${qLabel(q)}`);if(window.espOnWin)espOnWin(r.it.story,r.op);
     P.tracked=null;}
@@ -123,7 +125,7 @@ function moveOrbit(r,dt){if(!r.pat)return;for(const s of r.pat){s.a+=s.w*dt;s.g.
   s.ring.position.copy(s.g.position);s.ring.visible=hasR('deep')||s.g.position.distanceTo(ship.position)<s.R+r.op.R*2.2;}}
 function step(r,dt){const op=r.op,sp=ship.position,dc=sp.distanceTo(r.c);moveOrbit(r,dt);
   if(op.kind==='filature'){const tg=r.tg;if(r.phase==='go'&&dc<260){r.phase='run';radio({name:'Mado Ferrière',pal:{bg:'#14151b',skin:'#e0b896',hair:'#2a1a14',acc:'#86c8ff',style:1,extra:'ear'}},'La cible démarre. Reste à distance, et ne la perds pas.','Filature');}
-    if(r.phase==='run'){const to=r.path[r.leg+1];if(!to){opWin(r);return;}const d=to.clone().sub(tg.position),l=d.length();if(l<8)r.leg++;else{tg.position.addScaledVector(d.normalize(),Math.min(l,op.spd*dt));lookFrom(tg,tg.position,to);}
+    if(r.phase==='run'){const to=r.path[r.leg+1];if(!to){opWin(r);return;}const d=to.clone().sub(tg.position),l=d.length();if(l<40)r.leg++;else{d.normalize();if(!r.hd)r.hd=d.clone();const a=r.hd.angleTo(d);if(a>1e-3)r.hd.lerp(d,Math.min(1,0.55*dt/a)).normalize();tg.position.addScaledVector(r.hd,op.spd*dt);_ftmp.copy(tg.position).add(r.hd);lookFrom(tg,tg.position,_ftmp);}
       r.check-=dt;if(r.check<=0&&r.look<=0){r.look=3.2;toast('La cible vérifie ses arrières !','bad');}if(r.look>0){r.look-=dt;if(r.look<=0)r.check=rnd(9,15);}
       const d2=tg.position.distanceTo(sp);if(d2<90&&!abOn('camo'))r.sus=Math.min(100,r.sus+(1-d2/90)*120*dt+20*dt);
       if(d2>420){r.lost+=dt;if(r.lost>8){opFail(r,'cible perdue');return;}}else r.lost=Math.max(0,r.lost-dt*2);
