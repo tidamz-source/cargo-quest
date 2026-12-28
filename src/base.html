@@ -478,6 +478,9 @@ body.touch #radar{left:auto;right:calc(14px + var(--sr));bottom:calc(232px + var
 
 
 
+
+
+
 /* RPG-CSS-START */
 /* ====== RPG : portraits, dialogues, radio ====== */
 .pt{display:inline-block;width:56px;height:56px;flex:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#0b0d13}
@@ -7886,11 +7889,11 @@ const PROTO={
     desc:'Ton vaisseau devient presque invisible : les capteurs ne te voient plus le temps de l\'effet.'},
   jam:{name:'Brouilleur de scans',short:'Brouilleur',key:'J',ic:'≋',buy:6000,lv:['','détection ×0,4 · 14 s','détection ×0,25 · 20 s','détection ×0,1 · 28 s'],dur:[0,14,20,28],cd:[0,28,22,16],k:[1,0.4,0.25,0.1],
     desc:'Les capteurs ennemis te repèrent beaucoup plus lentement. Réduit aussi le risque de scan douanier.'},
-  bug:{name:'Lanceur de mouchards',short:'Mouchard',ic:'⌖',buy:5000,lv:['','portée 70 u','portée 110 u','portée 160 u'],range:[0,70,110,160],
+  bug:{name:'Lanceur de mouchards',short:'Mouchard',ic:'⌖',buy:5000,lv:['','portée 110 u','portée 150 u','portée 200 u'],range:[0,110,150,200],
     desc:'Plante un traceur sur une cible pour écouter ses communications. Nécessaire pour les poses de mouchard.'},
-  grap:{name:'Grappin magnétique',short:'Grappin',ic:'⚓',buy:5000,lv:['','portée 45 u','portée 70 u','portée 100 u · remorquage sans perte de vitesse'],range:[0,45,70,100],
+  grap:{name:'Grappin magnétique',short:'Grappin',ic:'⚓',buy:5000,lv:['','portée 70 u','portée 100 u','portée 140 u · remorquage sans perte de vitesse'],range:[0,70,100,140],
     desc:'Arrime une capsule ou un conteneur. Nécessaire pour les extractions.'},
-  charge:{name:'Charges de sabotage',short:'Charge',ic:'✸',buy:7000,lv:['','mèche 10 s','mèche 14 s','mèche 18 s · souffle doublé'],fuse:[0,10,14,18],
+  charge:{name:'Charges de sabotage',short:'Charge',ic:'✸',buy:7000,lv:['','mèche 14 s','mèche 18 s','mèche 22 s · souffle doublé'],fuse:[0,14,18,22],
     desc:'Explosif à retardement à poser sur une cible. Nécessaire pour les sabotages.'}};
 const PROTO_FOR={extraction:'grap',mouchard:'bug',sabotage:'charge'};
 const PROTO_LVL={grap:1,bug:2,jam:3,camo:4,charge:5};
@@ -7926,8 +7929,8 @@ function opReq(op){const r=[],s=op.stars||1,pk=PROTO_FOR[op.kind];
   if((op.kind==='extraction'||op.kind==='sabotage')&&s>=3&&armRating()<s*1.6)r.push(`armement ${(s*1.6).toFixed(1).replace('.0','')} (toi : ${armRating()})`);
   if((op.kind==='extraction'||op.kind==='sabotage')&&s>=2&&maxHull()<60+s*30)r.push(`coque ${60+s*30} (toi : ${maxHull()})`);
   return r;}
-function opMake(kind,sys,stars,extra){const s=stars||1;return Object.assign({kind,sys,stars:s,zc:zonePoint(sys),spd:[0,30,36,42,48,56][s],n:[0,1,2,3,4,5][s],R:[0,95,105,115,125,140][s],
-  wait:10+s*2,listen:16+s*3,down:5+s},extra||{});}
+function opMake(kind,sys,stars,extra){const s=stars||1;return Object.assign({kind,sys,stars:s,zc:zonePoint(sys),spd:[0,26,30,34,38,44][s],n:[0,1,1,2,2,3][s],R:[0,80,85,90,95,105][s],
+  wait:6+s,listen:8+s*2,down:3+Math.ceil(s/2)},extra||{});}
 // ---------- capacités actives ----------
 const AB={camo:{until:0,cd:0},jam:{until:0,cd:0}};
 const abOn=k=>flightClock<AB[k].until;
@@ -7969,10 +7972,10 @@ function opInit(it){const op=it.op,r={key:it.key,it,op,objs:[],mks:[],sus:0,t:0,
   OPR[it.key]=r;return r;}
 function sensors(r){const L=[],mo=r.op.kind==='mouchard';if(r.pat)for(const s of r.pat)L.push([s.g.position,r.op.R*detK()*(mo?0.75:1)]);
   if(mo&&r.tg){const to=ship.position.clone().sub(r.tg.position),fw=r.vel.clone().normalize(),front=to.lengthSq()>1&&fw.angleTo(to)<1.05;L.push([r.tg.position,r.op.R*(front?0.9:0.35)*detK()]);}
-  if(r.op.kind==='filature'&&r.tg&&r.look>0)L.push([r.tg.position,210*detK()]);return L;}
+  if(r.op.kind==='filature'&&r.tg&&r.look>0)L.push([r.tg.position,150*detK()]);return L;}
 function opDetect(r,dt){if(abOn('camo')){r.sus=Math.max(0,r.sus-25*dt);return;}let rate=0;
-  for(const [p,R] of sensors(r)){const d=p.distanceTo(ship.position);if(d<R)rate+=20+(1-d/R)*110;}
-  if(rate>0)r.sus=Math.min(100,r.sus+rate*dt*(abOn('jam')?PROTO.jam.k[pLv('jam')]:1));else r.sus=Math.max(0,r.sus-(hasR('ghost2')?36:18)*dt);
+  for(const [p,R] of sensors(r)){const d=p.distanceTo(ship.position);if(d<R)rate+=10+(1-d/R)*55;}
+  if(rate>0)r.sus=Math.min(100,r.sus+rate*dt*(abOn('jam')?PROTO.jam.k[pLv('jam')]:1));else r.sus=Math.max(0,r.sus-(hasR('ghost2')?50:30)*dt);
   if(r.sus>=100)opFail(r,'Tu as été repéré !');}
 function opFail(r,why){if(r.phase==='fail'||r.phase==='ok')return;r.phase='fail';r.failT=0;sfx.alert();toast(`Opération compromise · ${why}`,'bad');const k=r.it.story!=null?'q'+r.it.story:'c'+(r.it.m&&r.it.m.id);const E=espS();E.fails[k]=(E.fails[k]||0)+1;
   if(r.it.story!=null&&window.espOnFail)espOnFail(r.it.story,r.op);
@@ -8003,29 +8006,29 @@ function moveOrbit(r,dt){if(!r.pat)return;for(const s of r.pat){s.a+=s.w*dt;s.g.
 function step(r,dt){const op=r.op,sp=ship.position,dc=sp.distanceTo(r.c);moveOrbit(r,dt);
   if(op.kind==='filature'){const tg=r.tg;if(r.phase==='go'&&dc<260){r.phase='run';radio({name:'Mado Ferrière',pal:{bg:'#14151b',skin:'#e0b896',hair:'#2a1a14',acc:'#86c8ff',style:1,extra:'ear'}},'La cible démarre. Reste à distance, et ne la perds pas.','Filature');}
     if(r.phase==='run'){const to=r.path[r.leg+1];if(!to){opWin(r);return;}const d=to.clone().sub(tg.position),l=d.length();if(l<40)r.leg++;else{d.normalize();if(!r.hd)r.hd=d.clone();const a=r.hd.angleTo(d);if(a>1e-3)r.hd.lerp(d,Math.min(1,0.55*dt/a)).normalize();tg.position.addScaledVector(r.hd,op.spd*dt);_ftmp.copy(tg.position).add(r.hd);lookFrom(tg,tg.position,_ftmp);}
-      r.check-=dt;if(r.check<=0&&r.look<=0){r.look=3.2;toast('La cible vérifie ses arrières !','bad');}if(r.look>0){r.look-=dt;if(r.look<=0)r.check=rnd(9,15);}
-      const d2=tg.position.distanceTo(sp);if(d2<90&&!abOn('camo'))r.sus=Math.min(100,r.sus+(1-d2/90)*120*dt+20*dt);
-      if(d2>420){r.lost+=dt;if(r.lost>8){opFail(r,'cible perdue');return;}}else r.lost=Math.max(0,r.lost-dt*2);
+      r.check-=dt;if(r.check<=0&&r.look<=0){r.look=3.2;toast('La cible vérifie ses arrières !','bad');}if(r.look>0){r.look-=dt;if(r.look<=0)r.check=rnd(14,22);}
+      const d2=tg.position.distanceTo(sp);if(d2<60&&!abOn('camo'))r.sus=Math.min(100,r.sus+(1-d2/60)*80*dt+10*dt);
+      if(d2>560){r.lost+=dt;if(r.lost>14){opFail(r,'cible perdue');return;}}else r.lost=Math.max(0,r.lost-dt*2);
       opDetect(r,dt);r.zm.pos.copy(tg.position);r.dist=d2;}
     return;}
-  if(op.kind==='infiltration'){opDetect(r,dt);if(r.phase==='go'){if(dc<30&&P.speed<16){r.dl+=dt;if(r.dl>=op.down){r.phase='out';toast('Données copiées · ressors de la zone','good');sfx.ok();}}else r.dl=Math.max(0,r.dl-dt*0.5);}
-    else if(r.phase==='out'&&dc>520)opWin(r);return;}
+  if(op.kind==='infiltration'){opDetect(r,dt);if(r.phase==='go'){if(dc<55&&P.speed<26){r.dl+=dt;if(r.dl>=op.down){r.phase='out';toast('Données copiées · ressors de la zone','good');sfx.ok();}}else r.dl=Math.max(0,r.dl-dt*0.5);}
+    else if(r.phase==='out'&&dc>420)opWin(r);return;}
   if(op.kind==='extraction'){if(r.hooked){const back=new V3(0,0,1).applyQuaternion(ship.quaternion).multiplyScalar(PS.body&&PS.body.userData.len?PS.body.userData.len*0.7+4:10);r.pod.position.lerp(sp.clone().add(back),Math.min(1,dt*6));
-      if(pLv('grap')<3)P.speed=Math.min(P.speed,maxSpd()*0.8);if(dc>900)opWin(r);}
+      if(pLv('grap')<3)P.speed=Math.min(P.speed,maxSpd()*0.85);if(dc>700)opWin(r);}
     else{r.pod.rotation.y+=dt*0.6;r.pod.userData.l.visible=Math.sin(T*5)>0;}return;}
   if(op.kind==='mouchard'){const tg=r.tg;r.vel.applyAxisAngle(UP,0.04*dt);tg.position.addScaledVector(r.vel,dt);lookFrom(tg,tg.position,tg.position.clone().add(r.vel));r.tring.position.copy(tg.position);r.tring.visible=true;r.zm.pos.copy(tg.position);
     r.c.copy(tg.position);opDetect(r,dt);const d=tg.position.distanceTo(sp);r.dist=d;
-    if(r.bugged){if(d<650){r.li+=dt;if(r.li>=op.listen)opWin(r);}else{r.li=Math.max(0,r.li-dt*2);}}return;}
+    if(r.bugged){if(d<850){r.li+=dt;if(r.li>=op.listen)opWin(r);}else{r.li=Math.max(0,r.li-dt*2);}}return;}
   if(op.kind==='sabotage'){opDetect(r,dt);if(r.armed){r.fuse-=dt;if(r.fuse<=0){r.armed=false;burst(r.tg.position,0xff7a1a,90,60,6);burst(r.tg.position,0xffd08a,50,40,4);sfx.boom();shake=1.2;
         const d=r.tg.position.distanceTo(sp);if(d<240){const dmg=Math.round(maxHull()*0.45*(1-d/240)*(pLv('charge')>=3?1.3:1));P.hull=Math.max(1,P.hull-dmg);toast(`Pris dans le souffle : coque −${dmg}`,'bad');}
-        r.tg.visible=false;const n=1+Math.floor(op.stars/2);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},800+i*600);opWin(r);}}return;}
-  if(op.kind==='rdv'){opDetect(r,dt);if(dc<40&&P.speed<6){r.w+=dt;if(r.w>=op.wait)opWin(r);}else r.w=Math.max(0,r.w-dt);return;}}
+        r.tg.visible=false;const n=Math.floor(op.stars/3);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},800+i*600);opWin(r);}}return;}
+  if(op.kind==='rdv'){opDetect(r,dt);if(dc<60&&P.speed<12){r.w+=dt;if(r.w>=op.wait)opWin(r);}else r.w=Math.max(0,r.w-dt);return;}}
 // ---------- action contextuelle (E / gros bouton) ----------
 function opCtx(act){if(!espOn()||state!=='fly')return '';const sp=ship.position;
   for(const k in OPR){const r=OPR[k];if(r.phase!=='go'&&r.phase!=='run'&&!(r.op.kind==='sabotage'&&r.phase==='go'))continue;const op=r.op;
-    if(op.kind==='extraction'&&!r.hooked){const d=r.pod.position.distanceTo(sp),R=PROTO.grap.range[pLv('grap')];if(d<R){if(P.speed>40)return 'Ralentis pour arrimer la capsule';if(act){r.hooked=true;sfx.ok();toast('Capsule arrimée · quitte la zone !','good');const n=Math.min(5,op.stars+1);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},1500+i*900);return true;}return 'Arrimer la capsule'+(TOUCH?'':' · E');}}
+    if(op.kind==='extraction'&&!r.hooked){const d=r.pod.position.distanceTo(sp),R=PROTO.grap.range[pLv('grap')];if(d<R){if(P.speed>60)return 'Ralentis pour arrimer la capsule';if(act){r.hooked=true;sfx.ok();toast('Capsule arrimée · quitte la zone !','good');const n=Math.min(5,op.stars+1);for(let i=0;i<n;i++)setTimeout(()=>{if(state==='fly'&&P.sys===op.sys)spawnPirate('fight');},1500+i*900);return true;}return 'Arrimer la capsule'+(TOUCH?'':' · E');}}
     if(op.kind==='mouchard'&&!r.bugged){const d=r.tg.position.distanceTo(sp),R=PROTO.bug.range[pLv('bug')];if(d<R){if(act){r.bugged=true;sfx.ok();toast('Mouchard posé · reste à portée d\'écoute','good');return true;}return 'Tirer le mouchard'+(TOUCH?'':' · E');}}
-    if(op.kind==='sabotage'&&!r.armed&&r.tg.visible){const d=r.tg.position.distanceTo(sp);if(d<40){if(act){r.armed=true;r.fuse=PROTO.charge.fuse[pLv('charge')];sfx.click();toast(`Charge posée · ${r.fuse} s pour t'éloigner !`,'bad');return true;}return 'Poser la charge'+(TOUCH?'':' · E');}}}
+    if(op.kind==='sabotage'&&!r.armed&&r.tg.visible){const d=r.tg.position.distanceTo(sp);if(d<70){if(act){r.armed=true;r.fuse=PROTO.charge.fuse[pLv('charge')];sfx.click();toast(`Charge posée · ${r.fuse} s pour t'éloigner !`,'bad');return true;}return 'Poser la charge'+(TOUCH?'':' · E');}}}
   return '';}
 {const _ct=window.ctxText;window.ctxText=ctxText=function(){const t=opCtx(false);return t||(_ct?_ct():'');};
  const _ce=ctxExtra;window.ctxExtra=ctxExtra=function(){if(opCtx(true)===true)return true;return _ce();};}
@@ -8036,10 +8039,10 @@ function hud(sh){if(!opHud){opHud=document.createElement('div');opHud.id='opHud'
   if(miss){lines=`Il te faut : ${miss.join(' · ')}`;warn=' warn';}
   else if(r.phase==='fail')lines='Opération compromise · éloigne-toi, elle se réinitialise';
   else{const s=Math.round(r.sus);
-    if(op.kind==='filature'){lines=r.phase==='go'?'Approche la zone : la cible va démarrer':`Distance ${Math.round(r.dist||0)} u · reste entre 90 et 420 u${r.lost>0.5?` · signal perdu ${Math.ceil(8-r.lost)} s`:''}${r.look>0?' · ELLE REGARDE':''}`;}
-    else if(op.kind==='infiltration')lines=r.phase==='go'?(r.dl>0?`Téléchargement ${Math.round(r.dl/op.down*100)} %`:'Atteins le point central, ralentis sous 16 u/s'):'Ressors de la zone (520 u)';
-    else if(op.kind==='extraction')lines=r.hooked?`Capsule arrimée · éloigne-toi : ${Math.round(Math.max(0,900-ship.position.distanceTo(r.c)))} u`:'Rejoins la capsule et arrime-la';
-    else if(op.kind==='mouchard')lines=r.bugged?`Écoute ${Math.round(r.li/op.listen*100)} % · reste dans son sillage ou au large des escorteurs, à moins de 650 u (${Math.round(r.dist||0)} u)`:`Approche par l'arrière (angle mort) à ${PROTO.bug.range[pLv('bug')]} u, hors du cône orange`;
+    if(op.kind==='filature'){lines=r.phase==='go'?'Approche la zone : la cible va démarrer':`Distance ${Math.round(r.dist||0)} u · reste entre 60 et 560 u${r.lost>0.5?` · signal perdu ${Math.ceil(14-r.lost)} s`:''}${r.look>0?' · ELLE REGARDE':''}`;}
+    else if(op.kind==='infiltration')lines=r.phase==='go'?(r.dl>0?`Téléchargement ${Math.round(r.dl/op.down*100)} %`:'Atteins le point central, ralentis sous 25 u/s'):'Ressors de la zone (420 u)';
+    else if(op.kind==='extraction')lines=r.hooked?`Capsule arrimée · éloigne-toi : ${Math.round(Math.max(0,700-ship.position.distanceTo(r.c)))} u`:'Rejoins la capsule et arrime-la';
+    else if(op.kind==='mouchard')lines=r.bugged?`Écoute ${Math.round(r.li/op.listen*100)} % · reste dans son sillage ou au large des escorteurs, à moins de 850 u (${Math.round(r.dist||0)} u)`:`Approche par l'arrière (angle mort) à ${PROTO.bug.range[pLv('bug')]} u, hors du cône orange`;
     else if(op.kind==='sabotage')lines=r.armed?`Explosion dans ${Math.ceil(r.fuse)} s · éloigne-toi au-delà de 240 u`:'Approche la cible et pose la charge';
     else if(op.kind==='rdv')lines=r.w>0?`Contact en approche ${Math.round(r.w/op.wait*100)} %`:'Arrête-toi au point de rendez-vous';
     bar=s;}
@@ -9263,19 +9266,39 @@ function wpnKind(){let best=null,bp=-1;for(const it of (P.mods||[])){const d=MOD
 window.wpnKind=wpnKind;window.WPF=WPF;
 const HOM=[];let alt=0;const _w=new V3(),_q=new THREE.Quaternion(),_d=new V3(),_e2=new V3();
 function seekTarget(from,dir){let best=null,bs=1e9;for(const e of enemies){if(e.state==='leave')continue;_d.copy(e.root.position).sub(from);const l=_d.length();if(l>560)continue;const a=dir.angleTo(_d);if(a>0.55)continue;const s=l*(1+a*4);if(s<bs){bs=s;best=e;}}return best;}
-window.wpnFire=function(){const k=wpnKind(),p=WPF[k],ud=PS.body.userData;
-  const D=(1+MS('laser'))*(SH().laser||1)*(window.laserK?laserK():1)*p.k;
-  if(window.heatAdd){heatAdd();P.heat=Math.max(0,Math.min(100,P.heat+5.5*(p.heat-1)/(1+MS('laser')*0.15)));if(P.heat>=100&&!P.ovh){P.ovh=true;toast('Laser en surchauffe : attends qu\'il refroidisse','bad');}}
-  const xs=p.bar===2?[-ud.half*0.4,ud.half*0.4]:k==='rapid'?[(alt++%2?-1:1)*ud.half*0.4]:[0];
-  _w.set(0,0,-1).applyQuaternion(ship.quaternion);const tg=p.seek?seekTarget(ship.position,_w):null;
-  for(const x of xs){_v.set(x,0,ud.front*0.35).applyQuaternion(ship.quaternion).add(ship.position);
-    let q=ship.quaternion;if(p.spread){_q.setFromEuler(new THREE.Euler(rnd(-p.spread,p.spread),rnd(-p.spread,p.spread),0));q=ship.quaternion.clone().multiply(_q);}
-    const b=shoot(_v,q,vel,'p',D);if(!b)continue;b.mesh.material=MAT[k];b.mesh.scale.set(p.sc[0],p.sc[1],p.sc[2]);
-    b.vel.set(0,0,-1).applyQuaternion(q).multiplyScalar(p.spd).add(vel);b.life=p.life;b.wk=k;
-    if(p.seek&&tg)HOM.push({b,tg,turn:p.seek,spd:p.spd+vel.length()});}
-  try{sfx.laser();}catch(_){}
-  if(p.pitch!==1&&window.beep)beep(520*p.pitch,180*p.pitch,0.05,k==='heavy'?'sawtooth':'square',0.025);
-  return p.cd/(window.fireK?fireK():1);};
+// ---------- toutes les armes montées tirent ensemble, chacune à sa cadence
+const HEAT_SHOT=1.2,HEAT_PASSIF=8;// chaleur par salve (avant bonus) et refroidissement pendant le tir, en %/s
+function armes(){const L=[];(P.mods||[]).forEach((it,i)=>{const d=MODS[it.id];if(!d||it.off||!WPN_OF[it.id])return;L.push({id:it.id,k:WPN_OF[it.id],lv:(d.fx.laser||0)*(it.rare?1.3:1),i});});
+  if(!L.length)L.push({id:'base',k:'pulse',lv:0,i:-1});return L;}
+window.armes=armes;
+const froidK=()=>{try{return 1-0.15*(typeof talR==='function'?talR('froid'):0);}catch(_){return 1;}};
+const degatsArme=w=>(1+w.lv)*(SH().laser||1)*(window.laserK?laserK():1)*WPF[w.k].k;
+const salveArme=w=>WPF[w.k].bar===2?2:1;
+const chaleurArme=w=>HEAT_SHOT*WPF[w.k].heat/(1+w.lv*0.15)*froidK();
+window.armeDPS=(id,rare)=>{const d=MODS[id];if(!d||!WPN_OF[id])return null;const w={id,k:WPN_OF[id],lv:(d.fx.laser||0)*(rare?1.3:1)},p=WPF[w.k],cd=p.cd/(window.fireK?fireK():1);
+  return{dps:degatsArme(w)*salveArme(w)/cd,chauffe:chaleurArme(w)/cd,nom:p.n};};
+window.armementDPS=()=>{let dps=0,ch=0;for(const w of armes()){const p=WPF[w.k],cd=p.cd/(window.fireK?fireK():1);dps+=degatsArme(w)*salveArme(w)/cd;ch+=chaleurArme(w)/cd;}return{dps,chauffe:Math.max(0,ch-HEAT_PASSIF),n:armes().length};};
+const AT={t:[],last:-9};window.wpnReset=()=>{AT.t=[];AT.last=-9;};
+window.wpnFire=function(){const ud=PS.body.userData,now=flightClock,L=armes();let dt=now-AT.last;AT.last=now;if(dt>0.3||dt<0){AT.t=[];dt=0;}
+  const n=L.length,fk=window.fireK?fireK():1;let tire=false,son=null;
+  _w.set(0,0,-1).applyQuaternion(ship.quaternion);
+  L.forEach((w,j)=>{let tt=(AT.t[j]||0)-dt;if(tt>0){AT.t[j]=tt;return;}const p=WPF[w.k],D=degatsArme(w);
+    // emplacement de l'arme : réparties sur la largeur du vaisseau, en quinconce en hauteur
+    const sx=n===1?0:(-1+2*j/(n-1))*ud.half*0.55,sy=n>2?((j%2)?-0.25:0.2)*ud.half*0.3:0,e=ud.half*(n>2?0.1:0.4);
+    const xs=p.bar===2?[sx-e,sx+e]:w.k==='rapid'?[sx+((alt++%2)?-1:1)*e*0.4]:[sx];
+    const tg=p.seek?seekTarget(ship.position,_w):null;
+    for(const x of xs){_v.set(x,sy,ud.front*0.35).applyQuaternion(ship.quaternion).add(ship.position);
+      let q=ship.quaternion;if(p.spread){_q.setFromEuler(new THREE.Euler(rnd(-p.spread,p.spread),rnd(-p.spread,p.spread),0));q=ship.quaternion.clone().multiply(_q);}
+      const b=shoot(_v,q,vel,'p',D);if(!b)continue;b.mesh.material=MAT[w.k];b.mesh.scale.set(p.sc[0],p.sc[1],p.sc[2]);
+      b.vel.set(0,0,-1).applyQuaternion(q).multiplyScalar(p.spd).add(vel);b.life=p.life;b.wk=w.k;if(p.seek&&tg)HOM.push({b,tg,turn:p.seek,spd:p.spd+vel.length()});}
+    P.heat=Math.min(100,(P.heat||0)+chaleurArme(w));tire=true;son=son||p;AT.t[j]=Math.max(0,tt+p.cd/fk);});
+  P.heat=Math.max(0,(P.heat||0)-HEAT_PASSIF*dt);if(tire){heatHold=0.2;if(P.heat>=100&&!P.ovh){P.ovh=true;toast('Armes en surchauffe : attends qu\'elles refroidissent','bad');try{beep(300,120,0.35,'sawtooth',0.05);}catch(_){}}
+    try{sfx.laser();}catch(_){}if(son&&son.pitch!==1&&window.beep)beep(520*son.pitch,180*son.pitch,0.05,'square',0.02);}
+  return 0.016;};
+// fiches : DPS et chauffe à la place du « +x % de dégâts »
+FXT.laser=()=>'';
+FXT.wpn=v=>{const rare=v>=125,i=Math.round(rare?v/1.3:v)-100,id=WIDS[i];const r=id&&armeDPS(id,rare);return r?`${Math.round(r.dps)} DPS · ${r.nom.toLowerCase()} · chauffe ${r.chauffe.toFixed(1)} %/s`:'';};
+const WIDS=Object.keys(WPN_OF);WIDS.forEach((id,i)=>{if(MODS[id])MODS[id].fx.wpn=100+i;});
 // les tirs ennemis gardent leur taille d'origine
 const _sh=shoot;shoot=function(pos,quat,v,owner,dmg){const b=_sh(pos,quat,v,owner,dmg);if(b&&owner!=='p'){b.mesh.scale.set(1,1,1);b.wk=null;}return b;};
 // ---------- 3. missiles : verrouillage puis tir
@@ -9451,72 +9474,36 @@ const nomV=id=>{const s=(typeof SHIPCAT!=='undefined'?SHIPCAT:[]).find(x=>x.id==
 const plv=k=>typeof pLv==='function'?pLv(k):0;
 const isT=()=>typeof TOUCH!=='undefined'&&TOUCH;
 const ACT=()=>isT()?'le bouton d\'action':'la touche E';
-function opSteps(op){if(!op)return null;const n=op.n||1,R=op.R||100,K=op.kind,d={};
-  const pr=typeof PROTO!=='undefined'?PROTO:{},rg=(k,arr)=>pr[k]&&pr[k][arr]?pr[k][arr][Math.max(1,plv(k))]:0;
-  const marque={filature:'le marqueur bleu ◎',infiltration:'le marqueur violet ◇',extraction:'le marqueur vert ⇪',mouchard:'le marqueur jaune ⌖',sabotage:'le marqueur orange ✸',rdv:'le marqueur rose ◌'}[K]||'le marqueur';
-  const go=`Clique « Suivre en vol » puis rejoins ${marque} dans le système ${typeof S!=='undefined'&&S[op.sys]?S[op.sys].name:''} : l'itinéraire s'affiche en vol.`;
-  if(K==='filature'){Object.assign(d,{but:`Suivre ${nomV(op.ship)} sur tout son trajet sans qu'il te remarque.`,
-    etapes:[go,'Arrivé dans la zone, la cible démarre : elle fait trois trajets d\'environ 400 u chacun.',
-      'Reste entre 90 et 420 u d\'elle. Plus près, elle te repère ; plus loin, tu perds son signal (tu as 8 s pour le retrouver).',
-      'Quand le HUD affiche « ELLE REGARDE », recule tout de suite, ou active le camouflage si tu l\'as.',
-      'Au bout du troisième trajet, la filature est réussie et le rapport part tout seul.'],
-    requis:[`vitesse maximale d\'au moins ${Math.ceil((op.spd||30)*1.12)} u/s`],
-    astuces:['Garde ton viseur sur elle et ajuste la poussée par petites touches : la distance compte plus que la vitesse.']});}
-  else if(K==='infiltration'){Object.assign(d,{but:'Copier des données au cœur d\'une zone gardée, puis ressortir sans être vu.',
-    etapes:[go,`${n} patrouille${n>1?'s':''} tourne${n>1?'nt':''} autour du centre. Chacune porte un cercle violet de détection d\'environ ${Math.round(R*1.25)} u : dedans, ta jauge de détection monte, d\'autant plus vite que tu es près du vaisseau.`,
-      'Attends qu\'une patrouille s\'éloigne et file vers le point central entre deux cercles.',
-      `Au centre (moins de 30 u), ralentis sous 16 u/s et ne bouge plus pendant ${op.down||6} s : la copie avance (elle recule si tu repars).`,
-      'Une fois les données copiées, ressors à plus de 520 u du centre : c\'est gagné.'],
-    requis:[],astuces:['Le camouflage (C) te rend invisible quelques secondes : garde-le pour le passage le plus serré.','Le brouilleur (J) fait monter la jauge beaucoup plus lentement.']});}
-  else if(K==='extraction'){Object.assign(d,{but:'Récupérer une capsule et la sortir de la zone.',
-    etapes:[go,'Dans la zone, repère la capsule (balise verte qui clignote).',
-      `Approche-la à moins de ${rg('grap','range')||45} u, sous 40 u/s, et appuie sur ${ACT()} pour l\'arrimer au grappin.`,
-      'Dès l\'arrimage, des intercepteurs arrivent : fonce à plus de 900 u de la zone, ou saute vers un autre système par un portail.',
-      'La capsule reste accrochée derrière toi ; une fois sorti, le rapport part tout seul.'],
-    requis:plv('grap')<1?['Grappin magnétique (atelier du Cadastre)']:[],astuces:['Arrive lentement : à plus de 40 u/s le grappin ne s\'accroche pas.','Repère d\'abord le portail le plus proche pour fuir vite.']});}
-  else if(K==='mouchard'){Object.assign(d,{but:`Poser un traceur sur ${nomV(op.ship)}, puis écouter ses communications.`,
-    etapes:[go,`La cible avance lentement, escortée par ${Math.max(0,n-1)} vaisseau${n>2?'x':''} qui tournent loin autour d\'elle.`,
-      'Elle voit devant elle (cône orange) et tout autour d\'elle de très près (cercle jaune) : contourne-la et arrive par l\'arrière, dans son angle mort.',
-      `À moins de ${rg('bug','range')||70} u, appuie sur ${ACT()} pour tirer le mouchard.`,
-      `Puis écoute pendant ${op.listen||19} s : reste à moins de 650 u, soit dans son sillage, soit au large, au-delà du cercle des escorteurs.`],
-    requis:plv('bug')<1?['Lanceur de mouchards (atelier du Cadastre)']:[],astuces:['Ne passe jamais devant elle : le cône orange te repère en un instant.']});}
-  else if(K==='sabotage'){Object.assign(d,{but:`Poser une charge explosive sur ${nomV(op.ship)} et t\'éloigner avant l\'explosion.`,
-    etapes:[go,`${n} garde${n>1?'s':''} patrouille${n>1?'nt':''} autour de la cible, chacun avec son cercle de détection.`,
-      `Glisse-toi jusqu\'à la cible (moins de 40 u) et appuie sur ${ACT()} pour poser la charge.`,
-      `La mèche dure ${rg('charge','fuse')||10} s : éloigne-toi à plus de 240 u avant qu\'elle saute.`,
-      'Après l\'explosion, les gardes te cherchent : quitte la zone.'],
-    requis:plv('charge')<1?['Charges de sabotage (atelier du Cadastre)']:[],astuces:['Pose la charge en passant, sans t\'arrêter : la fuite compte plus que l\'approche.']});}
-  else if(K==='rdv'){Object.assign(d,{but:'Retrouver un contact en secret, sans te faire voir.',
-    etapes:[go,`${n} drone${n>1?'s':''} de surveillance tourne${n>1?'nt':''} autour du point, chacun avec son cercle de détection.`,
-      'Rejoins l\'anneau rose du point de rendez-vous (moins de 40 u).',
-      `Arrête-toi (moins de 6 u/s) et attends ${op.wait||12} s sans bouger : le contact arrive. Si tu repars, l\'attente recule.`],
-    requis:[],astuces:['Entre dans l\'anneau quand aucun drone n\'est proche, puis coupe les gaz.']});}
-  d.echec='Si ta jauge de détection atteint 100 %, l\'opération échoue : tu reviens à ta dernière escale, avec une amende, et tu perds la cargaison hors mission.';
-  return d;}
-function briefHTML(op,{court=false}={}){const d=opSteps(op);if(!d)return '';const OK=typeof OPK!=='undefined'&&OPK[op.kind]?OPK[op.kind].n:'Opération';
-  return `<div class="brief"><b class="b-t">${esc(OK)} · ce que tu dois faire</b><p class="b-but">${esc(d.but)}</p><ol>${d.etapes.slice(court?1:0).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`+
-    (d.requis.length?`<p class="b-req">Il te faut : ${esc(d.requis.join(', '))}</p>`:'')+(court?'':d.astuces.map(a=>`<p class="b-tip">${esc(a)}</p>`).join(''))+`<p class="b-ko">${esc(d.echec)}</p></div>`;}
+function opSteps(op){if(!op)return null;const n=op.n||1,K=op.kind,pr=typeof PROTO!=='undefined'?PROTO:{},rg=(k,a)=>pr[k]&&pr[k][a]?pr[k][a][Math.max(1,plv(k))]:0,E=ACT();
+  const req=k=>plv(k)<1&&pr[k]?[`${pr[k].name} (atelier du Cadastre)`]:[];
+  const D={
+    filature:{but:`Suivre ${nomV(op.ship)} sans te faire voir.`,etapes:['Rejoins le marqueur bleu : la cible démarre.','Reste entre 60 et 560 u d\'elle.','Si « ELLE REGARDE » s\'affiche, recule.'],requis:[`vitesse ${Math.ceil((op.spd||30)*1.12)} u/s`]},
+    infiltration:{but:'Copier des données au centre d\'une zone gardée.',etapes:['Évite les cercles violets des patrouilles.',`Au centre, ralentis et attends ${op.down||4} s.`,'Ressors de la zone.'],requis:[]},
+    extraction:{but:'Récupérer une capsule.',etapes:[`Approche la capsule à ${rg('grap','range')||70} u.`,`Appuie sur ${E} pour l\'arrimer.`,'Éloigne-toi de 700 u.'],requis:req('grap')},
+    mouchard:{but:`Poser un traceur sur ${nomV(op.ship)}.`,etapes:['Approche-la par l\'arrière (pas devant).',`À ${rg('bug','range')||110} u, appuie sur ${E}.`,`Reste à moins de 850 u pendant ${op.listen||10} s.`],requis:req('bug')},
+    sabotage:{but:`Saboter ${nomV(op.ship)}.`,etapes:['Évite les cercles des gardes.',`Près de la cible, appuie sur ${E}.`,`Éloigne-toi avant l\'explosion (${rg('charge','fuse')||14} s).`],requis:req('charge')},
+    rdv:{but:'Retrouver un contact en secret.',etapes:['Rejoins l\'anneau rose.',`Arrête-toi et attends ${op.wait||7} s.`,'Évite les drones.'],requis:[]}}[K]||{but:'',etapes:[],requis:[]};
+  D.echec='Repéré à 100 % : retour à la dernière escale.';return D;}
+function briefHTML(op){const d=opSteps(op);if(!d)return '';const OK=typeof OPK!=='undefined'&&OPK[op.kind]?OPK[op.kind].n:'Opération';
+  return `<div class="brief"><b class="b-t">${esc(OK)} · ${esc(d.but)}</b><ol>${d.etapes.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`+(d.requis.length?`<p class="b-req">Il te faut : ${esc(d.requis.join(', '))}</p>`:'')+`<p class="b-ko">${esc(d.echec)}</p></div>`;}
 window.opSteps=opSteps;window.briefHTML=briefHTML;
 // étapes d'une mission d'histoire sans opération : aller, accoster, parler
-window.stepHTML=function(m,where){if(!m)return '';const L=[];const to=m.to,ST0=typeof ST!=='undefined'?ST:{};
-  if(to&&ST0[to]){const sy=stSys(to),j=Math.max(0,path(P.sys,sy).length-1);L.push(j?`Clique « Suivre en vol », puis passe ${j} portail${j>1?'s':''} jusqu\'au système ${S[sy].name}.`:`Clique « Suivre en vol » : ${ST0[to].name} est dans ce système.`);
-    L.push(`Accoste à ${ST0[to].name} (ralentis sous 30 u/s devant la baie).`);}
-  if(m.need)L.push('Aie dans ta soute : '+Object.entries(m.need).map(([g,n])=>`${n} ${G[g].name}`).join(', ')+'.');
-  L.push('À quai, ouvre l\'escale : la quête affiche « Continuer l\'histoire ».');
-  return `<div class="brief"><b class="b-t">Ce que tu dois faire</b><ol>${L.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;};
+window.stepHTML=function(m){if(!m)return '';const L=[],ST0=typeof ST!=='undefined'?ST:{},to=m.to;
+  if(to&&ST0[to])L.push(`Accoste à ${ST0[to].name}.`);if(m.need)L.push('Avec : '+Object.entries(m.need).map(([g,n])=>`${n} ${G[g].name}`).join(', ')+'.');L.push('Puis « Continuer l\'histoire ».');
+  return `<div class="brief"><ol>${L.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;};
 // panneau de briefing en vol, au démarrage de l'opération
 let box=null,tm=0;
 window.opBrief=function(op){try{if(!box){box=document.createElement('div');box.id='opBrief';document.body.appendChild(box);
     box.addEventListener('click',e=>{if(e.target.closest('[data-x]'))fermer();});}
-  box.innerHTML=`<button class="x" data-x aria-label="Fermer">×</button>${briefHTML(op,{court:true})}`;box.classList.remove('off');box.classList.add('on');
-  clearTimeout(tm);tm=setTimeout(fermer,22000);}catch(e){console.warn('brief',e);}};
+  box.innerHTML=`<button class="x" data-x aria-label="Fermer">×</button>${briefHTML(op)}`;box.classList.remove('off');box.classList.add('on');
+  clearTimeout(tm);tm=setTimeout(fermer,12000);}catch(e){console.warn('brief',e);}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="brief"]');if(!b)return;const m=(P.missions||[]).find(x=>String(x.id)===b.dataset.id);if(m&&m.op)window.opBrief(m.op);});
 function fermer(){if(box){box.classList.remove('on');box.classList.add('off');}}
 const st=document.createElement('style');st.textContent=`
-.brief{margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);text-align:left}
+.brief{margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);text-align:left}
 .brief .b-t{display:block;font-size:13px;letter-spacing:.02em;color:var(--yel,#f2b632);margin-bottom:4px}
 .brief .b-but{margin:0 0 6px;font-weight:600}
-.brief ol{margin:0;padding-left:20px;display:grid;gap:5px}.brief li{line-height:1.38}
+.brief ol{margin:2px 0 0;padding-left:18px;display:grid;gap:2px}.brief li{line-height:1.38}
 .brief .b-req{margin:7px 0 0;color:#ffb35c;font-weight:600}.brief .b-tip{margin:6px 0 0;opacity:.85;font-style:italic}.brief .b-tip::before{content:'Astuce · ';font-style:normal;font-weight:600}
 .brief .b-ko{margin:7px 0 0;font-size:12px;opacity:.7}
 #opBrief{position:fixed;left:50%;top:calc(120px + var(--st,0px));transform:translate(-50%,-8px);width:min(520px,calc(100vw - 24px));z-index:45;background:rgba(9,11,16,.94);border:1px solid rgba(242,182,50,.45);border-radius:14px;padding:6px 14px 8px;box-shadow:0 10px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.9,.3,1.2)}

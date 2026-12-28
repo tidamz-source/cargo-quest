@@ -20,19 +20,39 @@ function wpnKind(){let best=null,bp=-1;for(const it of (P.mods||[])){const d=MOD
 window.wpnKind=wpnKind;window.WPF=WPF;
 const HOM=[];let alt=0;const _w=new V3(),_q=new THREE.Quaternion(),_d=new V3(),_e2=new V3();
 function seekTarget(from,dir){let best=null,bs=1e9;for(const e of enemies){if(e.state==='leave')continue;_d.copy(e.root.position).sub(from);const l=_d.length();if(l>560)continue;const a=dir.angleTo(_d);if(a>0.55)continue;const s=l*(1+a*4);if(s<bs){bs=s;best=e;}}return best;}
-window.wpnFire=function(){const k=wpnKind(),p=WPF[k],ud=PS.body.userData;
-  const D=(1+MS('laser'))*(SH().laser||1)*(window.laserK?laserK():1)*p.k;
-  if(window.heatAdd){heatAdd();P.heat=Math.max(0,Math.min(100,P.heat+5.5*(p.heat-1)/(1+MS('laser')*0.15)));if(P.heat>=100&&!P.ovh){P.ovh=true;toast('Laser en surchauffe : attends qu\'il refroidisse','bad');}}
-  const xs=p.bar===2?[-ud.half*0.4,ud.half*0.4]:k==='rapid'?[(alt++%2?-1:1)*ud.half*0.4]:[0];
-  _w.set(0,0,-1).applyQuaternion(ship.quaternion);const tg=p.seek?seekTarget(ship.position,_w):null;
-  for(const x of xs){_v.set(x,0,ud.front*0.35).applyQuaternion(ship.quaternion).add(ship.position);
-    let q=ship.quaternion;if(p.spread){_q.setFromEuler(new THREE.Euler(rnd(-p.spread,p.spread),rnd(-p.spread,p.spread),0));q=ship.quaternion.clone().multiply(_q);}
-    const b=shoot(_v,q,vel,'p',D);if(!b)continue;b.mesh.material=MAT[k];b.mesh.scale.set(p.sc[0],p.sc[1],p.sc[2]);
-    b.vel.set(0,0,-1).applyQuaternion(q).multiplyScalar(p.spd).add(vel);b.life=p.life;b.wk=k;
-    if(p.seek&&tg)HOM.push({b,tg,turn:p.seek,spd:p.spd+vel.length()});}
-  try{sfx.laser();}catch(_){}
-  if(p.pitch!==1&&window.beep)beep(520*p.pitch,180*p.pitch,0.05,k==='heavy'?'sawtooth':'square',0.025);
-  return p.cd/(window.fireK?fireK():1);};
+// ---------- toutes les armes montées tirent ensemble, chacune à sa cadence
+const HEAT_SHOT=1.2,HEAT_PASSIF=8;// chaleur par salve (avant bonus) et refroidissement pendant le tir, en %/s
+function armes(){const L=[];(P.mods||[]).forEach((it,i)=>{const d=MODS[it.id];if(!d||it.off||!WPN_OF[it.id])return;L.push({id:it.id,k:WPN_OF[it.id],lv:(d.fx.laser||0)*(it.rare?1.3:1),i});});
+  if(!L.length)L.push({id:'base',k:'pulse',lv:0,i:-1});return L;}
+window.armes=armes;
+const froidK=()=>{try{return 1-0.15*(typeof talR==='function'?talR('froid'):0);}catch(_){return 1;}};
+const degatsArme=w=>(1+w.lv)*(SH().laser||1)*(window.laserK?laserK():1)*WPF[w.k].k;
+const salveArme=w=>WPF[w.k].bar===2?2:1;
+const chaleurArme=w=>HEAT_SHOT*WPF[w.k].heat/(1+w.lv*0.15)*froidK();
+window.armeDPS=(id,rare)=>{const d=MODS[id];if(!d||!WPN_OF[id])return null;const w={id,k:WPN_OF[id],lv:(d.fx.laser||0)*(rare?1.3:1)},p=WPF[w.k],cd=p.cd/(window.fireK?fireK():1);
+  return{dps:degatsArme(w)*salveArme(w)/cd,chauffe:chaleurArme(w)/cd,nom:p.n};};
+window.armementDPS=()=>{let dps=0,ch=0;for(const w of armes()){const p=WPF[w.k],cd=p.cd/(window.fireK?fireK():1);dps+=degatsArme(w)*salveArme(w)/cd;ch+=chaleurArme(w)/cd;}return{dps,chauffe:Math.max(0,ch-HEAT_PASSIF),n:armes().length};};
+const AT={t:[],last:-9};window.wpnReset=()=>{AT.t=[];AT.last=-9;};
+window.wpnFire=function(){const ud=PS.body.userData,now=flightClock,L=armes();let dt=now-AT.last;AT.last=now;if(dt>0.3||dt<0){AT.t=[];dt=0;}
+  const n=L.length,fk=window.fireK?fireK():1;let tire=false,son=null;
+  _w.set(0,0,-1).applyQuaternion(ship.quaternion);
+  L.forEach((w,j)=>{let tt=(AT.t[j]||0)-dt;if(tt>0){AT.t[j]=tt;return;}const p=WPF[w.k],D=degatsArme(w);
+    // emplacement de l'arme : réparties sur la largeur du vaisseau, en quinconce en hauteur
+    const sx=n===1?0:(-1+2*j/(n-1))*ud.half*0.55,sy=n>2?((j%2)?-0.25:0.2)*ud.half*0.3:0,e=ud.half*(n>2?0.1:0.4);
+    const xs=p.bar===2?[sx-e,sx+e]:w.k==='rapid'?[sx+((alt++%2)?-1:1)*e*0.4]:[sx];
+    const tg=p.seek?seekTarget(ship.position,_w):null;
+    for(const x of xs){_v.set(x,sy,ud.front*0.35).applyQuaternion(ship.quaternion).add(ship.position);
+      let q=ship.quaternion;if(p.spread){_q.setFromEuler(new THREE.Euler(rnd(-p.spread,p.spread),rnd(-p.spread,p.spread),0));q=ship.quaternion.clone().multiply(_q);}
+      const b=shoot(_v,q,vel,'p',D);if(!b)continue;b.mesh.material=MAT[w.k];b.mesh.scale.set(p.sc[0],p.sc[1],p.sc[2]);
+      b.vel.set(0,0,-1).applyQuaternion(q).multiplyScalar(p.spd).add(vel);b.life=p.life;b.wk=w.k;if(p.seek&&tg)HOM.push({b,tg,turn:p.seek,spd:p.spd+vel.length()});}
+    P.heat=Math.min(100,(P.heat||0)+chaleurArme(w));tire=true;son=son||p;AT.t[j]=Math.max(0,tt+p.cd/fk);});
+  P.heat=Math.max(0,(P.heat||0)-HEAT_PASSIF*dt);if(tire){heatHold=0.2;if(P.heat>=100&&!P.ovh){P.ovh=true;toast('Armes en surchauffe : attends qu\'elles refroidissent','bad');try{beep(300,120,0.35,'sawtooth',0.05);}catch(_){}}
+    try{sfx.laser();}catch(_){}if(son&&son.pitch!==1&&window.beep)beep(520*son.pitch,180*son.pitch,0.05,'square',0.02);}
+  return 0.016;};
+// fiches : DPS et chauffe à la place du « +x % de dégâts »
+FXT.laser=()=>'';
+FXT.wpn=v=>{const rare=v>=125,i=Math.round(rare?v/1.3:v)-100,id=WIDS[i];const r=id&&armeDPS(id,rare);return r?`${Math.round(r.dps)} DPS · ${r.nom.toLowerCase()} · chauffe ${r.chauffe.toFixed(1)} %/s`:'';};
+const WIDS=Object.keys(WPN_OF);WIDS.forEach((id,i)=>{if(MODS[id])MODS[id].fx.wpn=100+i;});
 // les tirs ennemis gardent leur taille d'origine
 const _sh=shoot;shoot=function(pos,quat,v,owner,dmg){const b=_sh(pos,quat,v,owner,dmg);if(b&&owner!=='p'){b.mesh.scale.set(1,1,1);b.wk=null;}return b;};
 // ---------- 3. missiles : verrouillage puis tir
