@@ -117,7 +117,7 @@ function opTick(dt){if(!espOn()||!world){if(opHud)opHud.classList.add('hidden');
   let shown=null;
   for(const it of L){if(it.op.sys!==P.sys)continue;const miss=opReq(it.op);let r=OPR[it.key];
     if(miss.length){if(r)rtClear(it.key);if(trackedOp()===it)shown={it,miss};continue;}
-    if(!r)r=opInit(it);if(r.phase==='fail'){r.failT+=dt;if(r.failT>9&&!enemies.length){rtClear(it.key);toast('Opération réinitialisée : tu peux retenter','good');}if(trackedOp()===it)shown={it,r};continue;}
+    if(!r){r=opInit(it);if(window.opBrief)opBrief(it.op);}if(r.phase==='fail'){r.failT+=dt;if(r.failT>9&&!enemies.length){rtClear(it.key);toast('Opération réinitialisée : tu peux retenter','good');}if(trackedOp()===it)shown={it,r};continue;}
     if(r.phase==='ok'){continue;}
     r.t+=dt;step(r,dt);if(trackedOp()===it)shown={it,r};}
   hud(shown);abDraw();
@@ -205,11 +205,11 @@ function opCardTag(m){return `<span class="tag" style="background:${hex(OPK[m.op
    <div class="right"><span class="rew">+${fmt(m.reward)} cr</span><button class="btn sm" data-act="sheet" data-id="${m.id}">Voir la fiche</button></div></article>`;};
  const _ac=activeCard;activeCard=function(m){if(!m.op)return _ac(m);const isT=tracked()===m;
   return `<article class="card op ${isT?'trk-on':''}"><div>${gIcon('bounty')}${opCardTag(m)} <b>${esc(mDesc(m))}</b><p class="sub">Reste ${ftime(m.left)} · rapport transmis automatiquement à la réussite</p></div>
-   <div class="right"><span class="rew">${fmt(m.reward)} cr</span><div class="bb">${isT?'<span class="tag" style="background:var(--yel)">Suivie</span>':`<button class="btn sm alt" data-act="track" data-id="${m.id}">Suivre</button>`}<button class="btn sm ghost" data-act="abandon" data-id="${m.id}">Abandonner</button></div></div></article>`;};
+   <div class="right"><span class="rew">${fmt(m.reward)} cr</span><div class="bb">${isT?'<span class="tag" style="background:var(--yel)">Suivie</span>':`<button class="btn sm alt" data-act="track" data-id="${m.id}">Suivre</button>`}<button class="btn sm ghost" data-act="brief" data-id="${m.id}">Briefing</button><button class="btn sm ghost" data-act="abandon" data-id="${m.id}">Abandonner</button></div></div></article>`;};
  const _ca=canAccept;canAccept=function(m){const w=_ca(m);if(w||!m.op)return w;const miss=opReq(m.op);return miss.length?`Il te faut : ${miss.join(', ')}`:'';};
  const _os=openSheet;openSheet=function(id){_os(id);const m=(boards[P.at]?boards[P.at].list:[]).find(x=>x.id===id);if(!m||!m.op)return;const box=$('#sheetbox');if(!box)return;
   const tg=box.querySelector('header .tag');if(tg)tg.outerHTML=opCardTag(m);const ul=box.querySelector('.rules');
-  if(ul)ul.innerHTML=`<li>${esc(OPHELP[m.op.kind])}</li><li>Zone d'opération dans ${esc(S[m.op.sys].name)} (marqueur coloré). Le rapport part tout seul à la réussite : pas besoin de revenir.</li>${opReq(m.op).length?`<li class="warn">Il te faut : ${esc(opReq(m.op).join(', '))}</li>`:''}<li>Prime : ${fmt(m.reward)} cr, plus ${m.op.stars} renseignement${m.op.stars>1?'s':''} pour l'arbre de recherche.</li>`;
+  if(ul)ul.innerHTML=`${window.briefHTML?`<li class="brief-li">${briefHTML(m.op)}</li>`:`<li>${esc(OPHELP[m.op.kind])}</li>`}<li>Zone d'opération dans ${esc(S[m.op.sys].name)} (marqueur coloré). Le rapport part tout seul à la réussite : pas besoin de revenir.</li>${opReq(m.op).length?`<li class="warn">Il te faut : ${esc(opReq(m.op).join(', '))}</li>`:''}<li>Prime : ${fmt(m.reward)} cr, plus ${m.op.stars} renseignement${m.op.stars>1?'s':''} pour l'arbre de recherche.</li>`;
   const fx=box.querySelector('.facts');if(fx){const pk=PROTO_FOR[m.op.kind],j=dist(P.sys,m.op.sys),fu=j*jf(),pth=path(P.sys,m.op.sys);
     fx.innerHTML=`<dt>Zone</dt><dd>${esc(S[m.op.sys].name)} · menace ${'★'.repeat(typeof thrOf==='function'?thrOf(m.op.sys):1)}</dd><dt>Itinéraire</dt><dd class="route">${pth.map(s=>`<span style="border-left-color:${hex(S[s].col)}">${esc(S[s].name)}</span>`).join('<i>→</i>')}</dd><dt>Sauts</dt><dd>${j} · carburant ${fu} (réservoir ${Math.round(P.fuel)})</dd><dt>Délai</dt><dd>${ftime(m.time)}</dd><dt>Prototype</dt><dd>${pk?`${esc(PROTO[pk].name)} <span class="${pLv(pk)?'okc':'warn'}">${pLv(pk)?'installé':'manquant'}</span>`:'aucun obligatoire'}</dd><dt>Prime</dt><dd class="rew">${fmt(m.reward)} cr + ${m.op.stars} renseignement${m.op.stars>1?'s':''}</dd>`;}};}
 // ---------- bureau du Cadastre et atelier : achat et recherche ----------
